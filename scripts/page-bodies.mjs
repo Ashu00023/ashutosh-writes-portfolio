@@ -17,7 +17,7 @@ const list = (items) => `<ul>\n${items.map((i) => `    <li>${i}</li>`).join("\n"
 const nav = `
 <header>
   <nav aria-label="Primary">
-    <a href="/">ashutoshwrites.online</a>
+    <a href="/">AshutoshWrites</a>
     <ul>
       <li><a href="/services">Services</a></li>
       <li><a href="/method">Method</a></li>
