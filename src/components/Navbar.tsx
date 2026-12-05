@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import logo from "@/assets/logo-new.webp";
 import { useScrollFrame } from "@/hooks/useScrollFrame";
 
 const links = [
@@ -90,10 +89,8 @@ const Navbar = ({ startDark = false }: { startDark?: boolean }) => {
     <header className={cls}>
       <div className="rd-wrap">
         <Link to="/" className="rd-brand" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <img src={logo} alt="" className="h-9 w-9 object-contain" />
-          <span>
-            ashutoshwrites.<b>online</b>
-          </span>
+          <img className="rd-wm rd-wm-lt" src="/ashutoshwrites-wordmark-on-light.svg" alt="AshutoshWrites" width={208} height={20} />
+          <img className="rd-wm rd-wm-dk" src="/ashutoshwrites-wordmark-on-dark.svg" alt="AshutoshWrites" width={208} height={20} />
         </Link>
 
         <nav className="rd-links" aria-label="Primary" onMouseLeave={() => setHover(null)}>

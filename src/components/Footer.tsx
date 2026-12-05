@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import logo from "@/assets/logo-new.webp";
 import TransitionLink from "@/components/TransitionLink";
 import { EMAIL, LINKEDIN } from "@/data/site";
 
@@ -92,11 +91,7 @@ const Footer = () => (
 
       <div className="mt-8 flex flex-col items-start justify-between gap-6 border-t border-border pt-8 md:flex-row md:items-center">
         <div className="flex items-center gap-2.5">
-          <img src={logo} alt="" className="h-7 w-7 object-contain" />
-          <span className="text-sm font-bold tracking-tight">
-            <span className="text-foreground">ashutoshwrites.</span>
-            <span className="text-accent">online</span>
-          </span>
+          <img src="/ashutoshwrites-wordmark-on-light.svg" alt="AshutoshWrites" width={208} height={20} className="h-5 w-auto" />
         </div>
         <p className="folio">© {new Date().getFullYear()} Ashutosh Mahapatra, Bhubaneswar, Odisha, India. All rights reserved.</p>
       </div>
