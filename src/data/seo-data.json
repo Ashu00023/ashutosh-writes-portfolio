@@ -44,7 +44,7 @@
       "Article refresh and re-verification",
       "Schema.org JSON-LD that mirrors visible content"
     ],
-    "image": "https://ashutoshwrites.online/og-cover.jpg",
+    "image": "https://ashutoshwrites.online/og-cover.jpg?v=3",
     "email": "ashutosh@ashutoshwrites.in"
   },
   "website": {
@@ -62,7 +62,7 @@
       "title": "SEO, GEO & AEO Articles for Fintech & AI | Ashutosh Writes",
       "description": "Research-led articles for fintech and AI-security teams, with on-page SEO, GEO and AEO built in. Sourced to primary documents and built to be cited.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "services": {
       "path": "/services",
@@ -70,7 +70,7 @@
       "title": "SEO, GEO & AEO Article Services | Ashutosh Writes",
       "description": "On-page SEO, GEO and AEO, research-led articles and content strategy for fintech and AI-security teams, researched to primary sources.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "method": {
       "path": "/method",
@@ -78,7 +78,7 @@
       "title": "Method: How an Article Gets Made | Ashutosh Writes",
       "description": "Five steps from brief to handoff, plus the source ledger: every statistic traced to a primary source, with its date and limits stated.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "work": {
       "path": "/work",
@@ -86,7 +86,7 @@
       "title": "Work: Fintech & AI-Security Samples | Ashutosh Writes",
       "description": "Four self-directed writing samples in fintech and AI security, each built with on-page SEO, GEO and AEO and sourced to primary documents. None is client work.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "research": {
       "path": "/research",
@@ -94,7 +94,7 @@
       "title": "Research: Fintech & AI-Security Articles | Ashutosh Writes",
       "description": "Independent articles on fintech, AI and cybersecurity, each built for search and AI answers, with every statistic traced to a primary source.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "about": {
       "path": "/about",
@@ -102,7 +102,7 @@
       "title": "About Ashutosh Writes | Founder and Team",
       "description": "Ashutosh Mahapatra leads a three-person writing and engineering team in Bhubaneswar, India, writing source-verified articles for fintech and AI-security teams.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "contact": {
       "path": "/contact",
@@ -110,7 +110,7 @@
       "title": "Free Article Check | Ashutosh Writes",
       "description": "Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. Free, a few per month.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "author": {
       "path": "/author/ashutosh-mahapatra",
@@ -118,7 +118,7 @@
       "title": "Ashutosh Mahapatra | Fintech & AI-Security Writer",
       "description": "Ashutosh Mahapatra writes research-led articles on AI, fintech and cybersecurity, with on-page SEO, GEO and AEO built in.",
       "ogType": "profile",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "privacyPolicy": {
       "path": "/privacy-policy",
@@ -126,7 +126,7 @@
       "title": "Privacy Policy | Ashutosh Mahapatra",
       "description": "What personal data ashutoshwrites.online collects, which providers handle it, how long it is kept, cookies and fonts, and your privacy rights.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "termsOfUse": {
       "path": "/terms-of-use",
@@ -134,7 +134,7 @@
       "title": "Terms of Use | Ashutosh Mahapatra",
       "description": "Terms for ashutoshwrites.online: intellectual property, acceptable use, the educational disclaimer, payment, revision and refund terms, and limits of liability.",
       "ogType": "website",
-      "ogImage": "https://ashutoshwrites.online/og-cover.jpg"
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
     "aiPersonalFinance2026": {
       "path": "/blog/ai-personal-finance-2026",
