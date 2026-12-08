@@ -7,6 +7,7 @@
 <meta name="description" content="Visa's April 2026 Core Rules update routed agent purchases into existing card-not-present dispute rules. Fact-checked against primary sources.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Ashutosh Mahapatra">
+<meta name="theme-color" content="#F6F4EE">
 <link rel="canonical" href="https://ashutoshwrites.online/blog/visa-agentic-commerce-disputes">
 
 <!-- Open Graph -->
@@ -98,7 +99,7 @@
         },
         {
           "@type": "Question",
-          "name": "If Visa already settled this, why does coverage still call it an open question?",
+          "name": "If Visa already settled this, why does the coverage still call it an open question?",
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Because Visa only settled it for Visa's own rails, and even the legal analyses covering this are explicit that the harder gap sits outside card networks entirely — which is where this actually gets worse, not better."
@@ -118,38 +119,69 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-
+<link rel="preload" href="/static-blogs/fonts/newsreader-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+<noscript><link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ============================================================
    ASHUTOSH WRITES — ARTICLE DESIGN SYSTEM
    Tokens mirror the main site (src/index.css) so the articles
    and the portfolio read as one product.
-   Fonts: Plus Jakarta Sans (headings) · Inter (body & wordmark)
-          · Instrument Serif (display accents)
+   Fonts: Newsreader (headings) · General Sans (body)
+          · IBM Plex Mono (labels). Self-hosted except General Sans.
    ============================================================ */
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/static-blogs/fonts/newsreader-variable.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('/static-blogs/fonts/newsreader-variable-italic.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/static-blogs/fonts/ibm-plex-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/static-blogs/fonts/ibm-plex-mono-500.woff2') format('woff2');
+}
+
 :root {
-  /* — main-site tokens (HSL triplets, same names as src/index.css) — */
-  --background: 60 10% 98%;
-  --foreground: 220 20% 10%;
-  --card: 60 10% 96%;
-  --muted: 60 6% 94%;
-  --muted-foreground: 220 10% 46%;
-  --secondary-foreground: 220 15% 30%;
-  --accent: 160 45% 32%;
-  --accent-foreground: 60 10% 98%;
-  --border: 60 6% 90%;
-  --shadow-tint: 220 20% 10%;
+  /* — main-site tokens (HSL triplets, matching src/index.css exactly) — */
+  --background: 45 31% 95%;
+  --foreground: 38 21% 7%;
+  --card: 45 25% 97%;
+  --muted: 40 18% 91%;
+  --muted-foreground: 30 8% 42%;
+  --secondary-foreground: 38 18% 18%;
+  --accent: 350 55% 31%;
+  --accent-foreground: 45 31% 95%;
+  --border: 38 14% 84%;
+  --shadow-tint: 38 21% 7%;
+  --ledger: 211 46% 25%;         /* secondary accent — the site's navy, used sparingly for data/charts */
 
   /* — article-only additions — */
-  --prose: 220 16% 21%;          /* long-form body copy, a touch softer than headings */
-  --subtle: 220 10% 40%;         /* small print that still passes AA on the canvas */
+  --prose: 38 16% 15%;           /* long-form body copy, a touch softer than headings */
+  --subtle: 30 8% 36%;           /* small print that still passes AA on the canvas */
 
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Instrument Serif', 'Plus Jakarta Sans', Georgia, serif;
+  --font-heading: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'General Sans', 'Newsreader Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --layer-1: 0 1px 2px hsl(var(--shadow-tint) / 0.05), 0 12px 32px -12px hsl(var(--shadow-tint) / 0.10);
   --layer-2: 0 4px 16px hsl(var(--shadow-tint) / 0.08), 0 32px 64px -16px hsl(var(--accent) / 0.16);
@@ -158,7 +190,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
 }
@@ -175,7 +206,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Same emerald "bloom" the main site lays behind every page */
+/* Same soft accent "bloom" the main site lays behind every page */
 body::before {
   content: '';
   position: fixed;
@@ -202,6 +233,7 @@ body::before {
 
 section[id] { scroll-margin-top: 88px; }
 
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 /* ── READING PROGRESS ── */
 #progress-bar {
   position: fixed;
@@ -212,6 +244,7 @@ section[id] { scroll-margin-top: 88px; }
   z-index: 1000;
   transition: width 0.1s linear;
 }
+
 
 /* ── MASTHEAD (logo lockup copied from the main-site navbar) ── */
 .masthead {
@@ -258,7 +291,7 @@ section[id] { scroll-margin-top: 88px; }
 .masthead-brand:hover .masthead-logo { transform: scale(1.1); } .masthead-wm { display: block; height: 20px; width: auto; }
 
 .masthead-wordmark {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;                           /* font-bold */
   letter-spacing: -0.025em;                   /* tracking-tight */
@@ -295,6 +328,7 @@ section[id] { scroll-margin-top: 88px; }
   background: hsl(var(--border));
   transform: translateY(-50%);
 }
+
 
 /* ── SHARE (header trigger + popover) ── */
 .share { position: relative; }
@@ -434,276 +468,564 @@ section[id] { scroll-margin-top: 88px; }
 .share-item.is-copied .ico-link, .share-btn.is-copied .ico-link { display: none; }
 
 
-  :root {
-    --paper: #EDEEE8;
-    --ink: #14181F;
-    --ink-soft: #565B63;
-    --ink-faint: #8A8E93;
-    --rule: #D2D2C7;
-    --seal: #7A2331;
-    --ledger: #23405E;
-    --ledger-wash: #23405E0d;
 
-    --serif-display: 'Fraunces', ui-serif, Georgia, serif;
-    --serif-body: 'Source Serif 4', ui-serif, Georgia, serif;
-    --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  }
-
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-
-  body {
-    margin: 0;
-    background-color: var(--paper);
-    background-image:
-      repeating-linear-gradient(0deg, #14181f06 0px, #14181f06 1px, transparent 1px, transparent 3px),
-      repeating-linear-gradient(90deg, #14181f04 0px, #14181f04 1px, transparent 1px, transparent 3px);
-    color: var(--ink);
-    font-family: var(--serif-body);
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page { max-width: 1040px; margin: 0 auto; padding: 0 32px 96px; }
-
-  a { color: var(--ledger); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:focus-visible, summary:focus-visible { outline: 2px solid var(--ledger); outline-offset: 3px; border-radius: 2px; }
-
-  /* hero */
-  .hero {
-    display: flex; justify-content: space-between; align-items: flex-start; gap: 48px;
-    padding: 56px 0 40px; border-bottom: 1px solid var(--rule);
-  }
-  .hero-text { max-width: 700px; }
-  h1 {
-    font-family: var(--serif-display); font-weight: 650; font-size: clamp(30px, 4.2vw, 46px);
-    line-height: 1.15; letter-spacing: -0.005em; margin: 0 0 20px;
-  }
-  .dek {
-    font-family: var(--serif-body); font-style: italic; font-size: clamp(17px, 2vw, 19px);
-    line-height: 1.55; color: var(--ink-soft); max-width: 58ch; margin: 0 0 28px;
-  }
-  .byline-row { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); font-size: 13.5px; color: var(--ink-soft); }
-  .byline-row .name { color: var(--ink); font-weight: 500; }
-  .byline-row .meta { color: var(--ink-faint); }
-
-  /* stamp */
-  .stamp-wrap { flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding-top: 8px; }
-  .stamp {
-    width: 172px; height: 172px; border-radius: 50%;
-    border: 1.5px solid var(--seal); outline: 1.5px solid var(--seal); outline-offset: 7px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-    transform: rotate(-7deg); color: var(--seal); mix-blend-mode: multiply; opacity: 0.85;
-    text-align: center; font-family: var(--sans);
-    animation: stamp-press 700ms cubic-bezier(.2,.9,.3,1) both; animation-delay: 120ms;
-  }
-  .stamp span { display: block; padding: 0 20px; }
-  .stamp .s-top { font-size: 10px; letter-spacing: 0.04em; }
-  .stamp .s-main { font-size: 13px; font-weight: 600; letter-spacing: 0.01em; line-height: 1.25; }
-  .stamp .s-date { font-size: 10px; letter-spacing: 0.04em; color: var(--ink-soft); }
-  @keyframes stamp-press { from { opacity: 0; transform: rotate(-7deg) scale(1.35); } to { opacity: 0.85; transform: rotate(-7deg) scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .stamp { animation: none; opacity: 0.85; } }
-
-  /* editorial note */
-  .editorial-note {
-    margin: 32px 0 8px; padding: 18px 22px; border: 1px solid var(--rule); border-left: 3px solid var(--ledger);
-    background: var(--ledger-wash); max-width: 760px; font-family: var(--sans);
-  }
-  .editorial-note .label { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; color: var(--ledger); margin-bottom: 8px; }
-  .editorial-note p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
-
-  /* takeaways */
-  .takeaways {
-    margin: 8px 0 8px; padding: 18px 22px; border: 1px solid var(--rule); border-left: 3px solid var(--ledger);
-    background: var(--ledger-wash); max-width: 640px; font-family: var(--sans);
-  }
-  .takeaways .label { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; color: var(--ledger); margin-bottom: 10px; }
-  .takeaways ul { margin: 0; padding-left: 18px; }
-  .takeaways li { font-size: 14px; line-height: 1.58; color: var(--ink-soft); margin-bottom: 8px; }
-  .takeaways li:last-child { margin-bottom: 0; }
-  .takeaways li strong { color: var(--ink); font-weight: 600; }
-
-  /* intro */
-  .intro { padding: 40px 0 8px; max-width: 640px; }
-  .intro p { font-size: 19px; line-height: 1.7; margin: 0 0 24px; max-width: 62ch; }
-  .intro p:first-of-type::first-letter {
-    font-family: var(--serif-display); font-weight: 650; font-size: 62px; line-height: 0.78;
-    float: left; padding: 4px 8px 0 0; color: var(--seal);
-  }
-
-  /* body */
-  .body-section { padding: 8px 0 8px; }
-  h2 {
-    font-family: var(--serif-display); font-weight: 600; font-size: clamp(22px, 2.5vw, 26px);
-    line-height: 1.32; margin: 52px 0 22px; max-width: 660px;
-  }
-  .stanza { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 44px; margin-bottom: 26px; }
-  .stanza p, .body-section > p { font-size: 19px; line-height: 1.72; margin: 0 0 26px; max-width: 620px; }
-  .stanza p { flex: 1 1 480px; margin-bottom: 0; }
-
-  aside.note { flex: 0 1 224px; font-family: var(--sans); border-left: 2px solid var(--rule); padding-left: 14px; }
-  .note-cite { display: block; font-size: 12.5px; font-weight: 600; color: var(--ledger); line-height: 1.4; margin-bottom: 5px; }
-  .note-body { display: block; font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); }
-  @media (max-width: 900px) {
-    aside.note { border-left: none; border-top: 2px solid var(--rule); padding-left: 0; padding-top: 12px; flex-basis: 100%; }
-  }
-
-  blockquote.pull { margin: 44px 0; padding-left: 26px; border-left: 4px solid var(--seal); max-width: 640px; }
-  blockquote.pull p {
-    font-family: var(--serif-display); font-style: italic; font-weight: 500; font-size: clamp(21px, 2.6vw, 26px);
-    line-height: 1.42; color: var(--ink); margin: 0 0 10px;
-  }
-  blockquote.pull cite { font-family: var(--sans); font-style: normal; font-size: 13px; color: var(--ink-soft); }
-
-  /* reference / FAQ */
-  .reference { margin-top: 60px; padding-top: 8px; border-top: 1px solid var(--rule); max-width: 700px; }
-  .reference > h2 { margin-top: 40px; }
-  details { border-bottom: 1px solid var(--rule); padding: 20px 0; }
-  details:first-of-type { border-top: 1px solid var(--rule); }
-  summary {
-    cursor: pointer; list-style: none; display: flex; align-items: baseline; justify-content: space-between;
-    gap: 20px; font-family: var(--serif-body); font-weight: 600; font-size: 17.5px; color: var(--ink);
-  }
-  summary::-webkit-details-marker { display: none; }
-  .toggle { position: relative; flex-shrink: 0; width: 16px; height: 16px; margin-top: 3px; }
-  .toggle::before, .toggle::after { content: ""; position: absolute; background: var(--seal); transition: transform 200ms ease; }
-  .toggle::before { top: 7px; left: 0; width: 16px; height: 2px; }
-  .toggle::after { top: 0; left: 7px; width: 2px; height: 16px; }
-  details[open] .toggle::after { transform: scaleY(0); }
-  details p { font-family: var(--serif-body); font-size: 16.5px; line-height: 1.62; color: var(--ink-soft); margin: 14px 0 0; max-width: 60ch; }
-
-  /* closing */
-  .closing { margin-top: 56px; padding-top: 8px; border-top: 1px solid var(--rule); max-width: 640px; }
-  .closing p { font-size: 18px; line-height: 1.7; margin: 0 0 18px; }
-  .closing p:last-child { margin-bottom: 0; }
-
-  /* author footer */
-  .author-footer { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--rule); font-family: var(--sans); }
-  .author-footer h3 { font-family: var(--serif-display); font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 10px; }
-  .author-bio { font-size: 14px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch; margin-bottom: 36px; }
-  .author-bio a { color: var(--ledger); }
-
-  .related-list { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 14px; max-width: 700px; }
-  .related-list li { border-left: 2px solid var(--rule); padding-left: 14px; }
-  .related-list .rel-title { display: block; font-family: var(--serif-body); font-weight: 600; font-size: 15px; color: var(--ink); margin-bottom: 3px; }
-  .related-list .rel-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
-
-  .references { font-size: 12.5px; line-height: 1.7; color: var(--ink-faint); max-width: 760px; }
-  .references ol { margin: 0; padding-left: 20px; }
-  .references li { margin-bottom: 6px; }
-
-  .colophon-line { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--ink-faint); font-style: italic; }
-
-  /* timeline */
-  .timeline-wrap { margin: 8px 0 44px; max-width: 900px; }
-  .timeline-label { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 18px; }
-  .timeline { display: flex; align-items: stretch; gap: 0; }
-  .t-node { flex: 1; position: relative; padding-top: 20px; }
-  .t-node::before {
-    content: ""; position: absolute; top: 5px; left: 0; width: 100%; height: 2px; background: var(--rule);
-  }
-  .t-node:first-child::before { left: 50%; width: 50%; }
-  .t-node:last-child::before { width: 50%; }
-  .t-node::after {
-    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ledger);
-  }
-  .t-node.is-target::after { background: var(--seal); border-color: var(--seal); }
-  .t-node .t-date { display: block; text-align: center; font-family: var(--sans); font-size: 11.5px; font-weight: 600; color: var(--ledger); margin-bottom: 6px; }
-  .t-node.is-target .t-date { color: var(--seal); }
-  .t-node .t-label { display: block; text-align: center; font-family: var(--serif-body); font-size: 13.5px; line-height: 1.4; color: var(--ink); padding: 0 10px; }
-  @media (max-width: 720px) {
-    .timeline { flex-direction: column; gap: 22px; }
-    .t-node { padding-top: 0; padding-left: 26px; }
-    .t-node::before { top: 0; left: 5px; width: 2px; height: 100%; }
-    .t-node:first-child::before, .t-node:last-child::before { width: 2px; height: 100%; left: 5px; }
-    .t-node::after { top: 2px; left: 0; transform: none; }
-    .t-node .t-date, .t-node .t-label { text-align: left; padding: 0; }
-  }
-
-  /* data table */
-  .table-wrap { margin: 12px 0 8px; max-width: 900px; overflow-x: auto; }
-  .table-label { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); margin-bottom: 14px; }
-  table.data-table { width: 100%; border-collapse: collapse; font-family: var(--sans); min-width: 640px; }
-  table.data-table th {
-    text-align: left; font-size: 12.5px; font-weight: 600; color: var(--ledger);
-    padding: 0 14px 10px 0; border-bottom: 1.5px solid var(--ink); vertical-align: bottom;
-  }
-  table.data-table td {
-    text-align: left; font-size: 13.5px; line-height: 1.5; color: var(--ink); vertical-align: top;
-    padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule);
-  }
-  table.data-table td.muted { color: var(--ink-soft); }
-  table.data-table tr.row-void td { color: var(--ink-faint); }
-  table.data-table tr.row-void td:first-child { color: var(--seal); font-weight: 600; }
-  .insight-note {
-    margin-top: 16px; padding-left: 14px; border-left: 2px solid var(--rule);
-    font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-soft); max-width: 640px;
-  }
-  .insight-note strong { color: var(--ink); font-weight: 600; }
-
-  /* article figures */
-  figure.article-figure { margin: 44px 0; max-width: 900px; }
-  figure.article-figure.figure-wide { max-width: 1040px; }
-  figure.article-figure img {
-    display: block; width: 100%; height: auto;
-    border: 1px solid var(--rule); background: var(--paper);
-  }
-  figure.article-figure figcaption {
-    margin-top: 12px; padding-left: 14px; border-left: 2px solid var(--rule);
-    font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--ink-soft); max-width: 700px;
-  }
-
-  /* internal + external link structure */
-  .related-list a.rel-title { color: var(--ink); text-decoration: none; }
-  .related-list a.rel-title:hover { color: var(--ledger); text-decoration: underline; }
-  .references a { color: var(--ledger); text-decoration: none; border-bottom: 1px solid currentColor; }
-  .references a:hover { color: var(--ink); }
-
-  @media (max-width: 720px) {
-    .page { padding: 0 20px 72px; }
-    .hero { flex-direction: column; gap: 28px; padding: 40px 0 32px; }
-    .stamp-wrap { align-self: flex-start; padding-top: 0; }
-    .stamp { width: 120px; height: 120px; outline-offset: 5px; }
-    .stamp .s-top, .stamp .s-date { font-size: 9px; }
-    .stamp .s-main { font-size: 11px; }
-    .intro p:first-of-type::first-letter { font-size: 46px; }
-  }
-
-/* ── END-OF-ARTICLE SHARE (uses the article's own ledger/seal palette) ── */
+/* ── END-OF-ARTICLE SHARE ── */
 .share-block {
-  margin: 40px 0 0; padding: 22px 24px; display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 16px 28px; background: #fff; border: 1px solid var(--rule); max-width: 700px;
+  margin: 44px 0 0;
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  background: hsl(var(--card) / 0.5);
+  border: 1px solid hsl(var(--border) / 0.85);
+  border-radius: 16px;
 }
-.share-block-title { font-family: var(--serif-display); font-weight: 650; font-size: 16px; color: var(--ink); }
-.share-block-sub { margin: 2px 0 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.share-block-title { font: 700 17px/1.3 var(--font-heading); letter-spacing: -0.02em; color: hsl(var(--foreground)); }
+.share-block-sub { margin: 2px 0 0; font-size: 14px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
 .share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
 .share-btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px;
-  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
-  font-family: var(--sans); font-size: 12.5px; font-weight: 500; text-decoration: none; cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font: 600 13px/1 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
-.share-btn:hover { border-color: var(--ledger); color: var(--ledger); }
-.share-btn svg { width: 14px; height: 14px; flex: none; }
-.share-btn.is-copied { border-color: var(--seal); color: var(--seal); }
+.share-btn:hover { border-color: hsl(var(--accent)); color: hsl(var(--accent)); }
+.share-btn svg { width: 15px; height: 15px; flex: none; }
+.share-btn.is-copied { background: hsl(var(--accent) / 0.1); border-color: hsl(var(--accent) / 0.4); color: hsl(var(--accent)); }
 
-/* masthead reads as part of the paper background, not a floating white bar */
-#masthead::before { background: rgba(237,238,232,0.9); }
-#masthead.is-top { border-bottom-color: transparent; }
-.masthead-inner { max-width: 1040px; padding: 14px 32px; }
-@media (max-width: 900px) { .masthead-inner { padding: 12px 20px; } .masthead-meta { display: none; } }
+
+/* ── EDITOR'S NOTE ── */
+.editors-note {
+  border-bottom: 1px solid hsl(var(--border) / 0.6);
+  background: hsl(var(--card) / 0.6);
+}
+.editors-note-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.en-badge { font-family: var(--font-mono);
+  flex: none;
+  margin-top: 1px;
+  padding: 3px 9px;
+  border-radius: 0.375rem;
+  background: hsl(var(--accent) / 0.1);
+  color: hsl(var(--accent));
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.en-text { font-size: 12.5px; line-height: 1.65; color: hsl(var(--muted-foreground)); }
+.en-text strong { color: hsl(var(--secondary-foreground)); font-weight: 600; }
+.en-text a { color: hsl(var(--accent)); text-decoration: none; border-bottom: 1px solid hsl(var(--accent) / 0.35); }
+.en-text a:hover { border-color: hsl(var(--accent)); }
+
+
+/* ── HERO ── */
+.hero-wrap { position: relative; overflow: hidden; }
+.hero-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 60% at 90% 0%, hsl(var(--accent) / 0.08), transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 64px 40px 56px;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 56px;
+  align-items: end;
+  animation: riseUp 0.7s ease both;
+}
+.hero-tag { font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--accent));
+}
+.hero-tag::before { content: ''; width: 28px; height: 1px; background: hsl(var(--accent)); flex: none; }
+.hero-inner h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  color: hsl(var(--foreground));
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.hero-summary {
+  font-family: var(--font-body) !important;
+  font-size: 0.9688rem !important;
+  line-height: 1.7 !important;
+  margin: 0 0 18px !important;
+  padding: 14px 18px !important;
+  border-radius: 12px !important;
+  border-left: 2px solid hsl(var(--accent)) !important;
+  background: hsl(var(--accent) / 0.06) !important;
+  color: hsl(var(--prose)) !important;
+}
+.hero-deck {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+  color: hsl(var(--secondary-foreground));
+  max-width: 560px;
+  margin-bottom: 28px;
+}
+.hero-byline { display: flex; align-items: center; gap: 14px; padding-top: 22px; border-top: 1px solid hsl(var(--border)); }
+.byline-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  display: grid; place-items: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 13px;
+  flex: none;
+}
+.byline-text { font-size: 13px; }
+.byline-name { display: block; font-weight: 700; color: hsl(var(--foreground)); }
+.byline-meta { font-size: 12px; color: hsl(var(--muted-foreground)); }
+.hero-vitals {
+  position: relative;
+  align-self: start;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid hsl(var(--border) / 0.85);
+  border-radius: 16px;
+  box-shadow: var(--layer-1);
+}
+.vital-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid hsl(var(--border) / 0.8); }
+.vital-row:last-child { border-bottom: none; }
+.vital-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: hsl(var(--muted-foreground)); max-width: 110px; line-height: 1.4; }
+.vital-val { font-family: var(--font-heading); font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; color: hsl(var(--foreground)); line-height: 1; font-variant-numeric: tabular-nums; }
+.vital-val.ember { color: hsl(var(--accent)); }
+.vital-source { display: block; margin-top: 3px; font-size: 10.5px; color: hsl(var(--subtle)); }
+
+
+/* ── PAGE LAYOUT ── */
+.page { max-width: 1280px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; align-items: start; }
+main.body { padding: 56px 0 72px; min-width: 0; }
+aside.stick { padding: 56px 0 72px; position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; }
+
+
+/* ── TYPOGRAPHY ── */
+main.body :where(p) { font-size: 1.0625rem; line-height: 1.78; color: hsl(var(--prose)); margin-bottom: 1.4em; text-wrap: pretty; }
+main.body :where(strong) { color: hsl(var(--foreground)); font-weight: 600; }
+main.body em { font-style: italic; }
+main.body :where(a) { color: hsl(var(--accent)); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: hsl(var(--accent) / 0.35); transition: text-decoration-color 0.15s ease; }
+main.body a:hover { text-decoration-color: hsl(var(--accent)); }
+main.body h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  color: hsl(var(--foreground));
+  margin: 3.4rem 0 1.1rem;
+  padding-left: 18px;
+  position: relative;
+  text-wrap: balance;
+}
+main.body h2::before { content: ''; position: absolute; left: 0; top: 0.2em; bottom: 0.2em; width: 3px; border-radius: 999px; background: hsl(var(--accent)); }
+main.body :where(h3) { font-family: var(--font-heading); font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.015em; color: hsl(var(--foreground)); margin: 2.4rem 0 0.85rem; }
+
+.dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 4.4em;
+  font-weight: 400;
+  float: left;
+  line-height: 0.8;
+  margin: 4px 10px 0 -2px;
+  color: hsl(var(--accent));
+}
+
+
+/* ── TL;DR / KEY TAKEAWAYS ── */
+.tldr-block {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border) / 0.85);
+  border-radius: 16px;
+  padding: 24px 28px 22px;
+  margin-bottom: 36px;
+}
+.tldr-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 12px; }
+.tldr-block ul { margin: 0; padding-left: 18px; }
+.tldr-block li { font-size: 0.9688rem; line-height: 1.7; color: hsl(var(--prose)); margin-bottom: 6px; }
+.tldr-block li:last-child { margin-bottom: 0; }
+.tldr-block li strong { color: hsl(var(--foreground)); }
+
+
+/* ── CALLOUT ── */
+.callout { background: hsl(var(--accent) / 0.055); border: 1px solid hsl(var(--accent) / 0.22); border-radius: 16px; padding: 20px 24px 22px; margin: 1.8rem 0; }
+.callout-label { font-size: 11px; font-weight: 600; letter-spacing: 0.05em; color: hsl(var(--accent)); margin-bottom: 8px; }
+.callout p { font-size: 0.9688rem; margin: 0; color: hsl(var(--foreground)); }
+
+
+/* ── DATA TABLES ── */
+.tbl-wrap { margin: 2.2rem -32px; overflow-x: auto; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: 16px; box-shadow: var(--layer-1); padding: 24px 32px 22px; }
+.tbl-eyebrow { font-family: var(--font-mono); display: block; font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 6px; }
+.tbl-heading { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; color: hsl(var(--foreground)); margin-bottom: 14px; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.8438rem; }
+thead th { padding: 10px 14px; text-align: left; background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border)); font-size: 10.5px; font-weight: 600; letter-spacing: 0.04em; color: hsl(var(--muted-foreground)); }
+tbody tr + tr td { border-top: 1px solid hsl(var(--border) / 0.7); }
+tbody tr:hover { background: hsl(var(--card) / 0.5); }
+tbody td { padding: 11px 14px; color: hsl(var(--prose)); line-height: 1.5; }
+tbody td:first-child { font-weight: 600; color: hsl(var(--foreground)); }
+.tbl-note { margin-top: 14px; background: hsl(var(--muted)); border-left: 2px solid hsl(var(--accent)); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.8125rem; color: hsl(var(--secondary-foreground)); }
+.tbl-note strong { color: hsl(var(--accent)); }
+
+
+/* ── PULL QUOTE ── */
+.pq { margin: 2.6rem 0; padding: 4px 0 4px 26px; border-left: 2px solid hsl(var(--accent)); }
+.pq p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.375rem, 2.2vw, 1.625rem); font-weight: 400; line-height: 1.35; color: hsl(var(--foreground)); margin: 0; }
+.pq cite { display: block; margin-top: 14px; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: hsl(var(--subtle)); font-style: normal; }
+
+
+/* ── INSIGHT ITEMS ── */
+.insight-item { background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-left: 3px solid hsl(var(--accent)); border-radius: 0 14px 14px 0; padding: 22px 26px; margin: 1.6rem 0; }
+.insight-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 10px; }
+.insight-item h3 { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; color: hsl(var(--foreground)); margin: 0 0 10px; }
+.insight-item p { font-size: 0.9375rem; line-height: 1.7; color: hsl(var(--prose)); margin: 0; }
+
+
+/* ── AUTHOR PROOF ── */
+.author-proof { border: 1px solid hsl(var(--border) / 0.85); border-top: 3px solid hsl(var(--accent)); background: #fff; border-radius: 18px; padding: 32px 36px; margin: 3rem 0; display: grid; grid-template-columns: 56px 1fr; gap: 24px; align-items: start; box-shadow: var(--layer-1); }
+.author-proof-avatar { width: 56px; height: 56px; border-radius: 50%; background: hsl(var(--foreground)); color: hsl(var(--background)); display: grid; place-items: center; font-family: var(--font-heading); font-size: 17px; font-weight: 800; flex: none; }
+.author-proof-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 7px; }
+.author-proof-name { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; color: hsl(var(--foreground)); margin-bottom: 3px; }
+.author-proof-title { font-size: 12.5px; color: hsl(var(--muted-foreground)); margin-bottom: 14px; }
+.author-proof-bio { font-size: 0.9063rem; line-height: 1.7; color: hsl(var(--prose)); margin-bottom: 14px; }
+.author-proof-bio p { margin-bottom: 0.8rem; }
+.author-proof-bio p:last-child { margin-bottom: 0; }
+.author-proof-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.author-proof-links a { font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; color: hsl(var(--accent)); text-decoration: none; border-bottom: 1px solid hsl(var(--accent) / 0.35); padding-bottom: 2px; }
+.author-proof-links a:hover { border-color: hsl(var(--accent)); }
+
+
+/* ── CTA ── */
+.cta { position: relative; overflow: hidden; background: hsl(var(--foreground)); border-radius: 22px; padding: 44px 40px; margin: 3rem 0 0; text-align: center; }
+.cta::before { content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%); width: 70%; height: 200%; background: radial-gradient(closest-side, hsl(var(--accent) / 0.32), transparent); pointer-events: none; }
+.cta > * { position: relative; }
+.cta h2 { font-family: var(--font-heading) !important; font-size: clamp(1.5rem, 2.6vw, 1.875rem) !important; font-weight: 800 !important; letter-spacing: -0.03em !important; color: hsl(var(--background)) !important; padding-left: 0 !important; margin: 0 0 12px !important; }
+.cta h2::before { display: none !important; }
+.cta p { color: hsl(var(--background) / 0.72); font-size: 0.9688rem; max-width: 52ch; margin: 0 auto 26px; }
+.cta-btn { display: inline-block; background: hsl(var(--background)); color: hsl(var(--foreground)); padding: 13px 24px; border-radius: 0.5rem; font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em; text-decoration: none; transition: background-color 0.2s ease, color 0.2s ease; }
+.cta-btn:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)) !important; }
+.cta-rule { border: none; border-top: 1px solid hsl(var(--background) / 0.16); margin: 28px 0; }
+.cta-contact { font-size: 0.8438rem; color: hsl(var(--background) / 0.6); line-height: 1.7; }
+.cta-contact a { color: hsl(var(--background) / 0.72); text-decoration: none; }
+.cta-contact a:hover { color: hsl(var(--background)); }
+
+
+/* ── SIDEBAR ── */
+.s-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); border-bottom: 1px solid hsl(var(--border)); padding-bottom: 9px; margin-bottom: 14px; }
+.s-toc { list-style: none; margin-bottom: 36px; }
+.s-toc li { padding: 6px 0; border-bottom: 1px solid hsl(var(--border) / 0.7); font-size: 0.8125rem; }
+.s-toc li:last-child { border-bottom: none; }
+.s-toc li a { color: hsl(var(--muted-foreground)); text-decoration: none; display: block; line-height: 1.4; font-weight: 500; transition: color 0.15s ease; }
+.s-toc li a:hover { color: hsl(var(--accent)); }
+.s-fig { margin-bottom: 10px; padding: 18px; text-align: center; border-radius: 12px; background: hsl(var(--foreground)); }
+.s-fig-n { font-family: var(--font-heading); font-size: 1.875rem; font-weight: 800; color: hsl(var(--background)); line-height: 1; }
+.s-fig-l { font-size: 11px; letter-spacing: 0.01em; color: hsl(var(--background) / 0.68); margin-top: 6px; line-height: 1.45; }
+.s-src { list-style: none; margin-bottom: 36px; }
+.s-src li { padding: 6px 0; border-bottom: 1px solid hsl(var(--border) / 0.7); font-size: 0.7813rem; }
+.s-src li:last-child { border-bottom: none; }
+.s-src li a { color: hsl(var(--muted-foreground)); text-decoration: none; line-height: 1.4; transition: color 0.15s ease; }
+.s-src li a:hover { color: hsl(var(--accent)); }
+.s-bio { font-size: 0.8125rem; color: hsl(var(--muted-foreground)); line-height: 1.65; }
+.s-bio strong { color: hsl(var(--foreground)); }
+.s-bio a { color: hsl(var(--accent)); text-decoration: none; }
+.s-bio a:hover { text-decoration: underline; }
+
+
+/* ── FOOTER ── */
+footer { background: hsl(var(--card)); border-top: 1px solid hsl(var(--border)); padding: 30px 40px; text-align: center; font-size: 11px; letter-spacing: 0.02em; color: hsl(var(--subtle)); }
+footer a { color: hsl(var(--muted-foreground)); text-decoration: none; }
+footer a:hover { color: hsl(var(--accent)); }
+footer p + p { margin-top: 8px; }
+
+
+/* ── Added: breadcrumb, sources, method box, corrections, related reading ── */
+.byline-name a { color: inherit; text-decoration: none; border-bottom: 1px solid hsl(var(--border)); }
+.byline-name a:hover { border-bottom-color: hsl(var(--accent)); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 18px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; color: hsl(var(--subtle)); }
+.crumbs a { color: inherit; text-decoration: none; border-bottom: 1px solid hsl(var(--border)); }
+.crumbs a:hover { color: hsl(var(--accent)); }
+.method-box { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-left: 3px solid hsl(var(--ledger)); border-radius: 0.5rem; padding: 18px 22px; margin: 1.4rem 0 1.8rem; }
+.method-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--ledger)); margin-bottom: 8px; }
+.method-box ul { margin: 0; padding-left: 1.1rem; }
+.method-box li { font-size: 0.9375rem; line-height: 1.6; color: hsl(var(--prose)); margin: 0 0 6px; }
+.source-list { padding-left: 2.2rem; display: grid; gap: 8px; font-size: 0.9375rem; line-height: 1.55; color: hsl(var(--prose)); }
+.source-list a { color: hsl(var(--ledger)); text-decoration: underline; text-underline-offset: 2px; }
+.corrections { list-style: none; padding: 0; display: grid; gap: 10px; font-size: 0.9375rem; line-height: 1.6; color: hsl(var(--prose)); }
+.corrections li { border-left: 2px solid hsl(var(--accent)); padding-left: 14px; }
+.corrections time { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: hsl(var(--subtle)); }
+.related-reading { margin: 2.2rem 0; padding: 18px 22px; border: 1px solid hsl(var(--border)); border-radius: 0.5rem; background: hsl(var(--card)); }
+.related-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 8px; }
+.related-reading ul { margin: 0; padding-left: 1.1rem; }
+.related-reading li { font-size: 0.9375rem; line-height: 1.55; margin: 0 0 6px; }
+.related-reading a { color: hsl(var(--foreground)); text-decoration: underline; text-underline-offset: 2px; }
+.cta-contact a { text-decoration: underline; text-underline-offset: 2px; }
+
+
+/* ============================================================
+   VISA ARTICLE — topic-specific components
+   Built on the same tokens as the finance article. New classes
+   only; nothing here redefines a shared component's meaning.
+   ============================================================ */
+:root { --mh: 61px; }
+main [id] { scroll-margin-top: 88px; }
+
+/* ── HERO: seal + case file ── */
+.hero-inner { align-items: center; }
+.hero-aside { display: grid; gap: 26px; align-self: center; }
+.seal-wrap { display: flex; justify-content: center; padding: 10px 0 4px; }
+.seal {
+  width: 176px; height: 176px; border-radius: 50%;
+  border: 1.5px solid hsl(var(--accent));
+  box-shadow: 0 0 0 7px hsl(var(--background)), 0 0 0 8.5px hsl(var(--accent) / 0.85);
+  color: hsl(var(--accent));
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+  text-align: center; transform: rotate(-7deg); mix-blend-mode: multiply; opacity: 0.9;
+  animation: seal-press 0.7s cubic-bezier(.2, .9, .3, 1) 0.15s both;
+}
+.seal span { display: block; padding: 0 12px; }
+.seal .s-top { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; white-space: nowrap; text-transform: uppercase; }
+.seal .s-main { font-family: var(--font-heading); font-style: italic; font-weight: 600; font-size: 17px; line-height: 1.15; letter-spacing: -0.01em; }
+.seal .s-date { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--secondary-foreground)); }
+@keyframes seal-press { from { opacity: 0; transform: rotate(-7deg) scale(1.35); } to { opacity: 0.9; transform: rotate(-7deg) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .seal { animation: none; } }
+
+.hero-vitals { padding: 22px 24px 18px; }
+.vitals-head { display: block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--accent)); padding-bottom: 10px; margin-bottom: 2px; border-bottom: 1px solid hsl(var(--border) / 0.8); }
+.vital-row { gap: 12px; }
+.vital-label { font-size: 11.5px; font-weight: 500; letter-spacing: 0.01em; max-width: 104px; }
+.vital-val.mono { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 500; letter-spacing: -0.02em; }
+.vital-val { white-space: nowrap; }
+.vital-val.sm { font-size: 1.2rem; }
+.vital-val.quiet { font-size: 1.1rem; color: hsl(var(--subtle)); }
+.vital-row > div { text-align: right; }
+.vital-source { max-width: 150px; margin-left: auto; text-align: right; }
+
+aside.stick { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+
+/* ── MOBILE JUMP BAR (the sidebar's tab-jump links, for small screens) ── */
+.jumpbar { display: none; }
+
+/* ── SIDEBAR TOC as a rail with an active marker ── */
+.s-toc { border-left: 1px solid hsl(var(--border)); margin-bottom: 36px; }
+.s-toc li { padding: 0; border-bottom: none; }
+.s-toc li a { position: relative; padding: 6px 0 6px 16px; font-size: 0.8125rem; transition: color 0.15s ease; }
+.s-toc li a::before { content: ''; position: absolute; left: -1px; top: 4px; bottom: 4px; width: 2px; border-radius: 2px; background: transparent; transition: background-color 0.15s ease; }
+.s-toc li a.is-active { color: hsl(var(--accent)); font-weight: 600; }
+.s-toc li a.is-active::before { background: hsl(var(--accent)); }
+.s-fig-n.mono { font-family: var(--font-mono); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.03em; }
+
+/* ── FIGURES (docket-numbered) ── */
+figure.fig { margin: 2.2rem 0; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: 16px; overflow: hidden; box-shadow: var(--layer-1); }
+figure.fig.wide { margin-left: -32px; margin-right: -32px; }
+figure.fig img { display: block; width: 100%; height: auto; background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border) / 0.8); }
+figure.fig figcaption { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: baseline; padding: 13px 20px 15px; font-size: 0.8438rem; line-height: 1.55; color: hsl(var(--secondary-foreground)); }
+.fig-n { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); white-space: nowrap; }
+
+/* ── DOCKET TIMELINE ── */
+.docket { margin: 2.2rem 0 2.6rem; padding: 24px 28px 28px; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: 16px; box-shadow: var(--layer-1); }
+.docket-eyebrow { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 6px; }
+.docket-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.35; color: hsl(var(--foreground)); margin-bottom: 26px; max-width: 60ch; }
+.docket-track { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+.d-node { position: relative; padding-top: 26px; }
+.d-node::before { content: ''; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: hsl(var(--ledger) / 0.28); }
+.d-node:first-child::before { left: 50%; }
+.d-node:last-child::before { right: 50%; background: hsl(var(--accent) / 0.45); }
+.d-node::after { content: ''; position: absolute; top: 0; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; border: 2px solid hsl(var(--ledger)); }
+.d-node.is-target::after { background: hsl(var(--accent)); border-color: hsl(var(--accent)); box-shadow: 0 0 0 5px hsl(var(--accent) / 0.16); }
+.d-date { display: block; text-align: center; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: hsl(var(--ledger)); margin-bottom: 6px; }
+.d-label { display: block; text-align: center; font-size: 0.8438rem; line-height: 1.45; color: hsl(var(--prose)); padding: 0 12px; }
+.d-node.is-target .d-date { color: hsl(var(--accent)); }
+.d-node.is-target .d-label { color: hsl(var(--foreground)); font-weight: 500; }
+
+/* ── CITATION CARDS (replace the margin notes) ── */
+.cite { margin: -0.3rem 0 1.9rem; padding: 12px 16px 13px; background: hsl(var(--card)); border: 1px solid hsl(var(--border) / 0.85); border-left: 3px solid hsl(var(--ledger)); border-radius: 0 10px 10px 0; }
+.cite-label { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.05em; color: hsl(var(--ledger)); margin-bottom: 4px; line-height: 1.4; }
+.cite-body { display: block; font-size: 0.8438rem; line-height: 1.58; color: hsl(var(--secondary-foreground)); }
+
+/* ── BRIEFCASE CHECK (interactive) ── */
+.lab { margin: 2.2rem 0; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: 16px; box-shadow: var(--layer-1); overflow: hidden; }
+.lab-head { padding: 18px 24px 16px; background: hsl(var(--card)); border-bottom: 1px solid hsl(var(--border) / 0.8); }
+.lab-eyebrow { display: block; font-family: var(--font-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: hsl(var(--accent)); margin-bottom: 6px; }
+.lab-title { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.015em; color: hsl(var(--foreground)); }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+.lab-controls { padding: 22px 24px 20px; border-right: 1px solid hsl(var(--border) / 0.8); }
+.lab-price-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.lab-price-label { font-size: 0.8125rem; font-weight: 600; color: hsl(var(--secondary-foreground)); }
+.lab-price { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; color: hsl(var(--foreground)); }
+.lab input[type="range"] { width: 100%; accent-color: hsl(var(--ledger)); cursor: pointer; }
+.lab-scale { position: relative; height: 34px; margin-top: 4px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; color: hsl(var(--subtle)); }
+.lab-scale span { position: absolute; top: 0; white-space: nowrap; }
+.lab-scale .ls-worth { left: 0; }
+.lab-scale .ls-cap { left: 72.7%; transform: translateX(-50%); color: hsl(var(--accent)); }
+.lab-scale .ls-cap::before { content: ''; position: absolute; left: 50%; top: -8px; width: 1px; height: 6px; background: hsl(var(--accent)); }
+.lab-note { margin: 10px 0 0 !important; font-size: 0.78rem !important; line-height: 1.55 !important; color: hsl(var(--subtle)) !important; }
+.lab-checks { list-style: none; padding: 10px 24px; }
+.lab-check { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid hsl(var(--border) / 0.7); font-size: 0.875rem; color: hsl(var(--foreground)); }
+.lab-check:last-child { border-bottom: none; }
+.lab-ico { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid hsl(var(--ledger)); background: hsl(var(--ledger) / 0.1); color: hsl(var(--ledger)); font-size: 12px; font-weight: 700; line-height: 1; }
+.lab-state { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: hsl(var(--ledger)); text-align: right; }
+.lab-check[data-state="fail"] .lab-ico { border-color: hsl(var(--accent)); background: hsl(var(--accent) / 0.1); color: hsl(var(--accent)); }
+.lab-check[data-state="fail"] .lab-state { color: hsl(var(--accent)); }
+.lab-check[data-state="skip"] { color: hsl(var(--muted-foreground)); }
+.lab-check[data-state="skip"] .lab-ico { border: 1.5px dashed hsl(var(--subtle)); background: transparent; color: hsl(var(--subtle)); }
+.lab-check[data-state="skip"] .lab-state { color: hsl(var(--subtle)); }
+.lab-result { padding: 15px 24px 17px; background: hsl(var(--card)); border-top: 1px solid hsl(var(--border) / 0.8); font-size: 0.9063rem; line-height: 1.6; color: hsl(var(--foreground)); }
+main.body .lab-result { margin: 0; font-size: 0.9063rem; color: hsl(var(--foreground)); }
+
+/* ── RAIL TABLE: the void row ── */
+table.rails tbody td.muted { color: hsl(var(--muted-foreground)); }
+table.rails tr.row-void td { background: repeating-linear-gradient(135deg, hsl(var(--accent) / 0.07) 0 7px, transparent 7px 14px); color: hsl(var(--secondary-foreground)); border-top: 1px dashed hsl(var(--accent) / 0.5); }
+table.rails tr.row-void td:first-child { color: hsl(var(--accent)); font-weight: 700; }
+table.rails tr.row-void:hover td { background: repeating-linear-gradient(135deg, hsl(var(--accent) / 0.09) 0 7px, transparent 7px 14px); }
+
+/* ── COUNTERPOINT CARDS (insight pattern) ── */
+.insight-item .cite { margin: 16px 0 0; background: hsl(var(--muted)); border-color: transparent; border-left-color: hsl(var(--ledger)); }
+.insight-item p.cp-lead { margin-bottom: 0; }
+
+/* ── SCOPE CALLOUT chips ── */
+.scope-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.scope-chip { display: inline-flex; gap: 8px; align-items: baseline; padding: 6px 12px; border-radius: 999px; border: 1px solid hsl(var(--accent) / 0.3); background: hsl(var(--background) / 0.7); font-size: 0.78rem; color: hsl(var(--secondary-foreground)); }
+.scope-chip b { font-family: var(--font-mono); font-weight: 500; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: hsl(var(--accent)); }
+
+/* ── FAQ (static, numbered) ── */
+.faq-list { counter-reset: faq; margin: 1.4rem 0 0; }
+.faq-item { counter-increment: faq; }
+.faq-q { margin-top: 0; font-family: var(--font-heading); display: flex !important; justify-content: flex-start !important; align-items: baseline; gap: 14px !important; }
+.faq-q::before { content: 'Q.0' counter(faq); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; color: hsl(var(--accent)); flex: none; }
+.faq-q::after { content: none !important; }
+.faq-a p { margin: 0 0 0 !important; font-size: 0.9375rem !important; line-height: 1.68 !important; padding-left: 52px; }
+
+/* ── VERDICT BAND ── */
+.verdict { background: hsl(var(--foreground)); border-radius: 20px; padding: 30px 36px 32px; margin: 2rem 0; position: relative; overflow: hidden; }
+.verdict::before { content: ''; position: absolute; top: -60%; right: -10%; width: 60%; height: 220%; background: radial-gradient(closest-side, hsl(var(--accent) / 0.28), transparent); pointer-events: none; }
+.verdict > * { position: relative; }
+.verdict-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: hsl(var(--background) / 0.6); margin-bottom: 12px; }
+main.body .verdict p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: hsl(var(--background) / 0.88); }
+
+/* ── MID-ARTICLE CTA (article-cta.css loads later, so selectors are doubled up) ── */
+main.body aside.aw-cta { width: auto; max-width: none; margin: 2.4rem 0; padding: 18px 22px 20px; background: hsl(var(--card)); border: 1px solid hsl(var(--border) / 0.85); border-left: 3px solid hsl(var(--accent)); border-radius: 0 14px 14px 0; font-size: 0.9688rem; line-height: 1.6; color: hsl(var(--prose)); }
+main.body aside.aw-cta p { margin: 0 0 0.6rem; font-size: inherit; }
+main.body aside.aw-cta p:last-child { margin-bottom: 0; }
+main.body aside.aw-cta strong { color: hsl(var(--foreground)); }
+main.body aside.aw-cta a { color: hsl(var(--accent)); font-weight: 600; text-decoration: none; border-bottom: 1px solid hsl(var(--accent) / 0.35); }
+main.body aside.aw-cta a:hover { border-bottom-color: hsl(var(--accent)); }
+
+/* ── END CTA BAND ── */
+.cta-title { font-family: var(--font-heading); font-size: clamp(1.5rem, 2.6vw, 1.875rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; color: hsl(var(--background)); margin: 0 0 12px; text-wrap: balance; }
+main.body .cta p.cta-lede { color: hsl(var(--background) / 0.72); font-size: 0.9688rem; max-width: 58ch; margin: 0 auto 26px; }
+main.body .cta a.cta-btn { display: inline-block; color: hsl(var(--foreground)); text-decoration: none; }
+main.body .cta a.cta-btn:hover { color: hsl(var(--accent-foreground)); }
+
+/* ── RELATED GRID ── */
+.rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 1.4rem 0 0; list-style: none; }
+.rel-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: 14px; transition: border-color 0.2s ease, transform 0.3s ease; }
+.rel-card:hover { border-color: hsl(var(--accent) / 0.5); transform: translateY(-2px); }
+main.body a.rel-title { font-family: var(--font-heading); font-size: 0.9688rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; color: hsl(var(--foreground)); text-decoration: none; }
+main.body a.rel-title:hover { color: hsl(var(--accent)); }
+.rel-desc { font-size: 0.8125rem; line-height: 1.55; color: hsl(var(--muted-foreground)); }
+.related-label-h { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); margin: 2.4rem 0 0 !important; padding: 0 !important; }
+main.body h3.related-label-h::before, main.body h3.author-proof-label::before { content: none; }
+main.body h3.author-proof-label { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: hsl(var(--accent)); margin: 0 0 7px; }
+
+/* ── SOURCES ── */
+.source-list li { padding-left: 4px; }
+main.body h2#sources { margin-top: 3.4rem; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  :root { --mh: 61px; }
+  main [id] { scroll-margin-top: 126px; }
+  .masthead-inner { padding: 12px 20px; }
+  .masthead-meta { display: none; }
+  .editors-note-inner { padding: 12px 20px; flex-direction: column; gap: 8px; }
+  .hero-inner { grid-template-columns: 1fr; padding: 40px 20px 36px; gap: 26px; }
+  .hero-aside { grid-template-columns: 1fr; justify-items: start; }
+  .hero-vitals { display: none; }
+  .seal-wrap { justify-content: flex-start; padding: 8px 0 8px 10px; }
+  .seal { width: 128px; height: 128px; gap: 4px; box-shadow: 0 0 0 5px hsl(var(--background)), 0 0 0 6.5px hsl(var(--accent) / 0.85); }
+  .seal span { padding: 0 14px; }
+  .seal .s-top, .seal .s-date { font-size: 8px; letter-spacing: 0.1em; }
+  .seal .s-top { white-space: normal; line-height: 1.35; }
+  .seal .s-main { font-size: 13px; }
+  .page { grid-template-columns: 1fr; padding: 0 20px; }
+  aside.stick { display: none; }
+  .jumpbar { display: block; position: sticky; top: var(--mh); z-index: 90; background: hsl(var(--background) / 0.9); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-bottom: 1px solid hsl(var(--border) / 0.6); }
+  .jumpbar ul { display: flex; gap: 8px; list-style: none; overflow-x: auto; padding: 10px 20px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 18px, #000 calc(100% - 28px), transparent); }
+  .jumpbar ul::-webkit-scrollbar { display: none; }
+  .jumpbar a { display: block; white-space: nowrap; padding: 7px 13px; border: 1px solid hsl(var(--border)); border-radius: 999px; background: hsl(var(--background) / 0.7); color: hsl(var(--muted-foreground)); font: 500 12.5px/1 var(--font-body); text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
+  .jumpbar a.is-active { border-color: hsl(var(--accent)); background: hsl(var(--accent) / 0.08); color: hsl(var(--accent)); }
+  main.body h2 { font-size: 1.375rem; }
+  .tbl-wrap { margin-left: 0; margin-right: 0; padding: 20px 18px 16px; }
+  figure.fig.wide { margin-left: 0; margin-right: 0; }
+  .docket { padding: 22px 20px 22px; }
+  .docket-track { grid-template-columns: 1fr; gap: 20px; }
+  .d-node { padding: 0 0 0 30px; }
+  .d-node::before, .d-node:first-child::before, .d-node:last-child::before { top: 4px; bottom: -22px; left: 6px; right: auto; width: 2px; height: auto; }
+  .d-node:last-child::before { display: none; }
+  .d-node::after { top: 2px; left: 0; margin-left: 0; }
+  .d-date, .d-label { text-align: left; padding: 0; }
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-controls { border-right: none; border-bottom: 1px solid hsl(var(--border) / 0.8); }
+  .rel-grid { grid-template-columns: 1fr; }
+  .author-proof { grid-template-columns: 1fr; }
+  .author-proof-avatar { display: none; }
+  .verdict { padding: 26px 24px 28px; }
+  .cta { padding: 34px 24px; }
+  .faq-a p { padding-left: 0; }
+  footer { padding: 24px 20px; }
+}
 @media (max-width: 560px) {
   .share { position: static; }
   .share-trigger { width: 36px; padding: 0; justify-content: center; }
   .share-trigger-label { display: none; }
   .share-panel { position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; padding: 10px; border-radius: 20px; transform: translateY(16px); transform-origin: bottom center; }
+  figure.fig figcaption { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* IBM Plex Mono ships in 400/500 only; keep labels at 500 so the browser never fakes a bold */
+.en-badge, .hero-tag, .tldr-label, .tbl-eyebrow, .insight-label, .s-label, .author-proof-label { font-weight: 500; }
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/article-cta.css"></head>
 <body>
 
-<div class="page">
+<div id="progress-bar" aria-hidden="true"></div>
 
 <!-- ── MASTHEAD ── -->
 <header class="masthead" id="masthead">
@@ -714,7 +1036,7 @@ section[id] { scroll-margin-top: 88px; }
     </a>
     <div class="masthead-right">
       <nav class="masthead-meta" aria-label="Article details">
-        <a href="https://ashutoshwrites.online" aria-label="Return to portfolio homepage">Portfolio</a>
+        <a href="https://ashutoshwrites.online/services">Services</a>
         <span>Fintech &amp; AI</span>
         <span>Sept 2026</span>
       </nav>
@@ -746,139 +1068,178 @@ section[id] { scroll-margin-top: 88px; }
 </header>
 <span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
 
-  <header class="hero">
-    <div class="hero-text">
-      <h1>Visa Already Decided Who Eats the Loss When Your AI Agent Buys the Wrong Thing</h1>
-      <p class="dek">Visa's April 2026 Core Rules update routes agent-initiated purchases into the same card-not-present dispute machinery as everything else. Here's what that actually means, checked against primary sources rather than restated from secondary coverage.</p>
-      <div class="byline-row">
-        <span class="name"><a href="/author/ashutosh-mahapatra" rel="author" style="color:inherit">Ashutosh Mahapatra</a></span>
-        <span class="meta">Sept 11, 2026 · 9 min read</span>
-      </div>
-    </div>
-    <div class="stamp-wrap">
-      <div class="stamp" aria-hidden="true">
-        <span class="s-top">furnished, not stolen</span>
-        <span class="s-main">authorization<br>confirmed</span>
-        <span class="s-date">18 apr 2026</span>
-      </div>
-    </div>
-  </header>
+<!-- EDITORIAL NOTE -->
+<div class="editors-note">
+  <div class="editors-note-inner">
+    <span class="en-badge">&#9670;&nbsp; Editorial note</span>
+    <p class="en-text">Speculative, self-initiated — not commissioned. Every rule, code, and date below is checked against a primary source or a named outlet as of September 2026. Where I couldn't independently verify something — Visa's actual rulebook text isn't public — I've said so instead of inventing a citation that sounds more precise than my research actually was. Last verified Sept 11, 2026 — I'll update this note if a network changes a rule this piece describes, given how fast that's already happened once.</p>
+  </div>
+</div>
 
-  <div class="editorial-note">
-    <span class="label">Editorial note</span>
-    <p>Speculative, self-initiated — not commissioned. Every rule, code, and date below is checked against a primary source or a named outlet as of September 2026. Where I couldn't independently verify something — Visa's actual rulebook text isn't public — I've said so instead of inventing a citation that sounds more precise than my research actually was. Last verified Sept 11, 2026 — I'll update this note if a network changes a rule this piece describes, given how fast that's already happened once.</p>
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="https://ashutoshwrites.online/">Home</a><span aria-hidden="true">/</span><a href="https://ashutoshwrites.online/research">Research</a><span aria-hidden="true">/</span><span aria-current="page">Visa agentic commerce dispute rules</span></nav>
+      <div class="hero-tag">Payments Brief &nbsp; Agentic Commerce</div>
+      <h1>Visa Already Decided Who Eats the Loss When Your AI Agent Buys the Wrong Thing</h1>
+      <p class="hero-deck">Visa's April 2026 Core Rules update routes agent-initiated purchases into the same card-not-present dispute machinery as everything else. Here's what that actually means, checked against primary sources rather than restated from secondary coverage.</p>
+      <div class="hero-byline">
+        <div class="byline-dot">AM</div>
+        <div class="byline-text">
+          <span class="byline-name"><a href="/author/ashutosh-mahapatra" rel="author">Ashutosh Mahapatra</a></span>
+          <span class="byline-meta">Founder, Ashutosh Writes &middot; <time datetime="2026-09-11">Sept 11, 2026</time> &middot; 9 min read</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="seal-wrap">
+        <div class="seal" aria-hidden="true">
+          <span class="s-top">furnished, not stolen</span>
+          <span class="s-main">authorization<br>confirmed</span>
+          <span class="s-date">18 apr 2026</span>
+        </div>
+      </div>
+      <div class="hero-vitals">
+        <span class="vitals-head">Case file</span>
+        <div class="vital-row">
+          <span class="vital-label">Visa Core Rules update takes effect</span>
+          <div><div class="vital-val sm ember">Apr 18, 2026</div><span class="vital-source">Agent purchases routed into card-not-present disputes</span></div>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label">Fraud disputes a valid agent token defeats</span>
+          <div><div class="vital-val mono">10.4 &middot; 4837</div><span class="vital-source">Visa condition &middot; Mastercard reason code</span></div>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label">Credit-card liability cap</span>
+          <div><div class="vital-val">$50</div><span class="vital-source">Reg Z / Fair Credit Billing Act</span></div>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label">Dispute path on x402 stablecoin rails</span>
+          <div><div class="vital-val ember">None</div><span class="vital-source">Settlement is final on submission</span></div>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label">Jurisdiction</span>
+          <div><div class="vital-val quiet">U.S. only</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JUMP BAR (small screens) -->
+<nav class="jumpbar" id="jumpbar" aria-label="Jump to a section">
+  <ul>
+<li><a href="#facts">Key facts</a></li>
+<li><a href="#timeline">Seven-month timeline</a></li>
+<li><a href="#what-changed">What Visa changed</a></li>
+<li><a href="#reg-e">The Reg E assumption</a></li>
+<li><a href="#signature">What a signature proves</a></li>
+<li><a href="#rails">Rail-by-rail table</a></li>
+<li><a href="#objection">The objection</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#closing">What it doesn’t touch</a></li>
+<li><a href="#sources">References</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+<main class="body" id="article">
+
+  <section id="intro-copy" aria-label="Introduction">
+    <p class="dropcap">Visa updated its Core Rules on April 18, 2026, to formally cover what happens when an AI agent, not a person, completes a purchase. Law360 covered it in late May, in a piece by three payments lawyers with the dry headline "Visa's Agentic Payment Rules Expose Compliance Tensions." A separate legal analysis, part of a multi-part series on network rules and agentic commerce, made the sharper point: Visa didn't write new consumer protections. It routed agent-initiated purchases into the dispute machinery that already exists for every other card-not-present transaction.</p>
+    <p>That's the whole story, and it's a smaller story than the coverage around agentic commerce generally suggests. Nobody's arguing anymore about whether AI agents will shop for people — Visa's own numbers, cited in its October 2025 launch materials, put AI-driven traffic to U.S. retail sites up over 4,700% year over year. The argument that's actually still open is who eats it when the agent gets something wrong. Visa answered that question for its own rails in April. Most people using an agent checkout feature this year have no idea it happened.</p>
+  </section>
+
+  <div class="tldr-block" id="facts">
+    <div class="tldr-label">Key Facts</div>
+    <ul>
+      <li>Visa's April 18, 2026 Core Rules update didn't add new consumer protections for agent purchases — it routed them into the <strong>existing card-not-present dispute process</strong>, the same one used for any web checkout.</li>
+      <li>A validly signed agent token (AP2, Verifiable Intent, or TAP) defeats a fraud dispute automatically. <strong>None of the three verify whether the purchase itself was a good decision</strong> — only whether the agent was authorized to make it.</li>
+      <li>On stablecoin rails like x402, there's <strong>no dispute mechanism to route into at all</strong> — settlement is final the moment it clears.</li>
+      <li>This is a U.S. card-network analysis specifically. EU and UK consumers already have a standing right of withdrawal on most online purchases that changes the calculus (more on this below).</li>
+    </ul>
   </div>
 
-  <article>
-
-    <section class="intro">
-      <p>Visa updated its Core Rules on April 18, 2026, to formally cover what happens when an AI agent, not a person, completes a purchase. Law360 covered it in late May, in a piece by three payments lawyers with the dry headline "Visa's Agentic Payment Rules Expose Compliance Tensions." A separate legal analysis, part of a multi-part series on network rules and agentic commerce, made the sharper point: Visa didn't write new consumer protections. It routed agent-initiated purchases into the dispute machinery that already exists for every other card-not-present transaction.</p>
-
-      <p>That's the whole story, and it's a smaller story than the coverage around agentic commerce generally suggests. Nobody's arguing anymore about whether AI agents will shop for people — Visa's own numbers, cited in its October 2025 launch materials, put AI-driven traffic to U.S. retail sites up over 4,700% year over year. The argument that's actually still open is who eats it when the agent gets something wrong. Visa answered that question for its own rails in April. Most people using an agent checkout feature this year have no idea it happened.</p>
-    </section>
-
-    <div class="takeaways">
-      <span class="label">Key facts</span>
-      <ul>
-        <li>Visa's April 18, 2026 Core Rules update didn't add new consumer protections for agent purchases — it routed them into the <strong>existing card-not-present dispute process</strong>, the same one used for any web checkout.</li>
-        <li>A validly signed agent token (AP2, Verifiable Intent, or TAP) defeats a fraud dispute automatically. <strong>None of the three verify whether the purchase itself was a good decision</strong> — only whether the agent was authorized to make it.</li>
-        <li>On stablecoin rails like x402, there's <strong>no dispute mechanism to route into at all</strong> — settlement is final the moment it clears.</li>
-        <li>This is a U.S. card-network analysis specifically. EU and UK consumers already have a standing right of withdrawal on most online purchases that changes the calculus (more on this below).</li>
-      </ul>
-    </div>
-
-    <figure class="article-figure figure-wide">
-      <img src="/hero-authorization-confirmed.webp" alt="Editorial illustration of an AI shopping agent's card token being cleared through checkout, stamped authorization confirmed under Visa's card-not-present rules" width="1200" height="640" decoding="async">
-      <figcaption>When an agent completes the purchase instead of a person, Visa's April 2026 update treats it as ordinary card-not-present authorization — not a new category of transaction.</figcaption>
-    </figure>
-
-    <div class="timeline-wrap">
-      <div class="timeline-label">Seven Months, Four Announcements — The Trust Layer Got Built Before the Liability Question Did</div>
-      <div class="timeline">
-        <div class="t-node">
-          <span class="t-date">Sept 16, 2025</span>
-          <span class="t-label">Google launches AP2 with 60+ partners</span>
-        </div>
-        <div class="t-node">
-          <span class="t-date">Oct 14, 2025</span>
-          <span class="t-label">Visa &amp; Cloudflare launch Trusted Agent Protocol</span>
-        </div>
-        <div class="t-node">
-          <span class="t-date">Mar 5, 2026</span>
-          <span class="t-label">Mastercard &amp; Google announce Verifiable Intent</span>
-        </div>
-        <div class="t-node is-target">
-          <span class="t-date">Apr 18, 2026</span>
-          <span class="t-label">Visa Core Rules update takes effect — this piece</span>
-        </div>
-      </div>
-    </div>
-
-    <section class="body-section">
-
-      <h2>What Visa Actually Changed on April 18</h2>
-
-      <div class="stanza">
-        <p>Visa's agentic commerce framework — the enrollment and processing rules that sit alongside Visa Intelligent Commerce and the Trusted Agent Protocol it launched with Cloudflare in October 2025 — governs how an agentic payment provider gets onboarded, what it has to disclose about the agent's identity, and how the transaction gets authorized and cleared. What I couldn't find, and what the Law360 and Lexology-syndicated coverage both note without citing a specific rule number, is any new dispute category built for the specific case of "the agent did what it was told, and what it was told to do was a mistake."</p>
-        <aside class="note">
-          <span class="note-cite">Visa · Trusted Agent Protocol</span>
-          <span class="note-body">Co-developed with Cloudflare, announced Oct. 14, 2025. Identity layer only — it doesn't move money or touch disputes.</span>
-        </aside>
-      </div>
-
-      <div class="stanza">
-        <p>So it falls back to the existing bucket: <strong>card-not-present</strong>, same as any web checkout. If you don't recognize a charge, the two live dispute paths are Visa dispute condition 10.4 (officially "Other Fraud – Card-Absent Environment") and, on the Mastercard side, reason code 4837 ("No Cardholder Authorization"). Both exist to answer one question — did the cardholder authorize this? — and both close the moment the payment processor can show a validly authenticated transaction went through. A signed agent token clears that bar without much trouble. The agent wasn't a fraudster. It had valid credentials and used them exactly as configured. That's not what either dispute code was built to catch.</p>
-        <aside class="note">
-          <span class="note-cite">Visa 10.4 · Mastercard 4837</span>
-          <span class="note-body">Both require proof the cardholder didn't authorize the charge — proof a validly signed agent token defeats by design.</span>
-        </aside>
-      </div>
-
-      <h2>The Protection Everyone Assumes Exists Is Written for a Different Kind of Mistake</h2>
-
-      <div class="stanza">
-        <p>This is where I'd push back on how most coverage frames it, including, honestly, an earlier draft of this piece. People reach for Regulation E — the federal rule that defines what counts as an "unauthorized" electronic transfer — as the backstop. And the actual text is worth reading closely, because it cuts against you more precisely than the summary version suggests. Under 12 CFR § 1005.2(m)(1), a transfer isn't "unauthorized" if it was initiated by <em>someone you furnished the access device to</em>, unless you'd already told your bank that person's authority was revoked. Hand your card token to an agent, and — in Reg E's own language — you furnished it.</p>
-        <aside class="note">
-          <span class="note-cite">12 CFR § 1005.2(m)(1)</span>
-          <span class="note-body">Excludes from "unauthorized" any transfer by a person furnished the access device — unless revoked in advance.</span>
-        </aside>
-      </div>
-
-      <div class="stanza">
-        <p>Here's the catch nobody's flagging clearly enough: <strong>Reg E covers electronic fund transfers — debit rails, bank-linked payments, ACH.</strong> Most agent checkout flows right now are running on stored <em>credit card</em> tokens, which fall under Regulation Z and the Fair Credit Billing Act instead, not Reg E. Reg Z's unauthorized-use definition is worded differently and caps consumer liability at $50 regardless. So the Reg E citation that's been circulating in agentic-commerce commentary is doing work on debit-linked agent payments that it may not actually be doing on the credit rail most agents are using today. I'm not a lawyer, and I'd want a payments attorney to confirm how courts are actually treating "furnished the access device" when the furnishing was to a piece of software instead of a person — that's genuinely unresolved as far as I can find, not settled either way. But the framework difference is real, and I haven't seen it stated plainly anywhere else covering this.</p>
-        <aside class="note">
-          <span class="note-cite">Reg Z / Fair Credit Billing Act</span>
-          <span class="note-body">Governs credit cards instead of Reg E. Different unauthorized-use test, $50 liability cap regardless of outcome.</span>
-        </aside>
-      </div>
-
-      <h2>What a Cryptographic Signature Actually Proves — and What It Doesn't</h2>
-
-      <div class="stanza">
-        <p>Two systems now exist specifically to fix the evidence problem in a dispute like this: Google's Agent Payments Protocol (AP2), which launched September 16, 2025 with more than sixty payment and technology partners, and Mastercard's Verifiable Intent, announced March 5, 2026 as a joint effort with Google, built on FIDO Alliance and W3C standards. Worth noting, because it's the kind of detail that gets flattened in secondary coverage: AP2 didn't launch with the two-mandate structure it has today. At launch it used three signed credentials — an Intent Mandate, a Cart Mandate, and a Payment Mandate. The current spec, published on the protocol's own site, has consolidated the first two into a single Checkout Mandate with open and closed states, paired with a Payment Mandate. Protocols move fast enough in 2026 that citing "the AP2 mandate structure" without a date is already slightly wrong by the time it's published.</p>
-        <aside class="note">
-          <span class="note-cite">AP2 · Sept 16, 2025 → current spec</span>
-          <span class="note-body">Launched with Intent + Cart + Payment Mandates. Current spec: Checkout Mandate (open/closed) + Payment Mandate.</span>
-        </aside>
-      </div>
-
-      <p>What both AP2 and Verifiable Intent actually create is a tamper-resistant record of what the agent was told to do. That's genuinely useful in a dispute — it settles the "did the agent go rogue" question cleanly. What it doesn't settle is whether what the agent was told to do was a good idea.</p>
-
-      <blockquote class="pull">
-        <p>"We'll have your back if something goes wrong" — a real commitment to fraud protection, not a promise that a poorly-executed-but-properly-authorized purchase gets reversed.</p>
-        <cite>Pablo Fourez, Mastercard Chief Digital Officer, FinAi News, 2026</cite>
-      </blockquote>
-
-      <p>Tell an agent to buy a leather briefcase under $200, and a signed mandate clears the instant a $200 briefcase lands in the cart. Merchant ID checks out. Spending cap checks out. Whether $200 was a reasonable price for that particular briefcase was never part of what got verified — and if it shows up looking like it's worth about $40, the signature backing the purchase is still completely valid. That's not a bug in AP2 or Verifiable Intent. It's outside the scope of what either one was built to check.</p>
-
-      <figure class="article-figure">
-        <img src="/signature-verification-comparison.webp" alt="Comparison graphic showing what a signed AP2 or Verifiable Intent mandate verifies, such as merchant ID and spending cap, versus what it never checks, such as price reasonableness or item quality" width="1200" height="420" loading="lazy" decoding="async">
-        <figcaption>A signed mandate proves the agent was authorized to spend — it was never built to check whether the spend was a good idea.</figcaption>
+  <figure class="fig wide">
+        <img src="/hero-authorization-confirmed.webp" alt="Editorial illustration of an AI shopping agent's card token being cleared through checkout, stamped authorization confirmed under Visa's card-not-present rules" width="1200" height="640" decoding="async">
+        <figcaption><span class="fig-n">Fig. 01</span><span>When an agent completes the purchase instead of a person, Visa's April 2026 update treats it as ordinary card-not-present authorization — not a new category of transaction.</span></figcaption>
       </figure>
 
-      <div class="table-wrap">
-        <div class="table-label">Quick Reference · What Actually Governs an Agent Purchase Gone Wrong</div>
-        <table class="data-table">
+  <!-- DOCKET TIMELINE -->
+  <div class="docket" id="timeline">
+    <span class="docket-eyebrow">Timeline &middot; 2025&ndash;2026</span>
+    <div class="docket-title">Seven Months, Four Announcements — The Trust Layer Got Built Before the Liability Question Did</div>
+    <ol class="docket-track">
+      <li class="d-node"><span class="d-date">Sept 16, 2025</span><span class="d-label">Google launches AP2 with 60+ partners</span></li>
+          <li class="d-node"><span class="d-date">Oct 14, 2025</span><span class="d-label">Visa &amp; Cloudflare launch Trusted Agent Protocol</span></li>
+          <li class="d-node"><span class="d-date">Mar 5, 2026</span><span class="d-label">Mastercard &amp; Google announce Verifiable Intent</span></li>
+          <li class="d-node is-target"><span class="d-date">Apr 18, 2026</span><span class="d-label">Visa Core Rules update takes effect — this piece</span></li>
+          
+    </ol>
+  </div>
+
+  <h2 id="what-changed">What Visa Actually Changed on April 18</h2>
+  <p>Visa's agentic commerce framework — the enrollment and processing rules that sit alongside Visa Intelligent Commerce and the Trusted Agent Protocol it launched with Cloudflare in October 2025 — governs how an agentic payment provider gets onboarded, what it has to disclose about the agent's identity, and how the transaction gets authorized and cleared. What I couldn't find, and what the Law360 and Lexology-syndicated coverage both note without citing a specific rule number, is any new dispute category built for the specific case of "the agent did what it was told, and what it was told to do was a mistake."</p>
+      <aside class="cite"><span class="cite-label">Visa · Trusted Agent Protocol</span><span class="cite-body">Co-developed with Cloudflare, announced Oct. 14, 2025. Identity layer only — it doesn't move money or touch disputes.</span></aside>
+  <p>So it falls back to the existing bucket: <strong>card-not-present</strong>, same as any web checkout. If you don't recognize a charge, the two live dispute paths are Visa dispute condition 10.4 (officially "Other Fraud – Card-Absent Environment") and, on the Mastercard side, reason code 4837 ("No Cardholder Authorization"). Both exist to answer one question — did the cardholder authorize this? — and both close the moment the payment processor can show a validly authenticated transaction went through. A signed agent token clears that bar without much trouble. The agent wasn't a fraudster. It had valid credentials and used them exactly as configured. That's not what either dispute code was built to catch.</p>
+      <aside class="cite"><span class="cite-label">Visa 10.4 · Mastercard 4837</span><span class="cite-body">Both require proof the cardholder didn't authorize the charge — proof a validly signed agent token defeats by design.</span></aside>
+
+  <h2 id="reg-e">The Protection Everyone Assumes Exists Is Written for a Different Kind of Mistake</h2>
+  <p>This is where I'd push back on how most coverage frames it, including, honestly, an earlier draft of this piece. People reach for Regulation E — the federal rule that defines what counts as an "unauthorized" electronic transfer — as the backstop. And the actual text is worth reading closely, because it cuts against you more precisely than the summary version suggests. Under 12 CFR § 1005.2(m)(1), a transfer isn't "unauthorized" if it was initiated by <em>someone you furnished the access device to</em>, unless you'd already told your bank that person's authority was revoked. Hand your card token to an agent, and — in Reg E's own language — you furnished it.</p>
+      <aside class="cite"><span class="cite-label">12 CFR § 1005.2(m)(1)</span><span class="cite-body">Excludes from "unauthorized" any transfer by a person furnished the access device — unless revoked in advance.</span></aside>
+  <p>Here's the catch nobody's flagging clearly enough: <strong>Reg E covers electronic fund transfers — debit rails, bank-linked payments, ACH.</strong> Most agent checkout flows right now are running on stored <em>credit card</em> tokens, which fall under Regulation Z and the Fair Credit Billing Act instead, not Reg E. Reg Z's unauthorized-use definition is worded differently and caps consumer liability at $50 regardless. So the Reg E citation that's been circulating in agentic-commerce commentary is doing work on debit-linked agent payments that it may not actually be doing on the credit rail most agents are using today. I'm not a lawyer, and I'd want a payments attorney to confirm how courts are actually treating "furnished the access device" when the furnishing was to a piece of software instead of a person — that's genuinely unresolved as far as I can find, not settled either way. But the framework difference is real, and I haven't seen it stated plainly anywhere else covering this.</p>
+      <aside class="cite"><span class="cite-label">Reg Z / Fair Credit Billing Act</span><span class="cite-body">Governs credit cards instead of Reg E. Different unauthorized-use test, $50 liability cap regardless of outcome.</span></aside>
+
+  <h2 id="signature">What a Cryptographic Signature Actually Proves — and What It Doesn't</h2>
+  <p>Two systems now exist specifically to fix the evidence problem in a dispute like this: Google's Agent Payments Protocol (AP2), which launched September 16, 2025 with more than sixty payment and technology partners, and Mastercard's Verifiable Intent, announced March 5, 2026 as a joint effort with Google, built on FIDO Alliance and W3C standards. Worth noting, because it's the kind of detail that gets flattened in secondary coverage: AP2 didn't launch with the two-mandate structure it has today. At launch it used three signed credentials — an Intent Mandate, a Cart Mandate, and a Payment Mandate. The current spec, published on the protocol's own site, has consolidated the first two into a single Checkout Mandate with open and closed states, paired with a Payment Mandate. Protocols move fast enough in 2026 that citing "the AP2 mandate structure" without a date is already slightly wrong by the time it's published.</p>
+      <aside class="cite"><span class="cite-label">AP2 · Sept 16, 2025 → current spec</span><span class="cite-body">Launched with Intent + Cart + Payment Mandates. Current spec: Checkout Mandate (open/closed) + Payment Mandate.</span></aside>
+  <p>What both AP2 and Verifiable Intent actually create is a tamper-resistant record of what the agent was told to do. That's genuinely useful in a dispute — it settles the "did the agent go rogue" question cleanly. What it doesn't settle is whether what the agent was told to do was a good idea.</p>
+
+  <blockquote class="pq">
+    <p>"We'll have your back if something goes wrong" — a real commitment to fraud protection, not a promise that a poorly-executed-but-properly-authorized purchase gets reversed.</p>
+    <cite>&mdash; Pablo Fourez, Mastercard Chief Digital Officer, FinAi News, 2026</cite>
+  </blockquote>
+
+  <p>Tell an agent to buy a leather briefcase under $200, and a signed mandate clears the instant a $200 briefcase lands in the cart. Merchant ID checks out. Spending cap checks out. Whether $200 was a reasonable price for that particular briefcase was never part of what got verified — and if it shows up looking like it's worth about $40, the signature backing the purchase is still completely valid. That's not a bug in AP2 or Verifiable Intent. It's outside the scope of what either one was built to check.</p>
+
+  <!-- BRIEFCASE CHECK -->
+  <div class="lab" id="check-lab" data-cap="200">
+    <div class="lab-head">
+      <span class="lab-eyebrow">Try it &middot; The briefcase check</span>
+      <div class="lab-title">What a signed mandate verifies at checkout</div>
+    </div>
+    <div class="lab-grid">
+      <div class="lab-controls">
+        <div class="lab-price-row">
+          <label class="lab-price-label" for="lab-price">Price the agent paid</label>
+          <output class="lab-price" id="lab-price-out" for="lab-price">$200</output>
+        </div>
+        <input id="lab-price" type="range" min="40" max="260" step="10" value="200" aria-describedby="lab-note">
+        <div class="lab-scale" aria-hidden="true"><span class="ls-worth">looks worth ~$40</span><span class="ls-cap">$200 cap</span></div>
+        <p class="lab-note" id="lab-note">Illustrates the example above. It is not a model of how AP2, Verifiable Intent or any network&rsquo;s rules engine is built.</p>
+      </div>
+      <ul class="lab-checks">
+        <li class="lab-check" data-check="sig" data-state="pass"><span class="lab-ico" aria-hidden="true">&#10003;</span><span>Signature on the mandate</span><span class="lab-state">Valid</span></li>
+        <li class="lab-check" data-check="merchant" data-state="pass"><span class="lab-ico" aria-hidden="true">&#10003;</span><span>Merchant ID</span><span class="lab-state">Matches</span></li>
+        <li class="lab-check" data-check="cap" data-state="pass"><span class="lab-ico" aria-hidden="true">&#10003;</span><span>Spending cap</span><span class="lab-state">Within $200</span></li>
+        <li class="lab-check" data-check="price" data-state="skip"><span class="lab-ico" aria-hidden="true">?</span><span>Is the price reasonable?</span><span class="lab-state">Never checked</span></li>
+      </ul>
+    </div>
+    <p class="lab-result" id="lab-result" aria-live="polite">Every check passes. Whether the agent paid $40 or $200 for a briefcase that looks like it&rsquo;s worth about $40, the signature stays valid.</p>
+  </div>
+
+  <figure class="fig">
+        <img src="/signature-verification-comparison.webp" alt="Comparison graphic showing what a signed AP2 or Verifiable Intent mandate verifies, such as merchant ID and spending cap, versus what it never checks, such as price reasonableness or item quality" width="1200" height="420" loading="lazy" decoding="async">
+        <figcaption><span class="fig-n">Fig. 02</span><span>A signed mandate proves the agent was authorized to spend — it was never built to check whether the spend was a good idea.</span></figcaption>
+      </figure>
+
+  <!-- RAIL TABLE -->
+  <div class="tbl-wrap" id="rails">
+    <span class="tbl-eyebrow">Table 01 &middot; Quick Reference</span>
+    <div class="tbl-heading">What Actually Governs an Agent Purchase Gone Wrong</div>
+    <table class="rails">
           <thead>
             <tr>
               <th>Payment rail</th>
@@ -920,72 +1281,86 @@ section[id] { scroll-margin-top: 88px; }
             </tr>
           </tbody>
         </table>
-        <p class="insight-note">Every row across the top four is a different legal test with the same ending: a validly authorized agent purchase has nowhere to go once it clears. The bottom row isn't a gap in the same table — it's <strong>a different table entirely</strong>, one with no dispute column at all.</p>
-      </div>
+    <div class="tbl-note">Every row across the top four is a different legal test with the same ending: a validly authorized agent purchase has nowhere to go once it clears. The bottom row isn't a gap in the same table — it's <strong>a different table entirely</strong>, one with no dispute column at all.</div>
+  </div>
 
-      <figure class="article-figure figure-wide">
+  <figure class="fig wide">
         <img src="/cnp-vs-x402-flow.webp" alt="Architecture diagram comparing the card-not-present dispute flow on Visa and Mastercard rails, which ends with the dispute defeated by a valid signature, against x402 stablecoin settlement, which has no dispute mechanism at all" width="1200" height="580" loading="lazy" decoding="async">
-        <figcaption>Card rails route an agent's mistake into a dispute process that a valid signature defeats. Stablecoin settlement over x402 skips the process entirely — there's nothing to file.</figcaption>
+        <figcaption><span class="fig-n">Fig. 03</span><span>Card rails route an agent's mistake into a dispute process that a valid signature defeats. Stablecoin settlement over x402 skips the process entirely — there's nothing to file.</span></figcaption>
       </figure>
 
-      <aside class="aw-cta" aria-label="Article Check offer"><p><strong>Publishing about payments, disputes or agentic commerce for your own company?</strong> Send us one of your articles. We check every claim in it and test whether AI engines cite it. It is free.</p><p><a href="https://ashutoshwrites.online/contact?src=visa-mid" data-aw-cta="visa-mid">Get a free Article Check &rarr;</a></p></aside> <h2>The Objection This Piece Hasn't Answered Yet</h2>
+  <aside class="aw-cta" aria-label="Article Check offer"><p><strong>Publishing about payments, disputes or agentic commerce for your own company?</strong> Send us one of your articles. We check every claim in it and test whether AI engines cite it. It is free.</p><p><a href="https://ashutoshwrites.online/contact?src=visa-mid" data-aw-cta="visa-mid">Get a free Article Check &rarr;</a></p></aside>
 
-      <p>There's an obvious objection to everything above, and I've been avoiding it: none of this is actually new. A human who buys the wrong size, the wrong color, or a briefcase they later decide wasn't worth $200 doesn't get a chargeback either. Buyer's remorse has never been a covered dispute reason on any card network, agent or no agent. If Visa's April update just extends that same, unremarkable rule to a new kind of shopper, it's not obvious this is a gap at all — it might just be the system doing what it's always done.</p>
+  <h2 id="objection">The Objection This Piece Hasn't Answered Yet</h2>
+  <p>There's an obvious objection to everything above, and I've been avoiding it: none of this is actually new. A human who buys the wrong size, the wrong color, or a briefcase they later decide wasn't worth $200 doesn't get a chargeback either. Buyer's remorse has never been a covered dispute reason on any card network, agent or no agent. If Visa's April update just extends that same, unremarkable rule to a new kind of shopper, it's not obvious this is a gap at all — it might just be the system doing what it's always done.</p>
+  <p>That argument has real force, and it's worth sitting with rather than waving off. But it misses two things.</p>
 
-      <p>That argument has real force, and it's worth sitting with rather than waving off. But it misses two things.</p>
+  <div class="insight-item">
+    <div class="insight-label">Counterpoint 01</div>
+    <p class="cp-lead">First, a dispute code isn't the only kind of recourse, and treating it as the only one is where a chunk of the coverage on this topic — including earlier drafts of this piece — overstates the gap. Many premium cards carry purchase-protection or extended-warranty benefits that sit entirely outside Reg E, Reg Z, and the network fraud-dispute codes; ordinary merchant return policies still apply regardless of who clicked buy; and state-level unfair-and-deceptive-practices statutes exist independently of federal EFTA/TILA machinery. None of these are guaranteed to cover an agent's bad judgment call. But "there's no chargeback for this" and "there's no recourse for this" are two different claims, and it's easy to let them blur together.</p>
+    <aside class="cite"><span class="cite-label">Recourse outside the dispute system</span><span class="cite-body">Card purchase-protection benefits, standard merchant return windows, and state UDAP statutes all operate independently of the fraud-dispute codes this piece has been walking through.</span></aside>
+  </div>
 
-      <div class="stanza">
-        <p>First, a dispute code isn't the only kind of recourse, and treating it as the only one is where a chunk of the coverage on this topic — including earlier drafts of this piece — overstates the gap. Many premium cards carry purchase-protection or extended-warranty benefits that sit entirely outside Reg E, Reg Z, and the network fraud-dispute codes; ordinary merchant return policies still apply regardless of who clicked buy; and state-level unfair-and-deceptive-practices statutes exist independently of federal EFTA/TILA machinery. None of these are guaranteed to cover an agent's bad judgment call. But "there's no chargeback for this" and "there's no recourse for this" are two different claims, and it's easy to let them blur together.</p>
-        <aside class="note">
-          <span class="note-cite">Recourse outside the dispute system</span>
-          <span class="note-body">Card purchase-protection benefits, standard merchant return windows, and state UDAP statutes all operate independently of the fraud-dispute codes this piece has been walking through.</span>
-        </aside>
+  <div class="insight-item">
+    <div class="insight-label">Counterpoint 02</div>
+    <p class="cp-lead">Second — and this is the harder gap — the dispute-code question may be the wrong legal frame to start from. When you tell an agent "buy me a leather briefcase under $200," you haven't authorized a stranger to use your card; you've delegated a task to something acting as your agent in the ordinary legal sense of that word. Principal-agent liability is centuries-old contract and tort doctrine, and it's never had to answer what happens when the agent is software that can't be sued, fired, or held personally liable. That's a genuinely open question, tested in essentially no courts as of this writing, and it sits entirely outside the card-network rulebook this piece has spent the whole time inside.</p>
+    <aside class="cite"><span class="cite-label">Amazon v. Perplexity</span><span class="cite-body">N.D. Cal., filed Nov. 4, 2025. Preliminary injunction granted Mar. 10, 2026, now on appeal to the Ninth Circuit. About whether an agent had authority to act at all — not whether an authorized agent's purchase was a good one — but evidence agent authority is already reaching real dockets.</span></aside>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">&#9873;&nbsp; Scope limit</div>
+    <p>One more scope limit worth being explicit about: every regulation this piece has walked through — Reg E, Reg Z, the FCBA — is U.S. law. It doesn't travel. Consumers in the EU and UK already have a standing right of withdrawal on most online purchases, agent-initiated or not, that would blunt a meaningful share of the "stuck with it" scenario regardless of what Visa or Mastercard do with their own dispute codes. A piece built entirely on U.S. card-network rules is describing one jurisdiction's version of this problem, not the global one — and the protocols in the timeline above are explicitly global.</p>
+    <div class="scope-chips">
+      <span class="scope-chip"><b>U.S.</b> Reg E &middot; Reg Z &middot; FCBA</span>
+      <span class="scope-chip"><b>EU &amp; UK</b> Right of withdrawal on most online purchases</span>
+    </div>
+  </div>
+
+  <h2 id="faq">Four Questions People Keep Asking Me About This</h2>
+  <div class="faq-list">
+      <div class="faq-item">
+        <h3 class="faq-q">Does "agentic commerce" mean something different from "agentic AI" generally?</h3>
+        <div class="faq-a"><p>Yes, and it's worth being precise about it because the risk profile is different. Agentic AI is the broad category — any system that plans and acts toward a goal with minimal supervision. Agentic commerce is one narrow application of that: an agent specifically doing discovery, cart-building, and payment. The commerce piece is where real money moves without a confirmation click, which is why it's drawing separate rulemaking from card networks while the broader "agentic AI" conversation stays mostly in the realm of policy papers.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">Is it actually safe to let an agent buy things for you right now?</h3>
+        <div class="faq-a"><p>For the fraud-prevention piece, yes — TAP, AP2, and Verifiable Intent all genuinely reduce the odds that a bad actor hijacks the flow. For the "will it buy the wrong thing and will you be stuck with it" piece, no meaningful new protection exists yet. Set a spending cap and treat it as a hard ceiling, not a formality — nothing in the current rule set treats it as one either.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">If Visa already settled this, why does the coverage still call it an open question?</h3>
+        <div class="faq-a"><p>Because Visa only settled it for Visa's own rails, and even the legal analyses covering this are explicit that the harder gap sits outside card networks entirely — which is where this actually gets worse, not better.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-q">If I authorize an AI agent to shop for me, can I get my money back if it makes a bad purchase?</h3>
+        <div class="faq-a"><p>Not through a fraud dispute — a validly authorized agent purchase defeats Visa dispute condition 10.4 and Mastercard's 4837 by design, the same way it would if you'd made the purchase yourself and simply regretted it. Outside the dispute system, ordinary recourse might still apply: a merchant's standard return policy, a card's purchase-protection benefit if it carries one, or state consumer-protection law. None of those are guaranteed, and none of them require proving the transaction was "unauthorized" — which is exactly why they're worth checking before assuming you're stuck.</p></div>
+      </div>
       </div>
 
-      <div class="stanza">
-        <p>Second — and this is the harder gap — the dispute-code question may be the wrong legal frame to start from. When you tell an agent "buy me a leather briefcase under $200," you haven't authorized a stranger to use your card; you've delegated a task to something acting as your agent in the ordinary legal sense of that word. Principal-agent liability is centuries-old contract and tort doctrine, and it's never had to answer what happens when the agent is software that can't be sued, fired, or held personally liable. That's a genuinely open question, tested in essentially no courts as of this writing, and it sits entirely outside the card-network rulebook this piece has spent the whole time inside.</p>
-        <aside class="note">
-          <span class="note-cite">Amazon v. Perplexity</span>
-          <span class="note-body">N.D. Cal., filed Nov. 4, 2025. Preliminary injunction granted Mar. 10, 2026, now on appeal to the Ninth Circuit. About whether an agent had authority to act at all — not whether an authorized agent's purchase was a good one — but evidence agent authority is already reaching real dockets.</span>
-        </aside>
-      </div>
+  <h2 id="closing">What Visa's Update Doesn't Touch</h2>
+  <p>Visa wrote this update for its own network. It says nothing about x402, the protocol Coinbase built specifically for agent-to-agent stablecoin payments — and this is the part I'd actually correct in how most coverage, including my own earlier framing, describes it. It isn't a case of "the rules aren't clear yet" for x402. Legal analysis of the protocol has been direct about this: x402 settles instantly on-chain and <strong>contains no mechanism for a reversal or chargeback at all</strong> — not a weaker one, not an unclear one, none. If an agent routes a purchase through a stablecoin rail instead of a card network, the entire dispute framework this piece just walked through — Reg E, Reg Z, dispute condition 10.4, reason code 4837, all of it — simply doesn't apply, because none of it was ever conditioned on the agent. It was conditioned on the card network.</p>
+  <div class="verdict">
+    <div class="verdict-label">Bottom line</div>
+    <p>So the practical version of all this: if your card runs on Visa or Mastercard rails, you're sitting on the same protections you had before an agent was involved, for better and worse. If a checkout flow settles through a stablecoin rail instead, ask before you connect it — because there may be nothing to ask for after the fact.</p>
+  </div>
 
-      <p>One more scope limit worth being explicit about: every regulation this piece has walked through — Reg E, Reg Z, the FCBA — is U.S. law. It doesn't travel. Consumers in the EU and UK already have a standing right of withdrawal on most online purchases, agent-initiated or not, that would blunt a meaningful share of the "stuck with it" scenario regardless of what Visa or Mastercard do with their own dispute codes. A piece built entirely on U.S. card-network rules is describing one jurisdiction's version of this problem, not the global one — and the protocols in the timeline above are explicitly global.</p>
+  <h2 id="sources">References</h2>
+  <ol class="source-list">
+          <li>Witherspoon, T., Carroll, A., Perfetti, M. "<a href="https://www.law360.com/articles/2479142" target="_blank" rel="noopener noreferrer">Visa's Agentic Payment Rules Expose Compliance Tensions</a>." <em>Law360</em>, May 28, 2026.</li>
+          <li>"The Payment Infrastructure Layer: How Network Rules Already Govern Agentic Commerce." Law firm analysis, syndicated via Lexology, May 2026.</li>
+          <li>Visa Inc. "<a href="https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-unveils-trusted-agent-protocol-for-ai-commerce.html" target="_blank" rel="noopener noreferrer">Visa Introduces Trusted Agent Protocol: An Ecosystem-Led Framework for AI Commerce</a>." Press release, Oct. 14, 2025.</li>
+          <li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/" target="_blank" rel="noopener noreferrer">12 CFR § 1005.2(m)(1)</a> — Regulation E, definition of unauthorized electronic fund transfer.</li>
+          <li>Mastercard chargeback reason code 4837 — "No Cardholder Authorization," standard network documentation.</li>
+          <li>Visa dispute condition 10.4 — "Other Fraud – Card-Absent Environment," standard network documentation.</li>
+          <li>Google Cloud. "<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol" target="_blank" rel="noopener noreferrer">Announcing Agent Payments Protocol (AP2)</a>." Sept. 16, 2025.</li>
+          <li><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">AP2 protocol specification</a>, ap2-protocol.org (current spec, accessed Sept. 2026).</li>
+          <li>Mastercard. "<a href="https://www.mastercard.com/au/en/news-and-trends/stories/2026/verifiable-intent.html" target="_blank" rel="noopener noreferrer">How Verifiable Intent Builds Trust in Agentic AI Commerce</a>." Mar. 5, 2026.</li>
+          <li>Fourez, P. (Mastercard Chief Digital Officer). Podcast interview, <em>FinAi News</em>, 2026.</li>
+          <li><em>Amazon.com, Inc. v. Perplexity AI, Inc.</em>, N.D. Cal., filed Nov. 4, 2025 — preliminary injunction granted Mar. 10, 2026, on appeal to the Ninth Circuit.</li>
+          <li>Directive 2011/83/EU (EU Consumer Rights Directive), Art. 9 — right of withdrawal for online purchases.</li>
+  </ol>
 
-    </section>
-
-    <section class="reference">
-      <h2>Three Questions People Keep Asking Me About This</h2>
-
-      <details>
-        <summary><span>Does "agentic commerce" mean something different from "agentic AI" generally?</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p>Yes, and it's worth being precise about it because the risk profile is different. Agentic AI is the broad category — any system that plans and acts toward a goal with minimal supervision. Agentic commerce is one narrow application of that: an agent specifically doing discovery, cart-building, and payment. The commerce piece is where real money moves without a confirmation click, which is why it's drawing separate rulemaking from card networks while the broader "agentic AI" conversation stays mostly in the realm of policy papers.</p>
-      </details>
-
-      <details>
-        <summary><span>Is it actually safe to let an agent buy things for you right now?</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p>For the fraud-prevention piece, yes — TAP, AP2, and Verifiable Intent all genuinely reduce the odds that a bad actor hijacks the flow. For the "will it buy the wrong thing and will you be stuck with it" piece, no meaningful new protection exists yet. Set a spending cap and treat it as a hard ceiling, not a formality — nothing in the current rule set treats it as one either.</p>
-      </details>
-
-      <details>
-        <summary><span>If Visa already settled this, why does the coverage still call it an open question?</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p>Because Visa only settled it for Visa's own rails, and even the legal analyses covering this are explicit that the harder gap sits outside card networks entirely — which is where this actually gets worse, not better.</p>
-      </details>
-
-      <details>
-        <summary><span>If I authorize an AI agent to shop for me, can I get my money back if it makes a bad purchase?</span><span class="toggle" aria-hidden="true"></span></summary>
-        <p>Not through a fraud dispute — a validly authorized agent purchase defeats Visa dispute condition 10.4 and Mastercard's 4837 by design, the same way it would if you'd made the purchase yourself and simply regretted it. Outside the dispute system, ordinary recourse might still apply: a merchant's standard return policy, a card's purchase-protection benefit if it carries one, or state consumer-protection law. None of those are guaranteed, and none of them require proving the transaction was "unauthorized" — which is exactly why they're worth checking before assuming you're stuck.</p>
-      </details>
-    </section>
-
-    <section class="closing">
-      <h2>What Visa's Update Doesn't Touch</h2>
-      <p>Visa wrote this update for its own network. It says nothing about x402, the protocol Coinbase built specifically for agent-to-agent stablecoin payments — and this is the part I'd actually correct in how most coverage, including my own earlier framing, describes it. It isn't a case of "the rules aren't clear yet" for x402. Legal analysis of the protocol has been direct about this: x402 settles instantly on-chain and <strong>contains no mechanism for a reversal or chargeback at all</strong> — not a weaker one, not an unclear one, none. If an agent routes a purchase through a stablecoin rail instead of a card network, the entire dispute framework this piece just walked through — Reg E, Reg Z, dispute condition 10.4, reason code 4837, all of it — simply doesn't apply, because none of it was ever conditioned on the agent. It was conditioned on the card network.</p>
-      <p>So the practical version of all this: if your card runs on Visa or Mastercard rails, you're sitting on the same protections you had before an agent was involved, for better and worse. If a checkout flow settles through a stablecoin rail instead, ask before you connect it — because there may be nothing to ask for after the fact.</p>
-    </section>
-
-    <!-- SHARE -->
-    <aside class="aw-cta" aria-label="Article Check offer"><p><strong>Need an article like this for your fintech or AI-security brand?</strong> This is a self-initiated sample of how we write: primary-source research, answer-first structure and Schema that mirrors the visible article. Send us one of your articles. We check every claim in it and test whether AI engines cite it.</p><p><a href="https://ashutoshwrites.online/contact?src=visa-end" data-aw-cta="visa-end">Get a free Article Check &rarr;</a></p></aside> <div class="share-block reveal" id="share-end">
+  <!-- SHARE -->
+  <div class="share-block" id="share-end">
       <div class="share-block-copy">
         <div class="share-block-title">Share this article</div>
         <p class="share-block-sub">Know someone who'd find this useful? Send it their way.</p>
@@ -999,51 +1374,178 @@ section[id] { scroll-margin-top: 88px; }
       </div>
     </div>
 
-    <footer class="author-footer">
-      <h3>About the Author</h3>
-      <p class="author-bio">Ashutosh Mahapatra writes research-driven long-form content across finance, AI, and digital strategy — the kind that traces every rule, code, and quote back to a primary source before it goes on the page, the way this piece does. If you're a payments company, law firm, or publication that needs fintech or AI content held to that standard, <a href="https://ashutoshwrites.online">get in touch via ashutoshwrites.online</a>.</p>
-
-            <h3>Related Reading</h3>
-      <ul class="related-list">
-        <li>
-          <a class="rel-title" href="https://ashutoshwrites.online/blog/ai-personal-finance-2026">How AI is Rewiring Personal Finance in 2026: The Data, the Tools, and What Most Coverage Gets Wrong</a>
-          <span class="rel-desc">The same trust-transfer problem, playing out in personal money management instead of checkout flows.</span>
-        </li>
-        <li>
-          <a class="rel-title" href="https://ashutoshwrites.online/blog/ai-vs-human-content-2026">AI Took Over the Internet. Now Audiences Are Revolting, and Human Creators Are Winning.</a>
-          <span class="rel-desc">Why provable human authorship is becoming a business advantage instead of just an ethical preference.</span>
-        </li>
-        <li>
-          <a class="rel-title" href="https://ashutoshwrites.online/blog/shadow-ai-inside-approved-saas">Shadow AI Inside Approved SaaS: How Agents Inherit Access</a>
-          <span class="rel-desc">Inherited access and unreviewed scope — the enterprise-software version of the same failure mode this piece covers at checkout.</span>
-        </li>
-      </ul>
-
-      <h3>References</h3>
-      <div class="references">
-        <ol>
-          <li>Witherspoon, T., Carroll, A., Perfetti, M. "<a href="https://www.law360.com/articles/2479142" target="_blank" rel="noopener noreferrer">Visa's Agentic Payment Rules Expose Compliance Tensions</a>." <em>Law360</em>, May 28, 2026.</li>
-          <li>"The Payment Infrastructure Layer: How Network Rules Already Govern Agentic Commerce." Law firm analysis, syndicated via Lexology, May 2026.</li>
-          <li>Visa Inc. "<a href="https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-unveils-trusted-agent-protocol-for-ai-commerce.html" target="_blank" rel="noopener noreferrer">Visa Introduces Trusted Agent Protocol: An Ecosystem-Led Framework for AI Commerce</a>." Press release, Oct. 14, 2025.</li>
-          <li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/" target="_blank" rel="noopener noreferrer">12 CFR § 1005.2(m)(1)</a> — Regulation E, definition of unauthorized electronic fund transfer.</li>
-          <li>Mastercard chargeback reason code 4837 — "No Cardholder Authorization," standard network documentation.</li>
-          <li>Visa dispute condition 10.4 — "Other Fraud – Card-Absent Environment," standard network documentation.</li>
-          <li>Google Cloud. "<a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol" target="_blank" rel="noopener noreferrer">Announcing Agent Payments Protocol (AP2)</a>." Sept. 16, 2025.</li>
-          <li><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">AP2 protocol specification</a>, ap2-protocol.org (current spec, accessed Sept. 2026).</li>
-          <li>Mastercard. "<a href="https://www.mastercard.com/au/en/news-and-trends/stories/2026/verifiable-intent.html" target="_blank" rel="noopener noreferrer">How Verifiable Intent Builds Trust in Agentic AI Commerce</a>." Mar. 5, 2026.</li>
-          <li>Fourez, P. (Mastercard Chief Digital Officer). Podcast interview, <em>FinAi News</em>, 2026.</li>
-          <li><em>Amazon.com, Inc. v. Perplexity AI, Inc.</em>, N.D. Cal., filed Nov. 4, 2025 — preliminary injunction granted Mar. 10, 2026, on appeal to the Ninth Circuit.</li>
-          <li>Directive 2011/83/EU (EU Consumer Rights Directive), Art. 9 — right of withdrawal for online purchases.</li>
-        </ol>
+  <!-- AUTHOR PROOF -->
+  <div class="author-proof">
+    <div class="author-proof-avatar" aria-hidden="true">AM</div>
+    <div>
+      <h3 class="author-proof-label">About the Author</h3>
+      <div class="author-proof-name">Ashutosh Mahapatra</div>
+      <div class="author-proof-title">Founder, Ashutosh Writes &middot; SEO, GEO &amp; AEO articles for fintech &amp; AI security</div>
+      <div class="author-proof-bio"><p>Ashutosh Mahapatra writes research-driven long-form content across finance, AI, and digital strategy — the kind that traces every rule, code, and quote back to a primary source before it goes on the page, the way this piece does. If you're a payments company, law firm, or publication that needs fintech or AI content held to that standard, <a href="https://ashutoshwrites.online">get in touch via ashutoshwrites.online</a>.</p></div>
+      <div class="author-proof-links">
+        <a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Author page &rarr;</a>
+        <a href="https://ashutoshwrites.online/services">Our services &rarr;</a>
       </div>
+    </div>
+  </div>
 
-      <p class="colophon-line">This is a speculative, self-initiated piece written as a portfolio sample, not commissioned content.</p>
-    </footer>
+  <!-- RELATED READING -->
+  <h3 class="related-label-h">Related Reading</h3>
+  <ul class="rel-grid">
+          <li><div class="rel-card"><a class="rel-title" href="https://ashutoshwrites.online/blog/ai-personal-finance-2026">How AI is Rewiring Personal Finance in 2026: The Data, the Tools, and What Most Coverage Gets Wrong</a><span class="rel-desc">The same trust-transfer problem, playing out in personal money management instead of checkout flows.</span></div></li>
+          <li><div class="rel-card"><a class="rel-title" href="https://ashutoshwrites.online/blog/ai-vs-human-content-2026">AI Took Over the Internet. Now Audiences Are Revolting, and Human Creators Are Winning.</a><span class="rel-desc">Why provable human authorship is becoming a business advantage instead of just an ethical preference.</span></div></li>
+          <li><div class="rel-card"><a class="rel-title" href="https://ashutoshwrites.online/blog/shadow-ai-inside-approved-saas">Shadow AI Inside Approved SaaS: How Agents Inherit Access</a><span class="rel-desc">Inherited access and unreviewed scope — the enterprise-software version of the same failure mode this piece covers at checkout.</span></div></li>
+          </ul>
 
-  </article>
+  <!-- CTA -->
+  <aside class="cta" aria-label="Article Check offer">
+    <div class="cta-title">Need an article like this for your fintech or AI-security brand?</div>
+    <p class="cta-lede">This is a self-initiated sample of how we write: primary-source research, answer-first structure and Schema that mirrors the visible article. Send us one of your articles. We check every claim in it and test whether AI engines cite it.</p>
+    <a href="https://ashutoshwrites.online/contact?src=visa-end" class="cta-btn" data-aw-cta="visa-end">Get a free Article Check &rarr;</a>
+  </aside>
 
+</main>
+
+<!-- SIDEBAR -->
+<aside class="stick" aria-label="Article navigation">
+<nav aria-label="In this article">
+  <div class="s-label">In This Article</div>
+  <ul class="s-toc" id="s-toc">
+<li><a href="#facts">Key facts</a></li>
+<li><a href="#timeline">Seven-month timeline</a></li>
+<li><a href="#what-changed">What Visa changed</a></li>
+<li><a href="#reg-e">The Reg E assumption</a></li>
+<li><a href="#signature">What a signature proves</a></li>
+<li><a href="#rails">Rail-by-rail table</a></li>
+<li><a href="#objection">The objection</a></li>
+<li><a href="#faq">FAQ</a></li>
+<li><a href="#closing">What it doesn’t touch</a></li>
+<li><a href="#sources">References</a></li>
+  </ul>
+</nav>
+<div>
+  <div class="s-label">Key Figures</div>
+  <div class="s-fig" style="margin-bottom:8px;">
+    <div class="s-fig-n mono" style="color:hsl(var(--background));">10.4 &middot; 4837</div>
+    <div class="s-fig-l">Fraud-dispute codes a validly signed agent token defeats, by design &mdash; Visa and Mastercard</div>
+  </div>
+  <div class="s-fig" style="margin-bottom:8px;background:hsl(var(--ledger));">
+    <div class="s-fig-n">$50</div>
+    <div class="s-fig-l">Reg Z liability cap on credit cards, regardless of outcome &mdash; a different legal test than Reg E</div>
+  </div>
+  <div class="s-fig" style="background:hsl(var(--accent) / 0.8);margin-bottom:28px;">
+    <div class="s-fig-n">None</div>
+    <div class="s-fig-l">Dispute mechanism on x402 stablecoin settlement &mdash; nothing to file once it clears</div>
+  </div>
+</div>
+<div>
+  <div class="s-label">Primary Sources</div>
+  <ul class="s-src">
+<li><a href="https://www.law360.com/articles/2479142" target="_blank" rel="noopener noreferrer">Law360 — Visa’s Agentic Payment Rules, May 2026</a></li>
+<li><a href="https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-unveils-trusted-agent-protocol-for-ai-commerce.html" target="_blank" rel="noopener noreferrer">Visa — Trusted Agent Protocol, Oct 2025</a></li>
+<li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1005/" target="_blank" rel="noopener noreferrer">12 CFR § 1005.2(m)(1) — Regulation E</a></li>
+<li><a href="https://cloud.google.com/blog/products/ai-machine-learning/announcing-agents-to-payments-ap2-protocol" target="_blank" rel="noopener noreferrer">Google Cloud — AP2 launch, Sept 2025</a></li>
+<li><a href="https://ap2-protocol.org/" target="_blank" rel="noopener noreferrer">AP2 protocol specification</a></li>
+<li><a href="https://www.mastercard.com/au/en/news-and-trends/stories/2026/verifiable-intent.html" target="_blank" rel="noopener noreferrer">Mastercard — Verifiable Intent, Mar 2026</a></li>
+  </ul>
+</div>
+<div>
+  <div class="s-label">Related Reading</div>
+  <ul class="s-src">
+<li><a href="https://ashutoshwrites.online/blog/ai-personal-finance-2026">How AI is Rewiring Personal Finance in 2026: The Data, the Tools, and What Most Coverage Gets Wrong</a></li>
+<li><a href="https://ashutoshwrites.online/blog/ai-vs-human-content-2026">AI Took Over the Internet. Now Audiences Are Revolting, and Human Creators Are Winning.</a></li>
+<li><a href="https://ashutoshwrites.online/blog/shadow-ai-inside-approved-saas">Shadow AI Inside Approved SaaS: How Agents Inherit Access</a></li>
+  </ul>
+</div>
+<div>
+  <div class="s-label">About the Author</div>
+  <p class="s-bio"><strong>Ashutosh Mahapatra</strong> writes research-driven long-form content across finance, AI, and digital strategy.<br><br><a href="https://ashutoshwrites.online" target="_blank" rel="noopener">Portfolio &rarr;</a></p>
+</div>
+</aside>
 </div>
 
+<footer>
+<p>&copy; 2026 Ashutosh Mahapatra &middot; Founder, <a href="https://ashutoshwrites.online/">Ashutosh Writes</a> &middot; <a href="mailto:ashutosh@ashutoshwrites.in">ashutosh@ashutoshwrites.in</a></p>
+<p>This is a speculative, self-initiated piece written as a portfolio sample, not commissioned content.</p>
+</footer>
+
+<script>
+// ── READING PROGRESS ──
+(function(){
+var bar = document.getElementById('progress-bar');
+if(!bar) return;
+function sync(){
+var d = document.documentElement;
+var max = d.scrollHeight - d.clientHeight;
+bar.style.width = (max > 0 ? (d.scrollTop / max * 100) : 0) + '%';
+}
+sync();
+window.addEventListener('scroll', sync, { passive: true });
+window.addEventListener('resize', sync);
+})();
+// ── TAB-JUMP: highlight the section you are in (sidebar rail + mobile chips) ──
+(function(){
+var links = Array.prototype.slice.call(document.querySelectorAll('#s-toc a, #jumpbar a'));
+if(!links.length) return;
+var ids = [];
+links.forEach(function(a){ var id = a.getAttribute('href').slice(1); if(ids.indexOf(id) < 0) ids.push(id); });
+var targets = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+var bar = document.querySelector('#jumpbar ul');
+var current = null, ticking = false;
+function setActive(id){
+if(id === current) return;
+current = id;
+links.forEach(function(a){
+var on = a.getAttribute('href') === '#' + id;
+a.classList.toggle('is-active', on);
+if(on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+if(on && bar && a.closest('#jumpbar') && bar.scrollWidth > bar.clientWidth){
+bar.scrollTo({ left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+}
+});
+}
+function update(){
+ticking = false;
+var line = window.innerWidth <= 900 ? 150 : 112;
+var cur = null;
+for(var i = 0; i < targets.length; i++){
+if(targets[i].getBoundingClientRect().top <= line) cur = targets[i].id;
+}
+if(cur) setActive(cur);
+}
+function onScroll(){ if(!ticking){ ticking = true; window.requestAnimationFrame(update); } }
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', onScroll);
+update();
+})();
+// ── BRIEFCASE CHECK ──
+(function(){
+var root = document.getElementById('check-lab');
+if(!root) return;
+var input = document.getElementById('lab-price');
+var out = document.getElementById('lab-price-out');
+var res = document.getElementById('lab-result');
+var capRow = root.querySelector('[data-check="cap"]');
+if(!input || !out || !res || !capRow) return;
+var cap = parseInt(root.getAttribute('data-cap'), 10);
+var ico = capRow.querySelector('.lab-ico');
+var state = capRow.querySelector('.lab-state');
+function render(){
+var v = parseInt(input.value, 10);
+var over = v > cap;
+out.textContent = '$' + v;
+capRow.setAttribute('data-state', over ? 'fail' : 'pass');
+ico.textContent = over ? '\u2715' : '\u2713';
+state.textContent = over ? 'Over $' + cap : 'Within $' + cap;
+res.textContent = over
+? 'The cap check fails: this purchase is outside what the agent was authorized to spend. Whether the price is reasonable still isn\u2019t checked either way.'
+: 'Every check passes. Whether the agent paid $40 or $200 for a briefcase that looks like it\u2019s worth about $40, the signature stays valid.';
+input.setAttribute('aria-valuetext', '$' + v + (over ? ', over the cap' : ', within the cap'));
+}
+input.addEventListener('input', render);
+render();
+})();
+</script>
 <script>
 // ── HEADER STATE ──
 (function(){
