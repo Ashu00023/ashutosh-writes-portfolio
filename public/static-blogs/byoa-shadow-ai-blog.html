@@ -196,548 +196,486 @@
 <style>
 /* ============================================================
    ASHUTOSH WRITES — ARTICLE DESIGN SYSTEM
-   Tokens mirror the main site (src/index.css) so the articles
-   and the portfolio read as one product.
-   Fonts: Plus Jakarta Sans (headings) · Inter (body & wordmark)
-          · Instrument Serif (display accents)
+   Tokens mirror the main site (src/index.css): paper / ink /
+   ledger / seal. Ledger (navy) = "this is sourced". Seal
+   (burgundy) = "the editor decided".
+   Fonts: Newsreader (headings, display) · General Sans (body)
+          · IBM Plex Mono (labels, data)
    ============================================================ */
-:root {
-  /* — main-site tokens (HSL triplets, same names as src/index.css) — */
-  --background: 60 10% 98%;
-  --foreground: 220 20% 10%;
-  --card: 60 10% 96%;
-  --muted: 60 6% 94%;
-  --muted-foreground: 220 10% 46%;
-  --secondary-foreground: 220 15% 30%;
-  --accent: 160 45% 32%;
-  --accent-foreground: 60 10% 98%;
-  --border: 60 6% 90%;
-  --shadow-tint: 220 20% 10%;
-
-  /* — article-only additions — */
-  --prose: 220 16% 21%;          /* long-form body copy, a touch softer than headings */
-  --subtle: 220 10% 40%;         /* small print that still passes AA on the canvas */
-
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Instrument Serif', 'Plus Jakarta Sans', Georgia, serif;
-
-  --layer-1: 0 1px 2px hsl(var(--shadow-tint) / 0.05), 0 12px 32px -12px hsl(var(--shadow-tint) / 0.10);
-  --layer-2: 0 4px 16px hsl(var(--shadow-tint) / 0.08), 0 32px 64px -16px hsl(var(--accent) / 0.16);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-html {
-  scroll-behavior: smooth;
-  font-size: 16px;
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  background: hsl(var(--background));
-  color: hsl(var(--foreground));
-  font-family: var(--font-body);
-  font-weight: 400;
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-/* Same emerald "bloom" the main site lays behind every page */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 60% 40% at 85% 0%, hsl(var(--accent) / 0.06), transparent),
-    radial-gradient(ellipse 50% 40% at 10% 100%, hsl(var(--accent) / 0.05), transparent);
-}
-
-::selection { background: hsl(var(--accent) / 0.22); color: hsl(var(--foreground)); }
-
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid hsl(var(--accent));
-  outline-offset: 2px;
-  border-radius: var(--radius);
-}
-
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-}
-
-section[id] { scroll-margin-top: 88px; }
-
-/* ── READING PROGRESS ── */
-#progress-bar {
-  position: fixed;
-  top: 0; left: 0;
-  height: 3px;
-  width: 0%;
-  background: linear-gradient(90deg, hsl(var(--accent)), hsl(var(--seal)));
-  z-index: 1000;
-  transition: width 0.1s linear;
-}
-
-/* ── MASTHEAD (logo lockup copied from the main-site navbar) ── */
-.masthead {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid hsl(var(--border) / 0.5);
-  transition: border-color 0.3s ease;
-}
-.masthead::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: hsl(var(--background) / 0.85);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-}
-.masthead.is-top { border-bottom-color: transparent; }
-
-.masthead-inner {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 12px 40px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.masthead-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;                                  /* gap-2.5 */
-  text-decoration: none;
-}
-.masthead-logo {
-  display: block;
-  width: 36px;                                /* h-9 w-9 */
-  height: 36px;
-  object-fit: contain;
-  transition: transform 0.3s ease;
-}
-.masthead-brand:hover .masthead-logo { transform: scale(1.1); } .masthead-wm { display: block; height: 20px; width: auto; }
-
-.masthead-wordmark {
-  font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 700;                           /* font-bold */
-  letter-spacing: -0.025em;                   /* tracking-tight */
-  line-height: 1.5;
-  color: hsl(var(--foreground));
-  white-space: nowrap;
-}
-.masthead-wordmark span { color: hsl(var(--accent)); }
-
-.masthead-right { display: flex; align-items: center; gap: 12px; }
-
-.masthead-meta {
-  display: flex;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 500;
-  color: hsl(var(--muted-foreground));
-}
-.masthead-meta a {
-  color: inherit;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: var(--radius);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.masthead-meta a:hover { color: hsl(var(--foreground)); background: hsl(var(--muted) / 0.6); }
-.masthead-meta span { position: relative; padding: 0 14px; white-space: nowrap; }
-.masthead-meta a + span::before,
-.masthead-meta span + span::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 50%;
-  width: 1px; height: 14px;
-  background: hsl(var(--border));
-  transform: translateY(-50%);
-}
-
-/* ── SHARE (header trigger + popover) ── */
-.share { position: relative; }
-
-.share-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 14px;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  background: hsl(var(--background) / 0.6);
-  color: hsl(var(--foreground));
-  font: 600 13px/1 var(--font-body);
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-.share-trigger:hover,
-.share-trigger[aria-expanded="true"] {
-  border-color: hsl(var(--accent));
-  color: hsl(var(--accent));
-}
-.share-trigger svg { width: 15px; height: 15px; flex: none; }
-
-.share-panel {
-  position: absolute;
-  top: calc(100% + 12px);
-  right: 0;
-  z-index: 120;
-  width: 312px;
-  padding: 8px;
-  background: hsl(var(--background));
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  box-shadow: var(--layer-2);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-6px) scale(0.98);
-  transform-origin: top right;
-  transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
-}
-.share-panel[data-open="true"] {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
-}
-.share-panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 8px 8px 10px;
-}
-.share-panel-title {
-  font: 700 14px/1.2 var(--font-heading);
-  letter-spacing: -0.01em;
-  color: hsl(var(--foreground));
-}
-.share-close {
-  display: grid;
-  place-items: center;
-  width: 28px; height: 28px;
-  border: 0;
-  border-radius: var(--radius);
-  background: transparent;
-  color: hsl(var(--muted-foreground));
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.share-close:hover { background: hsl(var(--muted)); color: hsl(var(--foreground)); }
-.share-close svg { width: 15px; height: 15px; }
-
-.share-list { list-style: none; display: grid; gap: 2px; }
-
-.share-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 9px 10px;
-  border: 0;
-  border-radius: var(--radius);
-  background: transparent;
-  color: hsl(var(--foreground));
-  font: 600 14px/1.25 var(--font-body);
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-.share-item:hover { background: hsl(var(--muted) / 0.7); }
-
-.share-ico {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 34px; height: 34px;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  background: hsl(var(--background));
-  color: hsl(var(--secondary-foreground));
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-.share-ico svg { width: 16px; height: 16px; }
-.share-item:hover .share-ico { color: hsl(var(--accent)); border-color: hsl(var(--accent) / 0.4); }
-
-.share-item-text { display: flex; flex-direction: column; min-width: 0; }
-.share-item-sub {
-  margin-top: 1px;
-  font-weight: 400;
-  font-size: 12px;
-  color: hsl(var(--muted-foreground));
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-.share-item.is-copied .share-ico {
-  background: hsl(var(--accent) / 0.1);
-  border-color: hsl(var(--accent) / 0.35);
-  color: hsl(var(--accent));
-}
-.share-item.is-copied .share-item-label { color: hsl(var(--accent)); }
-
-.share-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 110;
-  background: hsl(var(--foreground) / 0.32);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
-}
-.share-backdrop[data-open="true"] { opacity: 1; visibility: visible; transition-delay: 0s; }
-@media (min-width: 561px) { .share-backdrop { display: none; } }
-
-.share-item .ico-check, .share-btn .ico-check { display: none; }
-.share-item.is-copied .ico-check, .share-btn.is-copied .ico-check { display: block; }
-.share-item.is-copied .ico-link, .share-btn.is-copied .ico-link { display: none; }
-
-
-/* ── END-OF-ARTICLE SHARE ── */
-.share-block {
-  margin: 40px 0 0;
-  padding: 22px 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  background: hsl(var(--card) / 0.5);
-  border: 1px solid hsl(var(--border) / 0.85);
-  border-radius: var(--radius);
-}
-.share-block-title { font: 700 16px/1.3 var(--font-heading); letter-spacing: -0.02em; color: hsl(var(--foreground)); }
-.share-block-sub { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; color: hsl(var(--muted-foreground)); }
-.share-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
-.share-btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px;
-  border: 1px solid hsl(var(--border)); border-radius: var(--radius); background: hsl(var(--background));
-  color: hsl(var(--foreground)); font: 600 12.5px/1 var(--font-body); text-decoration: none; cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-.share-btn:hover { border-color: hsl(var(--accent)); color: hsl(var(--accent)); }
-.share-btn svg { width: 14px; height: 14px; flex: none; }
-.share-btn.is-copied { background: hsl(var(--accent) / 0.1); border-color: hsl(var(--accent) / 0.4); color: hsl(var(--accent)); }
-
-/* ── PAGE WRAP ── */
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
-
-/* ── HERO ── */
-.hero { position: relative; overflow: hidden; }
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 60% 65% at 88% 0%, hsl(var(--accent) / 0.08), transparent 72%);
-  pointer-events: none;
-}
-.hero .wrap { position: relative; padding: 44px 24px 48px; }
-.breadcrumb { font-size: 12.5px; font-weight: 500; color: hsl(var(--muted-foreground)); padding: 0 0 20px; }
-.breadcrumb a { color: hsl(var(--muted-foreground)); text-decoration: none; }
-.breadcrumb a:hover { color: hsl(var(--accent)); }
-.breadcrumb span.sep { margin: 0 7px; color: hsl(var(--border)); }
-.breadcrumb span.current { color: hsl(var(--secondary-foreground)); font-weight: 600; }
-.eyebrow {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
-  font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: hsl(var(--accent));
-}
-.eyebrow::before { content: ''; width: 24px; height: 1px; background: hsl(var(--accent)); }
-h1 {
-  font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.75rem, 4.6vw, 2.75rem);
-  line-height: 1.1; letter-spacing: -0.04em; margin: 0 0 20px; text-wrap: balance; color: hsl(var(--foreground));
-}
-.dek {
-  font-family: var(--font-display); font-style: italic; font-size: 1.1875rem; line-height: 1.4;
-  color: hsl(var(--secondary-foreground)); max-width: 560px; margin: 0 0 28px;
-}
-.hero-meta {
-  display: flex; gap: 20px; flex-wrap: wrap; font-size: 12.5px; font-weight: 500; color: hsl(var(--muted-foreground));
-  border-top: 1px solid hsl(var(--border)); padding-top: 18px;
-}
-.hero-meta span strong { color: hsl(var(--foreground)); font-weight: 700; }
-
-/* ── BODY TYPOGRAPHY ── */
-main { padding: 48px 0 16px; }
-main.wrap h2 {
-  font-family: var(--font-heading); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.03em;
-  margin: 3.2rem 0 1.1rem; padding-bottom: 12px; border-bottom: 1px solid hsl(var(--border));
-  color: hsl(var(--foreground)); text-wrap: balance;
-}
-main.wrap h3 {
-  font-family: var(--font-heading); font-weight: 700; font-size: 1.125rem; margin: 2rem 0 0.75rem;
-  color: hsl(var(--foreground)); letter-spacing: -0.015em;
-}
-main.wrap :where(p) { margin: 0 0 1.1rem; font-size: 1.0625rem; line-height: 1.75; color: hsl(var(--prose)); }
-main.wrap :where(strong) { font-weight: 700; color: hsl(var(--foreground)); }
-main.wrap :where(a) { color: hsl(var(--accent)); text-decoration-color: hsl(var(--accent) / 0.35); text-underline-offset: 3px; }
-main.wrap :where(a:hover) { text-decoration-color: hsl(var(--accent)); }
-main.wrap ul { padding-left: 22px; margin: 0 0 1.1rem; }
-main.wrap li { margin-bottom: 8px; color: hsl(var(--prose)); font-size: 1.0625rem; line-height: 1.65; }
-
-/* ── CVE / RISK TAGS ── */
-.cve-tag { font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: var(--radius); display: inline-block; white-space: nowrap; }
-.cve-tag.critical { background: hsl(6 65% 45% / 0.1); color: hsl(6 60% 40%); border: 1px solid hsl(6 65% 45% / 0.3); }
-.cve-tag.high { background: hsl(var(--accent) / 0.1); color: hsl(30 65% 40%); border: 1px solid hsl(30 65% 45% / 0.3); }
-
-/* ── SIGNAL CARD (dark mono callout) ── */
-.signal {
-  background: hsl(var(--foreground)); color: hsl(var(--background)); border-left: 3px solid hsl(var(--accent));
-  border-radius: 0 16px 16px 0; padding: 22px 26px; margin: 28px 0; font-size: 0.9375rem; line-height: 1.7;
-}
-.signal .label { color: hsl(155 55% 62%); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; display: block; }
-.signal cite { display: block; margin-top: 12px; font-style: normal; color: hsl(var(--background) / 0.6); font-size: 12px; }
-
-/* ── SOURCE QUOTE ── */
-blockquote.source-quote {
-  margin: 28px 0; padding: 4px 0 4px 24px; border-left: 2px solid hsl(var(--accent)); background: none; border-radius: 0;
-  font-family: var(--font-display); font-style: italic; font-size: 1.1875rem; line-height: 1.45; color: hsl(var(--foreground));
-}
-blockquote.source-quote cite { display: block; margin-top: 12px; font-style: normal; font-size: 11.5px; font-weight: 500; color: hsl(var(--subtle)); }
-
-/* ── FIGURE / DIAGRAM CARD ── */
-figure.article-graph {
-  background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: var(--radius); padding: 22px; margin: 30px 0;
-  text-align: center; box-shadow: var(--layer-1); overflow: hidden;
-}
-figure.article-graph img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: var(--radius); }
-figure.article-graph figcaption { font-size: 12px; color: hsl(var(--subtle)); margin-top: 16px; line-height: 1.5; text-align: left; }
-figure.article-graph figcaption .cap-title { display: block; font-weight: 600; color: hsl(var(--secondary-foreground)); margin-bottom: 4px; font-size: 12.5px; }
-figure.article-graph figcaption .cap-source { display: block; letter-spacing: 0.01em; }
-
-/* ── TOC ── */
-.toc { background: hsl(var(--card)); border: 1px solid hsl(var(--border) / 0.85); border-radius: var(--radius); padding: 22px 26px; margin: 0 0 34px; }
-.toc ul { list-style: none; padding-left: 0; margin: 0; columns: 2; column-gap: 28px; }
-.toc li { margin-bottom: 9px; break-inside: avoid; font-size: 13px; }
-.toc a { color: hsl(var(--secondary-foreground)); text-decoration: none; border-bottom: 1px solid hsl(var(--border)); font-weight: 500; }
-.toc a:hover { color: hsl(var(--accent)); border-bottom-color: hsl(var(--accent)); }
-@media (max-width: 640px) { .toc ul { columns: 1; } }
-
-/* ── CASE STUDY ── */
-.case-study { background: hsl(var(--card)); border: 1px solid hsl(var(--border) / 0.85); border-top: 3px solid hsl(var(--accent)); border-radius: var(--radius); padding: 26px; margin: 30px 0; }
-.case-study h3 { margin-top: 0; }
-.case-study .disclaimer { font-size: 11.5px; color: hsl(var(--subtle)); background: hsl(var(--background)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: 7px 11px; margin: 0 0 18px; display: inline-block; }
-
-/* ── TABLE ── */
-.table-wrap { overflow-x: auto; margin: 26px 0; border: 1px solid hsl(var(--border) / 0.85); border-radius: var(--radius); box-shadow: var(--layer-1); }
-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.875rem; background: #fff; }
-th, td { text-align: left; padding: 11px 16px; vertical-align: top; }
-tbody tr + tr td { border-top: 1px solid hsl(var(--border) / 0.7); }
-th { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; background: hsl(var(--card)); color: hsl(var(--muted-foreground)); border-bottom: 1px solid hsl(var(--border)); }
-td { color: hsl(var(--prose)); }
-td.risk { color: hsl(6 60% 42%); font-weight: 700; font-size: 0.8125rem; }
-
-/* ── PILLARS ── */
-.pillar { margin: 34px 0; }
-.pillar-num { font-size: 11.5px; font-weight: 700; color: hsl(var(--accent)); display: block; margin-bottom: 5px; letter-spacing: 0.08em; text-transform: uppercase; }
-
-/* ── FAQ (static) ── */
-.faq-item { border-bottom: 1px solid hsl(var(--border) / 0.85); padding: 20px 0; }
-.faq-item:first-of-type { border-top: 1px solid hsl(var(--border) / 0.85); }
-.faq-q { font-family: var(--font-heading); font-weight: 700; font-size: 1.0625rem; margin: 0 0 9px; color: hsl(var(--foreground)); letter-spacing: -0.01em; }
-.faq-a { margin: 0; color: hsl(var(--prose)); font-size: 0.9688rem; line-height: 1.65; }
-
-/* ── CTA BOX (inline, compact) ── */
-.cta-box {
-  background: hsl(var(--foreground)); color: hsl(var(--background) / 0.85); padding: 24px 26px; margin: 34px 0;
-  font-size: 0.9375rem; line-height: 1.6; border-radius: var(--radius); border-left: 3px solid hsl(var(--accent));
-}
-.cta-box a { color: hsl(155 55% 68%) !important; font-weight: 600; }
-
-/* ── AUTHOR BOX ── */
-.author-box {
-  display: flex; gap: 18px; background: #fff; border: 1px solid hsl(var(--border) / 0.85); border-radius: var(--radius);
-  padding: 26px; margin: 44px 0 20px; align-items: flex-start; box-shadow: var(--layer-1);
-}
-.author-avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid hsl(var(--border)); }
-.author-box h4 { margin: 0 0 3px; font-family: var(--font-heading); font-size: 1rem; font-weight: 700; color: hsl(var(--foreground)); }
-.author-box .role { font-size: 11.5px; font-weight: 600; color: hsl(var(--accent)); margin-bottom: 10px; display: block; letter-spacing: 0.01em; }
-.author-box p { margin: 0 0 12px; font-size: 0.9063rem; color: hsl(var(--prose)); line-height: 1.65; }
-.author-box .contact-line { font-size: 12.5px; }
-.author-box .contact-line a { color: hsl(var(--accent)); }
-
-/* ── RELATED ── */
-.related { margin: 34px 0; padding: 24px 26px; background: hsl(var(--card)); border: 1px solid hsl(var(--border) / 0.85); border-radius: var(--radius); }
-.related h3 { margin-top: 0; }
-.related-list { list-style: none; padding: 0; margin: 0; }
-.related-list li { padding: 12px 0; border-bottom: 1px solid hsl(var(--border) / 0.8); margin: 0; }
-.related-list li:last-child { border-bottom: none; }
-.related-list a { font-family: var(--font-heading); font-weight: 700; font-size: 0.9375rem; color: hsl(var(--foreground)); text-decoration: none; }
-.related-list a:hover { color: hsl(var(--accent)); }
-.related-list .rmeta { display: block; font-size: 11.5px; color: hsl(var(--muted-foreground)); margin-top: 4px; line-height: 1.5; }
-
-/* ── FOOTER ── */
-footer { background: hsl(var(--card)); color: hsl(var(--subtle)); padding: 28px 0; margin-top: 44px; font-size: 11.5px; text-align: center; border-top: 1px solid hsl(var(--border)); }
-footer a { color: hsl(var(--muted-foreground)); text-decoration: none; }
-footer a:hover { color: hsl(var(--accent)); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 900px) { .masthead-inner { padding: 12px 20px; } .masthead-meta { display: none; } }
-@media (max-width: 600px) {
-  .wrap { padding: 0 18px; }
-  main.wrap :where(p), main.wrap li { font-size: 1rem; }
-  .author-box { flex-direction: column; }
-  figure.article-graph { padding: 16px; }
-}
-@media (max-width: 560px) {
-  .share { position: static; }
-  .share-trigger { width: 36px; padding: 0; justify-content: center; }
-  .share-trigger-label { display: none; }
-  .share-panel { position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: auto; padding: 10px; border-radius: var(--radius); transform: translateY(16px); transform-origin: bottom center; }
-}
-
 @font-face{font-family:'Newsreader Variable';font-style:normal;font-display:swap;font-weight:200 800;src:url('/static-blogs/fonts/newsreader-variable.woff2') format('woff2-variations')}
 @font-face{font-family:'Newsreader Variable';font-style:italic;font-display:swap;font-weight:200 800;src:url('/static-blogs/fonts/newsreader-variable-italic.woff2') format('woff2-variations')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url('/static-blogs/fonts/ibm-plex-mono-400.woff2') format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url('/static-blogs/fonts/ibm-plex-mono-500.woff2') format('woff2')}
-/* ── Site-consistent tokens: paper / ink / ledger / seal (mirrors src/index.css) ── */
-:root{--background:45 31% 95%;--foreground:38 21% 7%;--card:43 41% 97%;--muted:43 27% 90%;--muted-foreground:37 8% 39%;--secondary-foreground:38 15% 25%;--accent:211 46% 25%;--accent-foreground:45 31% 96%;--border:43 24% 83%;--shadow-tint:38 21% 7%;--prose:38 15% 15%;--subtle:37 8% 39%;--seal:350 55% 31%;--radius:.25rem;--font-heading:'Newsreader Variable','Newsreader',Georgia,serif;--font-body:'General Sans',-apple-system,'Segoe UI',sans-serif;--font-display:var(--font-heading);--font-mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-body::before{display:none}
-body .hero h1{font-weight:500;letter-spacing:-.02em}
-body main h2,body main h3,body .author-box h4{font-weight:500;letter-spacing:-.01em}
-body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{font-family:var(--font-mono)}
-.hero .answer{margin:24px 0 0;padding:16px 20px;border:1px solid hsl(var(--border));border-left:3px solid hsl(var(--accent));background:hsl(var(--card));border-radius:var(--radius);font-size:1.0625rem;line-height:1.6;max-width:68ch}
-.hero .answer strong{font-family:var(--font-heading);font-weight:600}
-.update-note{margin:0 0 28px;padding:10px 14px;border-left:3px solid hsl(var(--seal));background:hsl(var(--muted)/.6);border-radius:var(--radius);font-size:.875rem;line-height:1.5;color:hsl(var(--muted-foreground))}
-.chain-steps{list-style:none;counter-reset:s;display:grid;gap:8px;padding:0}
-.chain-steps li{counter-increment:s;display:grid;grid-template-columns:1.75rem 1fr;gap:12px;padding:12px 14px;border:1px solid hsl(var(--border));background:hsl(var(--card));border-radius:var(--radius);font-size:.9375rem;line-height:1.5;color:hsl(var(--muted-foreground))}
-.chain-steps li::before{content:counter(s);font-family:var(--font-mono);font-weight:500;color:hsl(var(--seal))}
-.chain-steps b{display:block;font-family:var(--font-heading);font-size:1.0625rem;font-weight:600;color:hsl(var(--foreground))}
-.tiers{display:grid;gap:8px}
-.tier{display:grid;grid-template-columns:7rem 1fr;gap:8px 20px;padding:14px 16px;border:1px solid hsl(var(--border));border-left:3px solid hsl(var(--accent));background:hsl(var(--card));border-radius:var(--radius)}
-.tier h4{font-family:var(--font-heading);font-size:1.25rem;font-weight:600}
-.tier ul{padding-left:1.1rem;font-size:.9375rem;line-height:1.55}
-.tier-target{margin-top:8px;font-family:var(--font-mono);font-size:.8125rem;color:hsl(var(--accent))}
-.source-list{padding-left:1.25rem;display:grid;gap:10px;font-size:.9375rem;line-height:1.55}
-.source-note{margin-top:12px;font-size:.875rem;color:hsl(var(--muted-foreground))}
-@media(max-width:640px){.tier{grid-template-columns:1fr}}
 
-/* ── Added: how-made note, source method box, corrections log ── */
-.hero .how-made{margin:14px 0 22px;max-width:68ch;font-size:.9rem;line-height:1.6;color:hsl(var(--subtle))}
-.hero .how-made strong{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:hsl(var(--seal))}
-.hero .how-made a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-.method-box{background:hsl(var(--card));border:1px solid hsl(var(--border));border-left:3px solid hsl(var(--accent));border-radius:var(--radius);padding:16px 20px;margin:1.2rem 0 1.4rem}
-.method-box p.method-label{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));margin:0 0 8px}
-.method-box p{font-size:.9375rem;line-height:1.6;margin:0 0 8px}
+:root{
+  --background:45 31% 95%;
+  --foreground:38 21% 7%;
+  --card:43 41% 97%;
+  --muted:43 27% 90%;
+  --muted-foreground:37 8% 39%;
+  --secondary-foreground:38 15% 25%;
+  --accent:350 55% 31%;            /* seal */
+  --accent-foreground:45 31% 96%;
+  --border:43 24% 83%;
+  --shadow-tint:38 21% 7%;
+  --ledger:211 46% 25%;            /* ledger: sourced data, citations */
+  --prose:38 15% 15%;
+  --subtle:37 8% 39%;
+
+  --font-heading:'Newsreader Variable','Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'General Sans','Newsreader Variable',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font-display:'Newsreader Variable',Georgia,serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+
+  --layer-1:0 1px 2px hsl(var(--shadow-tint) / .05),0 12px 32px -12px hsl(var(--shadow-tint) / .10);
+  --layer-2:0 4px 16px hsl(var(--shadow-tint) / .08),0 32px 64px -16px hsl(var(--accent) / .16);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:hsl(var(--background));color:hsl(var(--foreground));font-family:var(--font-body);font-weight:400;line-height:1.7;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(ellipse 60% 40% at 85% 0%,hsl(var(--accent) / .05),transparent),radial-gradient(ellipse 50% 40% at 10% 100%,hsl(var(--ledger) / .05),transparent)}
+::selection{background:hsl(var(--ledger) / .18);color:hsl(var(--foreground))}
+:where(a,button,[tabindex]):focus-visible{outline:2px solid hsl(var(--accent));outline-offset:2px;border-radius:.375rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[id]{scroll-margin-top:88px}
+
+/* ── READING PROGRESS ── */
+#progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,hsl(var(--accent)),hsl(var(--ledger)));z-index:1000;transition:width .1s linear}
+
+/* ── MASTHEAD ── */
+.masthead{position:sticky;top:0;z-index:100;border-bottom:1px solid hsl(var(--border) / .5);transition:border-color .3s ease}
+.masthead::before{content:'';position:absolute;inset:0;z-index:-1;background:hsl(var(--background) / .85);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.masthead.is-top{border-bottom-color:transparent}
+.masthead-inner{max-width:1280px;margin:0 auto;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.masthead-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.masthead-wm{display:block;height:20px;width:auto}
+.masthead-right{display:flex;align-items:center;gap:12px}
+.masthead-meta{display:flex;align-items:center;font-size:13px;font-weight:500;color:hsl(var(--muted-foreground))}
+.masthead-meta a{color:inherit;text-decoration:none;padding:8px 14px;border-radius:.5rem;transition:color .2s ease,background-color .2s ease}
+.masthead-meta a:hover{color:hsl(var(--foreground));background:hsl(var(--muted) / .6)}
+.masthead-meta span{position:relative;padding:0 14px;white-space:nowrap}
+.masthead-meta a + span::before,.masthead-meta span + span::before{content:'';position:absolute;left:0;top:50%;width:1px;height:14px;background:hsl(var(--border));transform:translateY(-50%)}
+
+/* ── SHARE (header trigger + popover) ── */
+.share{position:relative}
+.share-trigger{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid hsl(var(--border));border-radius:.5rem;background:hsl(var(--background) / .6);color:hsl(var(--foreground));font:600 13px/1 var(--font-body);cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.share-trigger:hover,.share-trigger[aria-expanded="true"]{border-color:hsl(var(--accent));color:hsl(var(--accent))}
+.share-trigger svg{width:15px;height:15px;flex:none}
+.share-panel{position:absolute;top:calc(100% + 12px);right:0;z-index:120;width:312px;padding:8px;background:hsl(var(--background));border:1px solid hsl(var(--border));border-radius:16px;box-shadow:var(--layer-2);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .16s ease,transform .16s ease,visibility 0s linear .16s}
+.share-panel[data-open="true"]{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.share-panel-head{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 10px}
+.share-panel-title{font:500 15px/1.2 var(--font-heading);letter-spacing:-.01em;color:hsl(var(--foreground))}
+.share-close{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:hsl(var(--muted-foreground));cursor:pointer;transition:background-color .15s ease,color .15s ease}
+.share-close:hover{background:hsl(var(--muted));color:hsl(var(--foreground))}
+.share-close svg{width:15px;height:15px}
+.share-list{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+.share-item{display:flex;align-items:center;gap:12px;width:100%;min-width:0;padding:9px 10px;border:0;border-radius:12px;background:transparent;color:hsl(var(--foreground));font:600 14px/1.25 var(--font-body);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .15s ease}
+.share-item:hover{background:hsl(var(--muted) / .7)}
+.share-ico{flex:none;display:grid;place-items:center;width:34px;height:34px;border:1px solid hsl(var(--border));border-radius:10px;background:hsl(var(--background));color:hsl(var(--secondary-foreground));transition:color .15s ease,border-color .15s ease,background-color .15s ease}
+.share-ico svg{width:16px;height:16px}
+.share-item:hover .share-ico{color:hsl(var(--accent));border-color:hsl(var(--accent) / .4)}
+.share-item-text{display:flex;flex-direction:column;min-width:0}
+.share-item-sub{margin-top:1px;font-weight:400;font-size:12px;color:hsl(var(--muted-foreground));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share-item.is-copied .share-ico{background:hsl(var(--accent) / .1);border-color:hsl(var(--accent) / .35);color:hsl(var(--accent))}
+.share-item.is-copied .share-item-label{color:hsl(var(--accent))}
+.share-backdrop{position:fixed;inset:0;z-index:110;background:hsl(var(--foreground) / .32);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.share-backdrop[data-open="true"]{opacity:1;visibility:visible;transition-delay:0s}
+@media (min-width:561px){.share-backdrop{display:none}}
+.share-item .ico-check,.share-btn .ico-check{display:none}
+.share-item.is-copied .ico-check,.share-btn.is-copied .ico-check{display:block}
+.share-item.is-copied .ico-link,.share-btn.is-copied .ico-link{display:none}
+
+/* ── END-OF-ARTICLE SHARE ── */
+.share-block{margin:44px 0 0;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 32px;background:hsl(var(--card) / .5);border:1px solid hsl(var(--border) / .85);border-radius:16px}
+.share-block-title{font:500 1.0625rem/1.3 var(--font-heading);letter-spacing:-.01em;color:hsl(var(--foreground))}
+.share-block-sub{margin:2px 0 0;font-size:14px;line-height:1.5;color:hsl(var(--muted-foreground))}
+.share-buttons{display:flex;flex-wrap:wrap;gap:8px}
+.share-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid hsl(var(--border));border-radius:.5rem;background:hsl(var(--background));color:hsl(var(--foreground));font:600 13px/1 var(--font-body);text-decoration:none;cursor:pointer;transition:border-color .2s ease,color .2s ease,background-color .2s ease}
+.share-btn:hover{border-color:hsl(var(--accent));color:hsl(var(--accent))}
+.share-btn svg{width:15px;height:15px;flex:none}
+.share-btn.is-copied{background:hsl(var(--accent) / .1);border-color:hsl(var(--accent) / .4);color:hsl(var(--accent))}
+
+/* ── EDITOR'S NOTE ── */
+.editors-note{border-bottom:1px solid hsl(var(--border) / .6);background:hsl(var(--card) / .6)}
+.editors-note-inner{max-width:1280px;margin:0 auto;padding:12px 40px;display:flex;align-items:flex-start;gap:16px}
+.en-badge{font-family:var(--font-mono);flex:none;margin-top:1px;padding:3px 9px;border-radius:.375rem;background:hsl(var(--accent) / .1);color:hsl(var(--accent));font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.en-text{font-size:12.5px;line-height:1.65;color:hsl(var(--muted-foreground))}
+.en-text strong{color:hsl(var(--secondary-foreground));font-weight:600}
+.en-text a{color:hsl(var(--accent));text-decoration:none;border-bottom:1px solid hsl(var(--accent) / .35)}
+.en-text a:hover{border-color:hsl(var(--accent))}
+
+/* ── HERO ── */
+.hero-wrap{position:relative;overflow:hidden}
+.hero-wrap::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 90% 0%,hsl(var(--accent) / .07),transparent 70%);pointer-events:none}
+.hero-inner{position:relative;max-width:1280px;margin:0 auto;padding:64px 40px 56px;display:grid;grid-template-columns:1fr 300px;gap:56px;align-items:end}
+@media (prefers-reduced-motion:no-preference){.hero-inner{animation:riseUp .7s ease both}@keyframes riseUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;color:hsl(var(--subtle))}
+.crumbs a{color:inherit;text-decoration:none;border-bottom:1px solid hsl(var(--border))}
+.crumbs a:hover{color:hsl(var(--accent))}
+.hero-tag{font-family:var(--font-mono);display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:hsl(var(--accent))}
+.hero-tag::before{content:'';width:28px;height:1px;background:hsl(var(--accent));flex:none}
+.hero-inner h1{font-family:var(--font-heading);font-size:clamp(2rem,4.4vw,3.4rem);font-weight:450;font-optical-sizing:auto;line-height:1.08;letter-spacing:-.03em;color:hsl(var(--foreground));margin-bottom:22px;text-wrap:balance}
+.hero-summary{font-size:.9688rem;line-height:1.7;margin:0 0 18px;padding:14px 18px;border-radius:12px;border-left:2px solid hsl(var(--accent));background:hsl(var(--accent) / .06);color:hsl(var(--prose));max-width:62ch}
+.hero-summary strong{color:hsl(var(--foreground));font-weight:600}
+.hero-deck{font-family:var(--font-display);font-style:italic;font-size:1.1875rem;line-height:1.45;color:hsl(var(--secondary-foreground));max-width:560px;margin-bottom:28px}
+.hero-byline{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid hsl(var(--border))}
+.byline-dot{width:38px;height:38px;border-radius:50%;background:hsl(var(--foreground));color:hsl(var(--background));display:grid;place-items:center;font-family:var(--font-heading);font-weight:600;font-size:13px;flex:none}
+.byline-text{font-size:13px}
+.byline-name{display:block;font-weight:700;color:hsl(var(--foreground))}
+.byline-name a{color:inherit;text-decoration:none;border-bottom:1px solid hsl(var(--border))}
+.byline-name a:hover{border-bottom-color:hsl(var(--accent))}
+.byline-meta{font-size:12px;color:hsl(var(--muted-foreground))}
+.hero-vitals{position:relative;align-self:start;padding:22px 24px 14px;background:#fff;border:1px solid hsl(var(--border) / .85);border-radius:16px;box-shadow:var(--layer-1)}
+.vitals-head{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--accent));padding-bottom:10px;border-bottom:1px solid hsl(var(--border) / .8)}
+.vital-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid hsl(var(--border) / .8)}
+.vital-row:last-child{border-bottom:none}
+.vital-label{font-size:11px;font-weight:600;letter-spacing:.04em;color:hsl(var(--muted-foreground));max-width:112px;line-height:1.4}
+.vital-val{font-family:var(--font-heading);font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:hsl(var(--foreground));line-height:1;font-variant-numeric:lining-nums tabular-nums;text-align:right}
+.vital-val.ember{color:hsl(var(--accent))}
+.vital-val.small{font-family:var(--font-mono);font-size:.9rem;font-weight:500;letter-spacing:0;color:hsl(var(--subtle))}
+.vital-source{display:block;margin-top:4px;font-family:var(--font-body);font-size:10.5px;font-weight:400;letter-spacing:0;line-height:1.4;color:hsl(var(--subtle));text-align:right}
+
+/* ── PAGE LAYOUT ── */
+.page{max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:56px;align-items:start}
+main.body{padding:56px 0 72px;min-width:0}
+aside.stick{padding:56px 0 72px;position:sticky;top:88px;max-height:calc(100vh - 104px);overflow-y:auto;scrollbar-width:thin}
+
+/* ── TYPOGRAPHY ── */
+main.body :where(p){font-size:1.0625rem;line-height:1.78;color:hsl(var(--prose));margin-bottom:1.4em;text-wrap:pretty}
+main.body :where(strong){color:hsl(var(--foreground));font-weight:600}
+main.body :where(a){color:hsl(var(--accent));text-decoration:underline;text-underline-offset:3px;text-decoration-color:hsl(var(--accent) / .35);transition:text-decoration-color .15s ease}
+main.body :where(a):hover{text-decoration-color:hsl(var(--accent))}
+main.body h2{font-family:var(--font-heading);font-size:clamp(1.5rem,2.4vw,2rem);font-weight:520;font-optical-sizing:auto;line-height:1.18;letter-spacing:-.02em;color:hsl(var(--foreground));margin:3.4rem 0 1.1rem;padding-left:18px;position:relative;text-wrap:balance}
+main.body h2::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:3px;border-radius:999px;background:hsl(var(--accent))}
+main.body :where(h3){font-family:var(--font-heading);font-size:1.25rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));margin:2.4rem 0 .85rem}
+.dropcap::first-letter{font-family:var(--font-display);font-size:4.4em;font-weight:400;float:left;line-height:.8;margin:4px 10px 0 -2px;color:hsl(var(--accent))}
+
+.update-note{margin:0 0 30px;padding:11px 16px;border-left:2px solid hsl(var(--accent));background:hsl(var(--muted) / .6);border-radius:0 8px 8px 0;font-size:.8438rem;line-height:1.55;color:hsl(var(--muted-foreground))}
+main.body .update-note{font-size:.8438rem;line-height:1.55;margin-bottom:30px;color:hsl(var(--muted-foreground))}
+.update-note b{font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));margin-right:8px}
+
+/* inline mobile TOC (desktop uses the sticky sidebar) */
+.toc-inline{display:none;background:hsl(var(--card));border:1px solid hsl(var(--border) / .85);border-radius:16px;padding:18px 20px;margin:0 0 28px}
+.toc-inline ol{list-style:none;display:grid;gap:2px;counter-reset:t}
+.toc-inline li{counter-increment:t}
+.toc-inline a{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid hsl(var(--border) / .7);font-size:.875rem;font-weight:500;color:hsl(var(--secondary-foreground));text-decoration:none}
+.toc-inline li:last-child a{border-bottom:none}
+.toc-inline a::before{content:counter(t,decimal-leading-zero);font-family:var(--font-mono);font-size:.7rem;color:hsl(var(--accent))}
+
+/* ── KEY TAKEAWAY STRIP ── */
+.key-takeaway{font-size:.8125rem;line-height:1.65;letter-spacing:.005em;color:hsl(var(--secondary-foreground));margin:30px 0 32px;padding:13px 16px;border-top:1px solid hsl(var(--border));border-bottom:1px solid hsl(var(--border))}
+main.body .key-takeaway{font-size:.8125rem;line-height:1.65;margin:30px 0 32px;color:hsl(var(--secondary-foreground))}
+.key-takeaway strong,main.body .key-takeaway strong{color:hsl(var(--accent));letter-spacing:.1em;text-transform:uppercase;font-size:.72rem;font-weight:600;font-family:var(--font-mono)}
+
+/* ── FIGURE SHELL ── */
+.fig{margin:2rem 0;background:#fff;border:1px solid hsl(var(--border) / .85);border-radius:16px;padding:24px 26px 20px;box-shadow:var(--layer-1)}
+.fig-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:6px}
+.fig-title{font-family:var(--font-heading);font-size:1.0625rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));margin-bottom:16px;line-height:1.3}
+.fig figcaption{margin-top:16px;padding-top:12px;border-top:1px solid hsl(var(--border) / .8);font-size:12px;line-height:1.55;color:hsl(var(--subtle))}
+.fig figcaption .cap-title{display:block;font-weight:600;color:hsl(var(--secondary-foreground));margin-bottom:3px;font-size:12.5px}
+.fig figcaption .cap-source{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.01em}
+
+/* ── TABLES ── */
+.tbl-wrap{margin:2.2rem -24px;overflow-x:auto;background:#fff;border:1px solid hsl(var(--border) / .85);border-radius:16px;box-shadow:var(--layer-1);padding:24px 28px 22px}
+.tbl-eyebrow{font-family:var(--font-mono);display:block;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:6px}
+.tbl-heading{font-family:var(--font-heading);font-size:1.125rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));margin-bottom:14px;line-height:1.3}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:.8438rem}
+thead th{padding:10px 14px;text-align:left;background:hsl(var(--card));border-bottom:1px solid hsl(var(--border));font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:hsl(var(--muted-foreground));vertical-align:bottom}
+tbody tr + tr td{border-top:1px solid hsl(var(--border) / .7)}
+tbody tr:hover{background:hsl(var(--card) / .5)}
+tbody td{padding:12px 14px;color:hsl(var(--prose));line-height:1.5;vertical-align:top}
+tbody td:first-child{font-weight:600;color:hsl(var(--foreground))}
+td.risk{color:hsl(var(--accent));font-weight:600;font-size:.8125rem}
+.tbl-note{margin-top:14px;background:hsl(var(--muted));border-left:2px solid hsl(var(--accent));border-radius:0 8px 8px 0;padding:10px 14px;font-size:.8125rem;line-height:1.55;color:hsl(var(--secondary-foreground))}
+.tbl-note strong{color:hsl(var(--accent))}
+
+/* ── PULL / SOURCE QUOTE ── */
+blockquote.source-quote{margin:2.6rem 0;padding:4px 0 4px 26px;border-left:2px solid hsl(var(--accent));font-family:var(--font-display);font-style:italic;font-size:clamp(1.25rem,2vw,1.5rem);font-weight:400;line-height:1.38;color:hsl(var(--foreground))}
+blockquote.source-quote cite{display:block;margin-top:14px;font-family:var(--font-body);font-size:11.5px;font-weight:500;letter-spacing:.02em;color:hsl(var(--subtle));font-style:normal}
+
+/* ── CHIPS ── */
+.cve-tag{font-family:var(--font-mono);font-size:12.5px;font-weight:500;padding:2px 8px;border-radius:6px;display:inline-block;white-space:nowrap;line-height:1.5}
+.cve-tag.critical{background:hsl(var(--accent) / .09);color:hsl(var(--accent));border:1px solid hsl(var(--accent) / .28)}
+.cve-tag.high{background:hsl(var(--ledger) / .08);color:hsl(var(--ledger));border:1px solid hsl(var(--ledger) / .25)}
+
+/* ── FAQ (static, always visible) ── */
+.faq-list{counter-reset:q}
+.faq-item{counter-increment:q;border-bottom:1px solid hsl(var(--border) / .85);padding:22px 0}
+.faq-item:first-child{border-top:1px solid hsl(var(--border) / .85)}
+.faq-q{font-family:var(--font-heading);font-size:1.1875rem;font-weight:560;letter-spacing:-.01em;line-height:1.3;color:hsl(var(--foreground));margin-bottom:9px;display:flex;gap:14px;align-items:baseline}
+.faq-q::before{content:'Q' counter(q);font-family:var(--font-mono);font-size:.7rem;font-weight:500;letter-spacing:.08em;color:hsl(var(--accent));flex:none;min-width:26px}
+.faq-a{font-size:.9688rem;color:hsl(var(--prose));line-height:1.7;padding-left:40px}
+
+/* ── CTA ── */
+.cta-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;margin:2.4rem 0;padding:20px 26px;background:hsl(var(--foreground));border-radius:16px}
+.cta-strip p{margin:0;max-width:52ch;font-size:.9688rem;line-height:1.55;color:hsl(var(--background) / .8)}
+main.body .cta-strip p{margin:0;font-size:.9688rem;line-height:1.55;color:hsl(var(--background) / .8)}
+.cta-strip a.cta-btn{flex:none}
+.cta{position:relative;overflow:hidden;background:hsl(var(--foreground));border-radius:22px;padding:44px 40px;margin:3rem 0 0;text-align:center}
+.cta::before{content:'';position:absolute;top:-50%;left:50%;transform:translateX(-50%);width:70%;height:200%;background:radial-gradient(closest-side,hsl(var(--accent) / .34),transparent);pointer-events:none}
+.cta > *{position:relative}
+main.body .cta h2{font-family:var(--font-heading);font-size:clamp(1.5rem,2.6vw,1.875rem);font-weight:480;letter-spacing:-.02em;color:hsl(var(--background));padding-left:0;margin:0 0 12px}
+main.body .cta h2::before{display:none}
+main.body .cta p{color:hsl(var(--background) / .74);font-size:.9688rem;max-width:56ch;margin:0 auto 26px}
+.cta-btn,main.body a.cta-btn{display:inline-block;background:hsl(var(--background));color:hsl(var(--foreground));padding:13px 24px;border-radius:.5rem;font-size:12.5px;font-weight:600;letter-spacing:.03em;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.cta-btn:hover,main.body a.cta-btn:hover{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+.cta-rule{border:none;border-top:1px solid hsl(var(--background) / .16);margin:28px 0}
+main.body .cta p.cta-contact{font-size:.8438rem;color:hsl(var(--background) / .6);line-height:1.7;margin:0 auto}
+.cta-contact a,main.body .cta-contact a{color:hsl(var(--background) / .78);text-decoration:underline;text-underline-offset:2px}
+.cta-contact a:hover{color:hsl(var(--background))}
+
+/* ── AUTHOR ── */
+.author-proof{border:1px solid hsl(var(--border) / .85);border-top:3px solid hsl(var(--accent));background:#fff;border-radius:18px;padding:30px 34px;margin:3rem 0;display:grid;grid-template-columns:56px 1fr;gap:24px;align-items:start;box-shadow:var(--layer-1)}
+.author-proof-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:1px solid hsl(var(--border))}
+.author-proof-label{font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:7px}
+.author-proof-name{font-family:var(--font-heading);font-size:1.25rem;font-weight:560;color:hsl(var(--foreground));margin-bottom:3px}
+.author-proof-name a{color:inherit;text-decoration:none}
+.author-proof-title{font-size:12.5px;color:hsl(var(--muted-foreground));margin-bottom:14px}
+.author-proof-bio p,main.body .author-proof-bio p{font-size:.9063rem;line-height:1.7;color:hsl(var(--prose));margin-bottom:.8rem}
+.author-proof-bio p:last-child{margin-bottom:0}
+.author-proof-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+main.body .author-proof-links a,.author-proof-links a{font-size:11.5px;font-weight:600;letter-spacing:.02em;color:hsl(var(--accent));text-decoration:none;border-bottom:1px solid hsl(var(--accent) / .35);padding-bottom:2px}
+.author-proof-links a:hover{border-color:hsl(var(--accent))}
+
+/* ── RELATED ── */
+.related-reading{margin:2.2rem 0;padding:20px 24px;border:1px solid hsl(var(--border));border-radius:16px;background:hsl(var(--card))}
+.related-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:10px}
+main.body .related-label{font-size:11px;line-height:1.4;margin-bottom:10px;color:hsl(var(--accent))}
+.related-reading ul{list-style:none}
+.related-reading li{padding:11px 0;border-bottom:1px solid hsl(var(--border) / .8)}
+.related-reading li:last-child{border-bottom:none;padding-bottom:0}
+main.body .related-reading a{font-family:var(--font-heading);font-weight:560;font-size:1.0625rem;line-height:1.3;color:hsl(var(--foreground));text-decoration:none}
+main.body .related-reading a:hover{color:hsl(var(--accent))}
+.rmeta{display:block;font-size:12px;color:hsl(var(--muted-foreground));margin-top:4px;line-height:1.5}
+
+/* ── SOURCES ── */
+.method-box{background:hsl(var(--card));border:1px solid hsl(var(--border));border-left:3px solid hsl(var(--ledger));border-radius:.5rem;padding:18px 22px;margin:1.4rem 0 1.8rem}
+.method-label,main.body .method-label{font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--ledger));margin-bottom:8px;line-height:1.4}
+.method-box p,main.body .method-box p{font-size:.9375rem;line-height:1.65;margin-bottom:.8rem}
 .method-box p:last-child{margin-bottom:0}
-.corrections{list-style:none;padding:0;display:grid;gap:12px;margin:14px 0 0;font-size:.9375rem;line-height:1.6}
-.corrections li{border-left:2px solid hsl(var(--seal));padding-left:14px}
+.source-list{padding-left:2.2rem;display:grid;gap:10px;font-size:.9375rem;line-height:1.55;color:hsl(var(--prose))}
+.source-list li::marker{font-family:var(--font-mono);font-size:.75rem;color:hsl(var(--subtle))}
+main.body .source-list a{color:hsl(var(--ledger));text-decoration:underline;text-underline-offset:2px;text-decoration-color:hsl(var(--ledger) / .35)}
+.src-tag{font-family:var(--font-mono);display:inline-block;margin-right:8px;padding:1px 7px;border-radius:5px;font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+.src-tag.primary{background:hsl(var(--ledger) / .1);color:hsl(var(--ledger));border:1px solid hsl(var(--ledger) / .3)}
+.src-tag.vendor{background:hsl(var(--muted));color:hsl(var(--secondary-foreground));border:1px solid hsl(var(--border))}
+.src-tag.news{background:transparent;color:hsl(var(--subtle));border:1px solid hsl(var(--border))}
+.source-note,main.body .source-note{margin-top:12px;font-size:.875rem;color:hsl(var(--muted-foreground))}
+.corrections{list-style:none;padding:0;display:grid;gap:10px;font-size:.9375rem;line-height:1.6;color:hsl(var(--prose))}
+.corrections li{border-left:2px solid hsl(var(--accent));padding-left:14px}
 .corrections time{font-family:var(--font-mono);font-size:12px;font-weight:500;color:hsl(var(--subtle))}
+
+/* ── SIDEBAR ── */
+.s-label{font-family:var(--font-mono);font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));border-bottom:1px solid hsl(var(--border));padding-bottom:9px;margin-bottom:12px}
+.s-toc{list-style:none;margin-bottom:34px}
+.s-toc li{border-bottom:1px solid hsl(var(--border) / .7);font-size:.8125rem}
+.s-toc li:last-child{border-bottom:none}
+.s-toc li a{display:flex;gap:10px;align-items:baseline;padding:7px 0 7px 10px;margin-left:-10px;border-left:2px solid transparent;color:hsl(var(--muted-foreground));text-decoration:none;line-height:1.4;font-weight:500;transition:color .15s ease,border-color .15s ease}
+.s-toc li a .n{font-family:var(--font-mono);font-size:.68rem;color:hsl(var(--subtle));flex:none;min-width:18px}
+.s-toc li a:hover{color:hsl(var(--accent))}
+.s-toc li a[aria-current="true"]{color:hsl(var(--accent));border-left-color:hsl(var(--accent));font-weight:600}
+.s-toc li a[aria-current="true"] .n{color:hsl(var(--accent))}
+.s-fig{margin-bottom:10px;padding:18px;text-align:center;border-radius:12px;background:hsl(var(--foreground))}
+.s-fig-n{font-family:var(--font-heading);font-size:2rem;font-weight:450;color:hsl(var(--background));line-height:1;font-variant-numeric:lining-nums}
+.s-fig-l{font-size:11px;letter-spacing:.01em;color:hsl(var(--background) / .72);margin-top:7px;line-height:1.45}
+.s-src{list-style:none;margin-bottom:34px}
+.s-src li{padding:6px 0;border-bottom:1px solid hsl(var(--border) / .7);font-size:.7813rem}
+.s-src li:last-child{border-bottom:none}
+.s-src li a{color:hsl(var(--muted-foreground));text-decoration:none;line-height:1.4;transition:color .15s ease}
+.s-src li a:hover{color:hsl(var(--accent))}
+.s-bio{font-size:.8125rem;color:hsl(var(--muted-foreground));line-height:1.65}
+.s-bio strong{color:hsl(var(--foreground))}
+.s-bio a{color:hsl(var(--accent));text-decoration:none}
+.s-bio a:hover{text-decoration:underline}
+
+/* ── FOOTER ── */
+footer{background:hsl(var(--card));border-top:1px solid hsl(var(--border));padding:30px 40px;text-align:center;font-size:11px;letter-spacing:.02em;color:hsl(var(--subtle))}
+footer a{color:hsl(var(--muted-foreground));text-decoration:none}
+footer a:hover{color:hsl(var(--accent))}
+footer p + p{margin-top:8px}
+
+/* ── RESPONSIVE (shared) ── */
+@media (max-width:1100px){.page{grid-template-columns:minmax(0,1fr) 240px;gap:40px}.hero-inner{grid-template-columns:1fr 260px;gap:40px}}
+@media (max-width:900px){
+  .masthead-inner{padding:12px 20px}
+  .masthead-meta{display:none}
+  .editors-note-inner{padding:12px 20px;flex-direction:column;gap:8px}
+  .hero-inner{grid-template-columns:1fr;padding:44px 20px 40px;gap:28px}
+  .hero-vitals{display:none}
+  .page{grid-template-columns:1fr;padding:0 20px}
+  aside.stick{display:none}
+  .toc-inline{display:block}
+  main.body{padding-top:32px}
+  main.body h2{font-size:1.375rem}
+  .tbl-wrap{margin-left:0;margin-right:0;padding:20px 18px 16px}
+  .fig{padding:20px 18px 16px}
+  .author-proof{grid-template-columns:1fr;padding:26px 22px}
+  .author-proof-avatar{display:none}
+  .cta{padding:34px 24px}
+  .faq-a{padding-left:0}
+  footer{padding:24px 20px}
+}
+@media (max-width:560px){
+  .share{position:static}
+  .share-trigger{width:36px;padding:0;justify-content:center}
+  .share-trigger-label{display:none}
+  .share-panel{position:fixed;top:auto;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;padding:10px;border-radius:20px;transform:translateY(16px);transform-origin:bottom center}
+}
+
+/* ============================================================
+   TOPIC LAYER — Shadow AI / BYOA threat brief
+   Metaphor: a ledger of how access travels. Ledger-navy marks
+   what is granted and sourced; seal-burgundy marks where the
+   inherited access goes wrong.
+   ============================================================ */
+
+/* ── CVSS METER ── */
+.cvss{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.78rem;font-weight:500;color:hsl(var(--accent));white-space:nowrap}
+.cvss i{display:block;width:64px;height:5px;border-radius:99px;background:hsl(var(--border));position:relative;overflow:hidden}
+.cvss i::after{content:'';position:absolute;inset:0 auto 0 0;width:var(--v);background:hsl(var(--accent));border-radius:99px}
+.cvss-lbl{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--subtle));margin-right:2px}
+
+/* ── FIG 01 · AGENT LINEAGE (five links) ── */
+.lineage{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:l}
+.lineage li{counter-increment:l;position:relative;padding:14px 12px 14px 14px;border:1px solid hsl(var(--border));background:hsl(var(--card));margin-left:-1px;min-width:0}
+.lineage li:first-child{border-radius:12px 0 0 12px;margin-left:0}
+.lineage li:last-child{border-radius:0 12px 12px 0;border-color:hsl(var(--accent) / .45);background:hsl(var(--accent) / .05)}
+.lineage li::before{content:'0' counter(l);display:block;font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;color:hsl(var(--ledger));margin-bottom:8px}
+.lineage li:last-child::before{color:hsl(var(--accent))}
+.lineage li + li::after{content:'';position:absolute;left:-7px;top:50%;width:12px;height:12px;background:hsl(var(--background));border-top:1px solid hsl(var(--border));border-right:1px solid hsl(var(--border));transform:translateY(-50%) rotate(45deg);z-index:2}
+.lineage b{display:block;font-family:var(--font-heading);font-size:1.0625rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));line-height:1.2}
+.lineage span{display:block;margin-top:4px;font-size:.78rem;line-height:1.4;color:hsl(var(--muted-foreground))}
+
+/* ── FIG 02 · ATTACK PATH (seven steps) ── */
+.path{list-style:none;position:relative;display:grid;gap:0;counter-reset:p;margin:4px 0 0}
+.path::before{content:'';position:absolute;left:15px;top:18px;bottom:18px;width:2px;background:linear-gradient(180deg,hsl(var(--ledger)) 0%,hsl(var(--ledger)) 35%,hsl(var(--accent)) 70%,hsl(var(--accent)) 100%);opacity:.5}
+.path li{counter-increment:p;position:relative;display:grid;grid-template-columns:32px 1fr;gap:16px;padding:10px 0}
+.path li::before{content:counter(p);z-index:1;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:hsl(var(--background));border:1.5px solid hsl(var(--ledger));color:hsl(var(--ledger));font-family:var(--font-mono);font-size:.78rem;font-weight:500}
+.path li:nth-child(n+5)::before{border-color:hsl(var(--accent));color:hsl(var(--accent))}
+.path li:last-child::before{background:hsl(var(--accent));color:hsl(var(--accent-foreground))}
+.path li.is-gap::before{border-style:dashed}
+.path b{display:block;font-family:var(--font-heading);font-size:1.0625rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));line-height:1.25}
+.path span{display:block;margin-top:2px;font-size:.9rem;line-height:1.55;color:hsl(var(--muted-foreground))}
+
+/* ── ILLUSTRATIVE SCENARIO (case file) ── */
+.case-study{background:hsl(var(--card));border:1px solid hsl(var(--border) / .85);border-top:3px solid hsl(var(--accent));border-radius:16px;padding:26px 28px 10px;margin:2rem 0}
+.case-study .cs-eyebrow{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:6px}
+main.body .case-study h3{margin:0 0 10px}
+.case-study .disclaimer{display:inline-block;font-family:var(--font-mono);font-size:11px;line-height:1.5;color:hsl(var(--subtle));background:hsl(var(--background));border:1px solid hsl(var(--border));border-radius:8px;padding:7px 11px;margin:0 0 18px}
+
+/* scope-drift diff */
+.diff{margin:0 0 22px;border:1px solid hsl(var(--border));border-radius:12px;overflow:hidden;background:#fff;font-family:var(--font-mono);font-size:.78rem;line-height:1.55}
+.diff-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:8px 14px;background:hsl(var(--foreground));color:hsl(var(--background) / .8);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.diff-head b{font-weight:500;color:hsl(var(--background))}
+.diff-line{display:grid;grid-template-columns:20px 112px 1fr;gap:0 10px;padding:9px 14px;border-top:1px solid hsl(var(--border) / .7);align-items:baseline}
+.diff-line:first-of-type{border-top:none}
+.d-sign{font-weight:500;text-align:center}
+.d-key{color:hsl(var(--subtle));text-transform:uppercase;letter-spacing:.06em;font-size:.68rem}
+.d-val{color:hsl(var(--prose));font-family:var(--font-body);font-size:.875rem;line-height:1.5}
+.diff-line.rm{background:hsl(var(--muted) / .7)}
+.diff-line.rm .d-sign{color:hsl(var(--ledger))}
+.diff-line.rm .d-val{color:hsl(var(--muted-foreground));text-decoration:line-through;text-decoration-color:hsl(var(--border))}
+.diff-line.add{background:hsl(var(--accent) / .07)}
+.diff-line.add .d-sign{color:hsl(var(--accent))}
+.diff-line.add .d-val{color:hsl(var(--foreground));font-weight:500}
+.case-study p,main.body .case-study p{font-size:.9688rem;line-height:1.75}
+
+/* ── TABLE 01 · INCIDENT LEDGER ── */
+.ledger table{min-width:720px}
+.ledger td:first-child{min-width:150px}
+.ledger .inc-id{display:block;margin-top:6px;font-family:var(--font-mono);font-size:.7rem;font-weight:400;color:hsl(var(--subtle));line-height:1.45}
+.ledger .inc-date{display:block;font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--ledger));margin-bottom:3px}
+.ledger td.proves{color:hsl(var(--ledger));font-weight:500}
+.ledger td.not{color:hsl(var(--accent));font-weight:500}
+.ledger thead th.proves{color:hsl(var(--ledger))}
+.ledger thead th.not{color:hsl(var(--accent))}
+
+/* ── FRAMEWORK MAP ── */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.6rem 0 2rem}
+.fw-card{background:#fff;border:1px solid hsl(var(--border) / .85);border-top:2px solid hsl(var(--ledger));border-radius:14px;padding:18px 20px 16px;display:flex;flex-direction:column}
+.fw-tag{font-family:var(--font-mono);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:hsl(var(--ledger));margin-bottom:6px}
+.fw-name{font-family:var(--font-heading);font-size:1.1875rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));margin-bottom:8px;line-height:1.2}
+.fw-card p,main.body .fw-card p{font-size:.875rem;line-height:1.6;margin-bottom:12px;color:hsl(var(--prose))}
+.fw-gap{margin-top:auto;background:hsl(var(--accent) / .07);border-radius:8px;padding:8px 11px;font-size:.78rem;line-height:1.5;color:hsl(var(--accent));font-weight:600}
+.fw-gap::before{content:'gap → ';font-family:var(--font-mono);font-weight:500;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── FIG 03 · EU AI ACT CLOCK ── */
+.clock{list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-top:26px}
+.clock::before{content:'';position:absolute;left:0;right:0;top:7px;height:2px;background:hsl(var(--border))}
+.clock li{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0}
+.clock li::before{content:'';position:absolute;left:0;top:-26px;width:16px;height:16px;border-radius:50%;background:hsl(var(--background));border:2px solid hsl(var(--ledger))}
+.clock li.moved::before{border-color:hsl(var(--accent));background:hsl(var(--accent))}
+.c-date{font-family:var(--font-mono);font-size:.72rem;font-weight:500;letter-spacing:.06em;color:hsl(var(--ledger));line-height:1.3}
+.clock b{font-family:var(--font-heading);font-size:1rem;font-weight:560;letter-spacing:-.01em;color:hsl(var(--foreground));line-height:1.25}
+.clock .c-note{font-size:.8rem;line-height:1.5;color:hsl(var(--muted-foreground))}
+.c-chip{align-self:flex-start;margin-top:auto;padding:2px 8px;border-radius:5px;font-style:normal;font-family:var(--font-mono);font-size:.6rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;line-height:1.5}
+.c-chip.stayed{background:hsl(var(--ledger) / .09);color:hsl(var(--ledger));border:1px solid hsl(var(--ledger) / .28)}
+.c-chip.moved{background:hsl(var(--accent) / .09);color:hsl(var(--accent));border:1px solid hsl(var(--accent) / .3)}
+
+/* ── FIG 04 · CONTROL LOOP ── */
+.loop{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:lp}
+.loop-step{counter-increment:lp;position:relative;padding:18px 18px 16px;border:1px solid hsl(var(--border));margin-left:-1px;background:hsl(var(--card));display:flex;flex-direction:column}
+.loop-step:first-child{margin-left:0;border-radius:14px 0 0 14px}
+.loop-step:last-child{border-radius:0 14px 14px 0}
+.loop-step + .loop-step::before{content:'';position:absolute;left:-7px;top:26px;width:12px;height:12px;background:hsl(var(--card));border-top:1px solid hsl(var(--border));border-right:1px solid hsl(var(--border));transform:rotate(45deg);z-index:2}
+.loop-n{font-family:var(--font-mono);font-size:.68rem;font-weight:500;letter-spacing:.1em;color:hsl(var(--ledger));margin-bottom:6px}
+.loop-n::before{content:'0' counter(lp)}
+.loop-step h4{font-family:var(--font-heading);font-size:1.375rem;font-weight:520;letter-spacing:-.01em;color:hsl(var(--foreground));margin-bottom:8px}
+.loop-step ul{list-style:none;margin:0 0 12px}
+.loop-step li{font-size:.875rem;line-height:1.5;color:hsl(var(--prose));padding:4px 0 4px 16px;position:relative}
+.loop-step li::before{content:'';position:absolute;left:0;top:.95em;width:7px;height:2px;border-radius:2px;background:hsl(var(--accent))}
+.tier-target{margin-top:auto;padding-top:10px;border-top:1px dashed hsl(var(--border));font-family:var(--font-mono);font-size:.7rem;line-height:1.5;color:hsl(var(--ledger))}
+main.body .tier-target{font-size:.7rem;line-height:1.5;margin-bottom:0;color:hsl(var(--ledger))}
+.loop-return{margin-top:10px;text-align:center;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:hsl(var(--subtle))}
+
+/* ── PILLARS ── */
+.pillar{position:relative;background:#fff;border:1px solid hsl(var(--border) / .85);border-left:3px solid hsl(var(--accent));border-radius:0 14px 14px 0;padding:22px 26px 10px;margin:1.6rem 0}
+.pillar-num{font-family:var(--font-mono);display:block;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:hsl(var(--accent));margin-bottom:8px}
+main.body .pillar h3{margin:0 0 12px;font-size:1.3125rem}
+.pillar p,main.body .pillar p{font-size:.9688rem;line-height:1.72}
+
+/* audit-record schematic */
+.logrec{margin:4px 0 20px;border-radius:12px;overflow:hidden;background:hsl(var(--foreground));font-family:var(--font-mono);font-size:.76rem;line-height:1.7;color:hsl(var(--background) / .82)}
+.logrec-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 14px;padding:9px 16px;border-bottom:1px solid hsl(var(--background) / .14);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:hsl(var(--background) / .6)}
+.logrec dl{padding:12px 16px 14px;display:grid;grid-template-columns:max-content 1fr;gap:2px 22px}
+.logrec dt{color:hsl(var(--background));font-weight:500}
+.logrec dd{color:hsl(var(--background) / .62)}
+.logrec dd.keep{color:hsl(var(--background));}
+
+/* ── RESPONSIVE (topic) ── */
+@media (max-width:900px){
+  .fw-grid{grid-template-columns:1fr}
+  .clock{grid-template-columns:1fr;padding:0 0 0 30px;gap:18px}
+  .clock::before{left:7px;right:auto;top:6px;bottom:6px;width:2px;height:auto}
+  .clock li::before{left:-30px;top:2px}
+}
+@media (max-width:760px){
+  .lineage{grid-template-columns:1fr}
+  .lineage li,.lineage li:first-child,.lineage li:last-child{border-radius:0;margin-left:0;margin-top:-1px}
+  .lineage li:first-child{border-radius:12px 12px 0 0;margin-top:0}
+  .lineage li:last-child{border-radius:0 0 12px 12px}
+  .lineage li + li::after{left:50%;top:-7px;transform:translateX(-50%) rotate(135deg)}
+  .loop{grid-template-columns:1fr}
+  .loop-step,.loop-step:first-child,.loop-step:last-child{border-radius:0;margin-left:0;margin-top:-1px}
+  .loop-step:first-child{border-radius:14px 14px 0 0;margin-top:0}
+  .loop-step:last-child{border-radius:0 0 14px 14px}
+  .loop-step + .loop-step::before{left:50%;top:-7px;transform:translateX(-50%) rotate(135deg)}
+  .diff-line{grid-template-columns:20px 1fr}
+  .diff-line .d-key{grid-column:2}
+  .diff-line .d-val{grid-column:2}
+}
+
+.s-fig.is-seal{background:hsl(var(--accent))}
+.s-fig.is-ledger{background:hsl(var(--ledger))}
+
 </style>
 <script src="/analytics.js" defer></script>
 <link rel="stylesheet" href="/article-cta.css"></head>
 <body>
+
+<div id="progress-bar"></div>
 
 <!-- ── MASTHEAD ── -->
 <header class="masthead" id="masthead">
@@ -780,39 +718,77 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
 </header>
 <span class="sr-only" id="share-status" role="status" aria-live="polite"></span>
 
-<header class="hero">
-  <div class="wrap">
-    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="https://ashutoshwrites.online/">Home</a><span class="sep">/</span><a href="https://ashutoshwrites.online/research">Research</a><span class="sep">/</span><span class="current">Shadow AI inside approved SaaS</span></nav>
-    <div class="eyebrow">B2B SaaS Security</div>
-    <h1>Shadow AI Inside Approved SaaS: How Agents Inherit Access</h1>
-    <p class="dek">The riskiest agents in your environment weren't smuggled in by anyone. They shipped as a feature update inside a platform you already approved.</p>
-    <p class="answer"><strong>Short answer:</strong> Shadow AI no longer needs an unapproved app. Vendors now ship agents inside platforms you already approved, and those agents inherit the OAuth scope you granted years ago. Your inventory, reviews, and detection were built for new tools, so the gap sits in features nobody evaluated.</p>
-    <p class="how-made"><strong>How this was made:</strong> a self-initiated threat brief, researched from the primary sources listed in <a href="#sources">Sources and Verification</a>. I use AI where it helps with research and workflow; the argument, structure and final wording are mine.</p>
-    <div class="hero-meta"><span><a href="https://ashutoshwrites.online/author/ashutosh-mahapatra"><strong>Ashutosh Mahapatra</strong></a></span><span><time datetime="2026-08-19">Aug 19, 2026</time></span><span>Updated <time datetime="2026-10-08">Oct 8, 2026</time></span><span>18 min read</span></div>
+<!-- HOW THIS WAS MADE -->
+<div class="editors-note">
+  <div class="editors-note-inner">
+    <span class="en-badge">&#9670;&nbsp; How this was made</span>
+    <p class="en-text"><strong>Self-initiated threat brief &mdash; not commissioned.</strong> Researched from the primary sources listed in <a href="#sources">Sources and Verification</a>, with vendor claims labelled as vendor claims and forecasts treated as forecasts. I use AI where it helps with research and workflow; the argument, structure and final wording are mine. Written by <a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Ashutosh Mahapatra</a>.</p>
   </div>
-</header>
+</div>
 
-<main class="wrap">
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="https://ashutoshwrites.online/">Home</a><span aria-hidden="true">/</span><a href="https://ashutoshwrites.online/research">Research</a><span aria-hidden="true">/</span><span aria-current="page">Shadow AI inside approved SaaS</span></nav>
+      <div class="hero-tag">Threat Brief &nbsp; B2B SaaS Security</div>
+      <h1>Shadow AI Inside Approved SaaS: How Agents Inherit Access</h1>
+      <p class="hero-summary"><strong>Short answer:</strong> Shadow AI no longer needs an unapproved app. Vendors now ship agents inside platforms you already approved, and those agents inherit the OAuth scope you granted years ago. Your inventory, reviews, and detection were built for new tools, so the gap sits in features nobody evaluated.</p>
+      <p class="hero-deck">The riskiest agents in your environment weren&rsquo;t smuggled in by anyone. They shipped as a feature update inside a platform you already approved.</p>
+      <div class="hero-byline">
+        <div class="byline-dot">AM</div>
+        <div class="byline-text">
+          <span class="byline-name"><a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Ashutosh Mahapatra</a></span>
+          <span class="byline-meta"><time datetime="2026-08-19">Published Aug 19, 2026</time> &middot; <time datetime="2026-10-08">Updated Oct 8, 2026</time> &middot; 18 min read</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-vitals" aria-label="The brief at a glance">
+      <div class="vitals-head">The brief at a glance</div>
+      <div class="vital-row">
+        <span class="vital-label">Enterprise apps with task-specific agents by end of 2026</span>
+        <div><div class="vital-val ember">40%</div><span class="vital-source">Gartner forecast, Aug 2025. Up from under 5% in 2025</span></div>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">Orgs that saw agents exceed their permissions</span>
+        <div><div class="vital-val">53%</div><span class="vital-source">Cloud Security Alliance, Apr 2026. 445 respondents; commissioned by Zenity</span></div>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">EchoLeak severity (CVE-2025-32711)</span>
+        <div><div class="vital-val">9.3</div><span class="vital-source">CVSS, NIST NVD. Fixed server-side; no public evidence of exploitation</span></div>
+      </div>
+      <div class="vital-row">
+        <span class="vital-label">Words &middot; Sources</span>
+        <div><div class="vital-val small">4,245 &middot; 17</div></div>
+      </div>
+    </div>
+  </div>
+</div>
 
-  <nav class="toc" aria-label="Table of contents">
-    <ul>
-      <li><a href="#shadow-ai">What Is Shadow AI? How It Differs From Shadow IT</a></li>
-      <li><a href="#byoa">BYOA vs Vendor-Embedded Agents: Same Acronym, Different Risk</a></li>
-      <li><a href="#chain">How Embedded AI Agents Inherit Access: The Five-Link Chain</a></li>
-      <li><a href="#echoleak">EchoLeak: What a Real Prompt Injection Case Proves</a></li>
-      <li><a href="#oauth">OAuth Privilege Escalation in AI Agents: Drift, Vercel, and MCP</a></li>
-      <li><a href="#compliance">Shadow AI Compliance: GDPR, SOC 2, ISO 27001, and the EU AI Act</a></li>
-      <li><a href="#governance">How to Secure AI Agents: A Governance Framework</a></li>
-      <li><a href="#close">Key Takeaways for Security Leaders</a></li>
-      <li><a href="#sources">Sources and Verification</a></li>
-      <li><a href="#faq">Shadow AI &amp; BYOA: FAQ</a></li>
-    </ul>
+<!-- PAGE -->
+<div class="page">
+<main class="body">
+
+  <nav class="toc-inline" aria-label="Jump to a section">
+    <div class="s-label">In This Article</div>
+    <ol>
+      <li><a href="#shadow-ai">What Is Shadow AI?</a></li>
+      <li><a href="#byoa">BYOA vs Embedded Agents</a></li>
+      <li><a href="#chain">The Five-Link Chain</a></li>
+      <li><a href="#echoleak">EchoLeak</a></li>
+      <li><a href="#oauth">Drift, Vercel &amp; MCP</a></li>
+      <li><a href="#compliance">Compliance &amp; the EU AI Act</a></li>
+      <li><a href="#governance">Governance Framework</a></li>
+      <li><a href="#close">Takeaways for Security Leaders</a></li>
+      <li><a href="#sources">Sources &amp; Verification</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
   </nav>
 
-  <p class="update-note">Updated October 8, 2026: added a corrections log and a note on how to read the sources. October 5: repositioned around vendor-embedded agents, corrected incident and EU AI Act details, and added a sources section.</p>
+  <p class="update-note"><b>Revision log</b>Updated October 8, 2026: added a corrections log and a note on how to read the sources. October 5: repositioned around vendor-embedded agents, corrected incident and EU AI Act details, and added a sources section.</p>
 
   <h2 id="shadow-ai">What Is Shadow AI? How It Differs From Shadow IT</h2>
-  <p>Security teams are still hunting for shadow AI the way we hunted shadow IT a decade ago: unapproved SaaS signups, personal ChatGPT accounts, some unfamiliar domain lighting up the CASB logs like it's 2015 again. That model was incomplete back then. In 2026 it's actively misleading.</p>
+  <p class="dropcap">Security teams are still hunting for shadow AI the way we hunted shadow IT a decade ago: unapproved SaaS signups, personal ChatGPT accounts, some unfamiliar domain lighting up the CASB logs like it's 2015 again. That model was incomplete back then. In 2026 it's actively misleading.</p>
   <p>The highest-privilege AI agents running in your environment right now didn't get smuggled in by some rogue engineer with a personal API key. Nobody smuggled anything. They shipped as a feature toggle inside a platform your security team approved years ago, and inherited that platform's access without a single person re-reviewing what it means to hand OAuth scope to something that now acts, instead of just storing data.</p>
   <p>Call it BYOA. Bring-your-own-agent. Not an employee downloading a rogue tool, but a vendor quietly flipping on agentic behavior somewhere deep in a stack you already trust and already signed off on three procurement cycles ago.</p>
   <p>Gartner forecasts that the average Fortune 500 company will run more than 150,000 AI agents by 2028, up from fewer than 15 in 2025. That figure counts all agents, not only vendor-embedded ones, so it does not prove this thesis on its own. An earlier Gartner forecast comes closer: 40% of enterprise applications will include task-specific agents by the end of 2026, up from under 5% in 2025. My inference is that much of that growth will arrive as capability bundled with a changelog nobody read.</p>
@@ -824,15 +800,34 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
   <h2 id="chain">How Embedded AI Agents Inherit Access: The Five-Link Chain</h2>
   <p>Here's how an agent actually does anything, per Clutch Security's "Agent Lineage" model: a person stands up or invokes the agent, the agent picks a tool, the tool authenticates with some identity, and that identity touches a resource. That's five links, and Clutch's argument is that no single tool in a typical security stack sees more than one of them. Clutch sells identity security, so read that as a vendor's framing.</p>
 
-  <figure class="article-graph">
-    <ol class="chain-steps" aria-label="Seven-step risk progression for a vendor-embedded AI agent">
-      <li><span><b>Vendor update</b>A vendor turns on an AI feature inside a platform you already approved.</span></li>
-      <li><span><b>Credential inheritance</b>The agent acts under the existing OAuth grant or service account.</span></li>
-      <li><span><b>Data exposure</b>It can read whatever that grant reaches: documents, records, mail.</span></li>
-      <li><span><b>Injection vector</b>Untrusted content such as an email, ticket, or shared doc carries instructions.</span></li>
-      <li><span><b>Autonomous action</b>The agent exports data or calls APIs without a human in the loop.</span></li>
-      <li><span><b>Detection blind spot</b>EDR and CASB see a legitimate session, so nothing alerts.</span></li>
-      <li><span><b>Impact</b>Data exfiltration or a compliance breach.</span></li>
+  <figure class="fig" aria-labelledby="fig1-t">
+    <div class="fig-eyebrow">Fig. 01 · Agent Lineage</div>
+    <div class="fig-title" id="fig1-t">Five links from a person to a resource</div>
+    <ol class="lineage" aria-label="Five-link agent lineage: person, agent, tool, identity, resource">
+      <li><b>Person</b><span>stands up or invokes the agent</span></li>
+      <li><b>Agent</b><span>picks a tool</span></li>
+      <li><b>Tool</b><span>authenticates with some identity</span></li>
+      <li><b>Identity</b><span>the credential the tool presents</span></li>
+      <li><b>Resource</b><span>what that identity touches</span></li>
+    </ol>
+    <figcaption>
+      <span class="cap-title">In Clutch Security's model, no single tool in a typical security stack sees more than one of these links.</span>
+      <span class="cap-source">Vendor framing: Clutch sells identity security. See Sources.</span>
+    </figcaption>
+  </figure>
+
+
+  <figure class="fig" aria-labelledby="fig2-t">
+    <div class="fig-eyebrow">Fig. 02 · Attack path</div>
+    <div class="fig-title" id="fig2-t">Seven steps, and no intruder</div>
+    <ol class="path" aria-label="Seven-step risk progression for a vendor-embedded AI agent">
+      <li><div><b>Vendor update</b><span>A vendor turns on an AI feature inside a platform you already approved.</span></div></li>
+      <li><div><b>Credential inheritance</b><span>The agent acts under the existing OAuth grant or service account.</span></div></li>
+      <li><div><b>Data exposure</b><span>It can read whatever that grant reaches: documents, records, mail.</span></div></li>
+      <li><div><b>Injection vector</b><span>Untrusted content such as an email, ticket, or shared doc carries instructions.</span></div></li>
+      <li><div><b>Autonomous action</b><span>The agent exports data or calls APIs without a human in the loop.</span></div></li>
+      <li class="is-gap"><div><b>Detection blind spot</b><span>EDR and CASB see a legitimate session, so nothing alerts.</span></div></li>
+      <li><div><b>Impact</b><span>Data exfiltration or a compliance breach.</span></div></li>
     </ol>
     <figcaption>
       <span class="cap-title">Risk progression for a vendor-embedded agent: from a feature update to data exfiltration</span>
@@ -845,8 +840,16 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
   <p>A Cloud Security Alliance study published in April 2026 (commissioned by Zenity; 445 IT and security professionals surveyed in late 2025) found that 53% of organizations had seen AI agents exceed their intended permissions at least occasionally, and only 8% said it had never happened. It is a sponsored survey, not a measurement, but the direction is hard to dismiss. If you have no log that would show it happening, you can't tell which group you're in.</p>
 
   <div class="case-study">
+    <div class="cs-eyebrow">Case file · Illustrative</div>
     <h3>An Illustrative Scenario</h3>
     <span class="disclaimer">Composite scenario built from patterns documented across the CVEs and reports cited in this piece, not a specific client engagement.</span>
+    <div class="diff" role="group" aria-label="Scope drift in the illustrative scenario">
+      <div class="diff-head"><b>Scope drift</b><span>token: logistics-sync-prod</span></div>
+      <div class="diff-line rm"><span class="d-sign">−</span><span class="d-key">Approved</span><span class="d-val">Read access to a routing API, approved when the integration was set up</span></div>
+      <div class="diff-line add"><span class="d-sign">+</span><span class="d-key">In effect</span><span class="d-val">Autonomous rescheduling with write access to a table of patient delivery windows and partial addresses, under the same grant</span></div>
+      <div class="diff-line"><span class="d-sign"> </span><span class="d-key">Review</span><span class="d-val">Passed every access review, because the token predates the capability</span></div>
+      <div class="diff-line"><span class="d-sign"> </span><span class="d-key">Detection</span><span class="d-val">No alert threshold fired: the traffic wasn't anomalous in the way the tooling detects</span></div>
+    </div>
     <p>Late last year, a mid-sized healthcare logistics company brought in a security team to figure out why their SIEM was flagging an unusual pattern of API calls against their scheduling platform: nothing that looked like an intrusion, just a steady, low-volume trickle of write operations against a customer records table that historically only saw reads. The source turned out to be a route-optimization vendor the company had used for three years, one that had quietly shipped an "AI dispatch assistant" update six months earlier. The assistant had been given permission, by default, to reschedule deliveries autonomously when it detected conflicts, which meant it now had write access to a table containing patient delivery windows and partial addresses, under an OAuth grant the company's team had approved back when the integration only needed read access to a routing API. Nobody on the company's side had re-reviewed the scope. Nobody on the vendor's side had flagged that the update changed the trust boundary. The token was still valid, still narrowly named something like "logistics-sync-prod," and still sailing straight through every access review because it predated the capability it was now being used for.</p>
     <p>What actually resolved it wasn't a security control catching the behavior. It was a sharp-eyed analyst noticing that write volume against that table had roughly tripled month over month with no corresponding change request on file, and pulling the thread from there. The team ended up building a short-lived credential rotation into the integration, splitting the scheduling read/write paths into separate service accounts, and pushing the vendor to expose an audit endpoint for agent-initiated changes, which took two contract cycles to land. The part worth remembering is how ordinary the whole thing looked in the logs the entire time. There was no alert threshold that would have caught it on day one, because nothing about the traffic was anomalous in the way the tooling was built to detect anomalies. It just quietly became a different kind of system than the one the company had signed off on.</p>
   </div>
@@ -855,6 +858,7 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
     "EDR/XDR tools assume the threat is an unauthorized entity. AI agents are authorized insiders. The detection model breaks on contact."
     <cite>Manifold Security blog, "Why Your EDR Can't See What AI Agents Do" (2026)</cite>
   </blockquote>
+  <p class="key-takeaway"><strong>Key Takeaway:</strong> The failure mode isn't an attacker breaking in. It's an authorized system doing something nobody authorized.</p>
 
   <h2 id="echoleak">EchoLeak: What a Real Prompt Injection Case Proves</h2>
   <p><span class="cve-tag critical">CVE-2025-32711</span>, better known as EchoLeak per the Aim Security researchers who found it, carries a CVSS score of 9.3, and Aim Security describes it as the first known zero-click attack on a major AI application. The mechanism is the part worth understanding, not the score. You can read the full technical record in the <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">CVE-2025-32711</a> entry.</p>
@@ -870,14 +874,79 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
 
   <p>Platform defaults are tightening, but only for new consent requests. Microsoft's managed default consent policy now requires admin approval for more Graph permissions (message center item MC1304287), yet it doesn't revoke grants that already exist. A vendor's inherited scope from years ago stays exactly as it was.</p>
 
-  <aside class="aw-cta" aria-label="Article Check offer"><p><strong>Publishing security or AI-governance content for your own company?</strong> Send us one of your articles. We check every claim in it and test whether AI engines cite it. It is free.</p><p><a href="https://ashutoshwrites.online/contact?src=byoa-mid" data-aw-cta="byoa-mid">Get a free Article Check &rarr;</a></p></aside> <h2 id="compliance">Shadow AI Compliance: GDPR, SOC 2, ISO 27001, and the EU AI Act</h2>
+  <div class="tbl-wrap ledger">
+    <span class="tbl-eyebrow">Table 01 · Incident Ledger</span>
+    <div class="tbl-heading">Four incidents, and what each one does and doesn't prove</div>
+    <table>
+      <thead>
+        <tr><th>Incident</th><th>How it worked</th><th class="proves">What it proves</th><th class="not">What it doesn't prove</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="inc-date">Prompt injection</span>EchoLeak<span class="inc-id">CVE-2025-32711</span><div style="margin-top:6px"><span class="cvss" style="--v:93%"><span class="cvss-lbl">CVSS</span><i></i>9.3</span></div></td>
+          <td>One crafted email, no click. Microsoft 365 Copilot pulled data from its own context and sent it out through trusted Microsoft URLs.</td>
+          <td class="proves">Indirect prompt injection can beat a purpose-built classifier with zero user interaction.</td>
+          <td class="not">That anyone was breached. Fixed server-side before disclosure; no public evidence of exploitation.</td>
+        </tr>
+        <tr>
+          <td><span class="inc-date">Aug 2025</span>Salesloft Drift<span class="inc-id">UNC6395 · 700+ potentially affected organizations, per Google's Threat Intelligence Group</span></td>
+          <td>Stolen OAuth and refresh tokens issued to Drift's Salesforce integration were used to pull data from Salesforce instances.</td>
+          <td class="proves">Broad standing access granted for an automated feature becomes the blast radius when tokens leak: inherited, not created.</td>
+          <td class="not">That an autonomous agent misbehaved. A human threat actor abused stolen credentials.</td>
+        </tr>
+        <tr>
+          <td><span class="inc-date">Command injection</span>mcp-remote<span class="inc-id">CVE-2025-6514 · versions 0.0.5 to 0.1.15</span><div style="margin-top:6px"><span class="cvss" style="--v:96%"><span class="cvss-lbl">CVSS</span><i></i>9.6</span></div></td>
+          <td>A malicious MCP server answers the handshake with a crafted authorization_endpoint URL; the client opens it and arbitrary OS commands run.</td>
+          <td class="proves">The trust-establishment step itself can be the vulnerability.</td>
+          <td class="not">Inherited OAuth scope. It needs the user to connect to an untrusted MCP server: a tool-trust failure.</td>
+        </tr>
+        <tr>
+          <td><span class="inc-date">Apr 2026</span>Vercel–Context.ai<span class="inc-id">Per Vercel's bulletin and Context.ai's statement</span></td>
+          <td>A compromised Context.ai OAuth token reached a Vercel employee's Google Workspace account. Per Context.ai, the employee had signed up with a corporate account and enabled "Allow All".</td>
+          <td class="proves">Strip the AI framing and it's an infostealer plus an over-permissioned OAuth grant: a failure mode older than AI.</td>
+          <td class="not">Vendor-embedded agent risk. It was an employee-adopted tool, and Vercel was not a Context.ai customer.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="key-takeaway"><strong>Key Takeaway:</strong> The blast radius was inherited, not created: standing access granted once and never revisited.</p>
+
+  <aside class="aw-cta" aria-label="Article Check offer"><p><strong>Publishing security or AI-governance content for your own company?</strong> Send us one of your articles. We check every claim in it and test whether AI engines cite it. It is free.</p><p><a href="https://ashutoshwrites.online/contact?src=byoa-mid" data-aw-cta="byoa-mid">Get a free Article Check &rarr;</a></p></aside>
+
+  <h2 id="compliance">Shadow AI Compliance: GDPR, SOC 2, ISO 27001, and the EU AI Act</h2>
   <p>When an embedded agent inside an approved platform processes personal data, which framework governs it, and who actually signed off on the legal basis? Worth putting to your compliance lead directly, because one unregistered agent can implicate several frameworks at once, and I don't think most orgs have mapped that out yet.</p>
+
+  <div class="fw-grid" role="group" aria-label="Frameworks an embedded agent can implicate at once">
+    <div class="fw-card"><div class="fw-tag">Trust Services Criteria · CC6 · CC7 · CC8</div><div class="fw-name">SOC 2</div><p>The criteria don't name agents, but an agent touching in-scope systems falls under logical access, system operations and change management like any other component.</p><div class="fw-gap">No owner and no access review can surface as an exception. It depends on your control wording and your auditor's judgment.</div></div>
+    <div class="fw-card"><div class="fw-tag">Annex A.5.9 · ISO 27001:2022</div><div class="fw-name">ISO 27001</div><p>Expects an inventory of information and associated assets, each with a named owner.</p><div class="fw-gap">An unregistered agent handling in-scope information is an inventory gap, even in a certified ISMS.</div></div>
+    <div class="fw-card"><div class="fw-tag">Article 28 · GDPR</div><div class="fw-name">GDPR</div><p>Requires a data processing agreement with any processor handling personal data.</p><div class="fw-gap">Most SaaS contracts predate autonomous capability, so your DPAs may not contemplate an embedded agent. Get real counsel.</div></div>
+    <div class="fw-card"><div class="fw-tag">Articles 4 · 26 · 50 · EU AI Act</div><div class="fw-name">EU AI Act</div><p>AI literacy duty (Art. 4), six-month minimum log retention for deployers of high-risk systems (Art. 26), and transparency obligations (Art. 50).</p><div class="fw-gap">The high-risk dates moved under the Digital Omnibus. See the clock below.</div></div>
+  </div>
   <p>SOC 2 is the more straightforward one from where I sit. The criteria don't name agents, but an agent that touches in-scope systems should fall under the same logical access (CC6), system operations (CC7), and change management (CC8) controls as any other component. An agent with no owner and no access review is the kind of gap that can surface as an exception; whether it does depends on how your controls are worded and on your auditor's judgment. ISO 27001:2022 Annex A.5.9 expects an inventory of information and other associated assets with named owners, so an unregistered agent that handles in-scope information is an inventory gap even in a certified ISMS.</p>
   <p>GDPR is where I'll admit I'm out of my depth a little. I'm not a lawyer, but reading Article 28 against how these platforms actually work, it requires a data processing agreement with any processor handling personal data. Most enterprise contracts with SaaS vendors were signed before those vendors' products could act autonomously. Your existing DPAs almost certainly don't contemplate an embedded agent as its own distinct processing operation. The legal basis regulators expect to find may not exist anywhere in your vendor stack, not because anyone was careless, but because the contract predates the capability by years. Get real counsel on this rather than a security engineer's read of it.</p>
   <p>Regulators don't need AI-specific case law to come after you for this, either. Ireland's DPC fined TikTok roughly €530 million in May 2025 over unlawful international data transfers. That case has nothing to do with agents, but it shows how large ordinary GDPR enforcement already runs before AI even enters the picture. A narrower problem is my own observation, not a regulator's finding: agent memory is where compliance drift can hide, because it's often unclear what an agent retained, where, or for how long.</p>
   <p>On the AI Act timeline, it's worth getting this right before you repeat it in a boardroom, because the date moved. August 2, 2026 was originally when high-risk obligations under Annex III would become enforceable, with penalties up to €15 million or 3% of global turnover. The EU's Digital Omnibus (Regulation (EU) 2026/1744, published July 24, 2026) pushed that deadline to December 2, 2027 for stand-alone Annex III systems, and to August 2, 2028 for high-risk AI embedded in regulated products. What didn't move: the Article 4 AI literacy duty, already in force since February 2025 (the Omnibus softened it into a duty to support AI literacy), and most Article 50 transparency obligations, which stayed on the original August 2026 track, with a grace period to December 2, 2026 for machine-readable marking on systems already on the market. GDPR and the AI Act sit under separate authorities with separate maximums, and nothing stops both applying to the same incident. There's no combined ceiling to hide behind.</p>
 
-  <div class="table-wrap">
+  <figure class="fig" aria-labelledby="fig3-t">
+    <div class="fig-eyebrow">Fig. 03 · EU AI Act clock</div>
+    <div class="fig-title" id="fig3-t">What moved, and what didn't</div>
+    <ol class="clock" aria-label="EU AI Act obligation dates after the Digital Omnibus">
+      <li><span class="c-date">Feb 2025</span><b>Article 4: AI literacy</b><span class="c-note">Already in force. The Omnibus softened it into a duty to support AI literacy.</span><em class="c-chip stayed">In force</em></li>
+      <li><span class="c-date">Aug 2, 2026</span><b>Article 50: transparency</b><span class="c-note">Most obligations stayed on this track. It was also the original Annex III date.</span><em class="c-chip stayed">Stayed</em></li>
+      <li><span class="c-date">Dec 2, 2026</span><b>Marking grace period</b><span class="c-note">Machine-readable marking, for systems already on the market.</span><em class="c-chip stayed">Grace period</em></li>
+      <li class="moved"><span class="c-date">Dec 2, 2027</span><b>Annex III high-risk</b><span class="c-note">Stand-alone systems. Article 26 log retention starts here.</span><em class="c-chip moved">Moved from Aug 2026</em></li>
+      <li class="moved"><span class="c-date">Aug 2, 2028</span><b>High-risk, embedded</b><span class="c-note">High-risk AI embedded in regulated products.</span><em class="c-chip moved">New date</em></li>
+    </ol>
+    <figcaption>
+      <span class="cap-title">Not to scale. Two live deadlines to track, not one.</span>
+      <span class="cap-source">Regulation (EU) 2026/1744 (Digital Omnibus), published July 24, 2026</span>
+    </figcaption>
+  </figure>
+
+  <div class="tbl-wrap">
+    <span class="tbl-eyebrow">Table 02 · Threat Model Delta</span>
+    <div class="tbl-heading">Traditional shadow IT (2019) vs shadow AI / BYOA (2026)</div>
     <table>
       <thead>
         <tr><th>Dimension</th><th>Traditional Shadow IT (2019)</th><th>Shadow AI / BYOA (2026)</th><th>Risk Delta</th></tr>
@@ -893,15 +962,20 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
     </table>
   </div>
 
+  <p class="key-takeaway"><strong>Key Takeaway:</strong> The AI Act date moved; the Article 50 transparency track mostly didn't. Plan for both clocks, and don't assume one framework covers the incident.</p>
+
   <h2 id="governance">How to Secure AI Agents: A Governance Framework</h2>
   <p>You can't ban what already lives inside a contract you already signed. Governance has to shift from blocking tools to instrumenting behavior.</p>
 
-  <figure class="article-graph">
-    <div class="tiers">
-      <div class="tier"><h4>Discover</h4><div><ul><li>Inventory all API connections</li><li>Detect unauthorized OAuth grants</li><li>Map agent permissions to data sources</li></ul><p class="tier-target">Suggested target: 100% of AI agents and OAuth grants inventoried</p></div></div>
-      <div class="tier"><h4>Control</h4><div><ul><li>Apply least-privilege scoping</li><li>Revoke over-permissioned tokens</li><li>Implement agent identity management</li></ul><p class="tier-target">Suggested target: high-risk access revoked within 24 hours</p></div></div>
-      <div class="tier"><h4>Monitor</h4><div><ul><li>Continuous behavioral audit logging</li><li>Anomaly detection on agent API calls</li><li>Automated compliance reporting</li></ul><p class="tier-target">Suggested target: over 95% of anomalous calls triaged within 15 minutes</p></div></div>
+  <figure class="fig" aria-labelledby="fig4-t">
+    <div class="fig-eyebrow">Fig. 04 · Control loop</div>
+    <div class="fig-title" id="fig4-t">Instrument behavior instead of blocking tools</div>
+    <div class="loop" role="group" aria-label="Governance control loop: discover, control, monitor">
+      <div class="loop-step"><div class="loop-n"></div><h4>Discover</h4><ul><li>Inventory all API connections</li><li>Detect unauthorized OAuth grants</li><li>Map agent permissions to data sources</li></ul><p class="tier-target">Suggested target: 100% of AI agents and OAuth grants inventoried</p></div>
+      <div class="loop-step"><div class="loop-n"></div><h4>Control</h4><ul><li>Apply least-privilege scoping</li><li>Revoke over-permissioned tokens</li><li>Implement agent identity management</li></ul><p class="tier-target">Suggested target: high-risk access revoked within 24 hours</p></div>
+      <div class="loop-step"><div class="loop-n"></div><h4>Monitor</h4><ul><li>Continuous behavioral audit logging</li><li>Anomaly detection on agent API calls</li><li>Automated compliance reporting</li></ul><p class="tier-target">Suggested target: over 95% of anomalous calls triaged within 15 minutes</p></div>
     </div>
+    <div class="loop-return">↺ Run it as a continuous loop, not a point-in-time audit</div>
     <figcaption>
       <span class="cap-title">Governance control loop: discover every connection, control every permission, monitor every behavior</span>
       <span class="cap-source">Original framework by Ashutosh Mahapatra. The targets are suggested starting points, not industry benchmarks.</span>
@@ -909,14 +983,14 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
   </figure>
 
   <div class="pillar">
-    <span class="pillar-num">01</span>
+    <span class="pillar-num">Pillar 01</span>
     <h3>Inventory and Discovery</h3>
     <p>Stop treating the inventory as finished. A point-in-time audit is stale within weeks at the rate vendors ship agentic features now.</p>
     <p>Require any business unit activating a new agentic feature to self-declare it within five business days, routed through the change-management process you already run. Correlate OAuth token and API activity through your SIEM to catch agents calling systems they were never explicitly provisioned to reach. And give every entry, at minimum, an owner, a stated purpose, the data and tools it can touch, and a risk tier.</p>
   </div>
 
   <div class="pillar">
-    <span class="pillar-num">02</span>
+    <span class="pillar-num">Pillar 02</span>
     <h3>Least-Privilege Access for AI</h3>
     <p>Treat every agent as its own identity, not a shared credential. The anti-pattern behind both OAuth incidents above is standing access granted once and never revisited.</p>
     <p>Drop "prompt-based" guardrails as a control layer entirely. A prompt is advice, not an access control. If your architecture treats it like one, what you have is a suggestion, not a boundary.</p>
@@ -929,21 +1003,35 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
   </blockquote>
 
   <div class="pillar">
-    <span class="pillar-num">03</span>
+    <span class="pillar-num">Pillar 03</span>
     <h3>Continuous Behavioral Audit Logging</h3>
     <p>Log at the decision layer, not just the API layer: agent identity, human operator, millisecond timestamp, action and target, outcome, and which policy version authorized it.</p>
+    <div class="logrec" role="group" aria-label="Schematic of an agent audit record">
+      <div class="logrec-head"><span>Audit record · decision layer</span><span>Schematic: the fields to log</span></div>
+      <dl>
+        <dt>agent_identity</dt><dd>&lt;its own identity, not a shared credential&gt;</dd>
+        <dt>human_operator</dt><dd>&lt;the person behind the action&gt;</dd>
+        <dt>timestamp</dt><dd>&lt;millisecond precision&gt;</dd>
+        <dt>action, target</dt><dd>&lt;what was done, and to which record&gt;</dd>
+        <dt>outcome</dt><dd>&lt;result of the action&gt;</dd>
+        <dt>policy_version</dt><dd>&lt;which policy authorized it&gt;</dd>
+        <dt>storage</dt><dd class="keep">append-only · tamper-evident</dd>
+      </dl>
+    </div>
     <p>Make it append-only and tamper-evident. A compromised or misaligned agent shouldn't be able to edit its own history.</p>
     <p>Article 26 of the EU AI Act requires deployers of high-risk systems to keep logs for at least six months, which for Annex III systems now starts in December 2027. SOC 2 sets no fixed retention period, so size retention to your audit period and investigation needs; twelve months is a common design choice, not a requirement. Budget for the volume now, too. A few thousand agent sessions a day already generates audit data that outpaces what most SIEM pipelines were sized for, and that's not something you want to discover mid-incident.</p>
   </div>
 
   <p>All three of these exist for one reason. When someone asks "which agent touched this record, and why," that needs to be a five-minute lookup, not a forensic project that eats your week and ends with "we think."</p>
+  <p class="key-takeaway"><strong>Key Takeaway:</strong> Treat every agent as its own identity, log at the decision layer, and make “which agent touched this record, and why” a five-minute lookup.</p>
 
   <h2 id="close">Key Takeaways for Security Leaders</h2>
   <p>None of this means agentic features are a mistake. They're not going away. Gartner's 150,000-agent number for 2028 is as much a demand signal as it is a warning, and pretending otherwise is a good way to end up irrelevant to the roadmap conversations that actually matter.</p>
   <p>But the agents worth losing sleep over right now aren't the ones some employee snuck past you. They're sitting inside contracts you already signed, waiting for a vendor to ship the next update, and nobody's going to email you before that happens. The teams getting ahead of this aren't trying to ban agentic tools. That fight was lost before it started. They're the ones instrumenting behavior now, while they're running dozens of agents, so that running thousands doesn't land as a surprise at 2 AM.</p>
 
-  <div class="cta-box">
-    Need security or AI-governance articles that rank, get cited, and hold up to a practitioner&rsquo;s read? read? <a href="https://ashutoshwrites.online/contact?src=byoa-end" data-aw-cta="byoa-end">Get a free Article Check</a>.
+  <div class="cta-strip">
+    <p>Need security or AI-governance articles that rank, get cited, and hold up to a practitioner&rsquo;s read?</p>
+    <a class="cta-btn" href="https://ashutoshwrites.online/contact?src=byoa-end" data-aw-cta="byoa-end">Get a free Article Check</a>
   </div>
 
   <h2 id="sources">Sources and Verification</h2>
@@ -952,25 +1040,26 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
     <p>Three kinds of source sit side by side: primary records (the NVD entry, the GitHub advisory, Vercel&rsquo;s bulletin, EUR-Lex, Microsoft documentation), vendor and analyst material (Gartner, the Zenity-commissioned Cloud Security Alliance survey, Clutch, Manifold, JFrog), and news coverage (The Hacker News, Dark Reading, Tom&rsquo;s Hardware). Vendor claims are labelled as such, and forecasts are forecasts.</p>
     <p>Incident descriptions stay within what the sources state. There is no public evidence that EchoLeak was exploited in the wild, and the Vercel incident involved an employee-adopted tool, not a vendor-embedded one.</p>
   </div>
-  <ul class="source-list">
-    <li><a href="https://gartner.com/en/newsroom/press-releases/2026-04-28-gartner-identifies-six-steps-to-manage-artificial-intelligence-agent-sprawl" target="_blank" rel="noopener">Gartner, April 28, 2026: forecast of 150,000+ agents per Fortune 500 company by 2028 (all agents, not only embedded).</a></li>
-    <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025" target="_blank" rel="noopener">Gartner, August 26, 2025: 40% of enterprise applications with task-specific agents by end of 2026, up from under 5%.</a></li>
-    <li><a href="https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds" target="_blank" rel="noopener">Cloud Security Alliance, April 16, 2026: agent scope-violation survey. Commissioned by Zenity; 445 respondents; "occasionally or sometimes" counted toward the 53%.</a></li>
-    <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">NIST NVD: CVE-2025-32711 (EchoLeak), CVSS 9.3.</a></li>
-    <li><a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html" target="_blank" rel="noopener">The Hacker News, June 2025: EchoLeak write-up, including the server-side fix and no known exploitation.</a></li>
-    <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift" target="_blank" rel="noopener">Google Cloud Threat Intelligence: UNC6395 and the Salesloft Drift OAuth token theft.</a></li>
-    <li><a href="https://www.darkreading.com/application-security/vercel-employees-ai-tool-access-data-breach" target="_blank" rel="noopener">Dark Reading: Vercel breach via an employee-granted Context.ai OAuth permission.</a></li>
-    <li><a href="https://www.tomshardware.com/tech-industry/cyber-security/vercel-breached-after-employee-grants-ai-tool-unrestricted-access-to-google-workspace" target="_blank" rel="noopener">Tom's Hardware: Vercel breach and the "Allow All" Google Workspace grant.</a></li>
-    <li><a href="https://github.com/advisories/GHSA-6xpm-ggf7-wc3p" target="_blank" rel="noopener">GitHub advisory GHSA-6xpm-ggf7-wc3p: CVE-2025-6514 in mcp-remote (CVSS 9.6, requires connecting to an untrusted server).</a></li>
-    <li><a href="https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/" target="_blank" rel="noopener">JFrog: technical analysis of CVE-2025-6514.</a></li>
-    <li><a href="https://mc.merill.net/message/MC1304287" target="_blank" rel="noopener">Microsoft message center MC1304287 (mirror): managed default consent policy changes apply to new consents only.</a></li>
-    <li><a href="https://vercel.com/kb/bulletin/vercel-april-2026-security-incident" target="_blank" rel="noopener">Vercel security bulletin, April 2026: incident origin, scope, and the "sensitive" environment variable distinction.</a></li>
-    <li><a href="https://www.clutch.security/blog/why-no-single-security-tool-can-see-what-your-ai-agents-are-doing" target="_blank" rel="noopener">Clutch Security: "Why No Single Security Tool Can See What Your AI Agents Are Doing" (vendor blog; the person, agent, tool, identity, resource chain).</a></li>
-    <li><a href="https://www.manifold.security/blog/edr-fails-ai-agents" target="_blank" rel="noopener">Manifold Security (vendor blog): "Why Your EDR Can't See What AI Agents Do".</a></li>
-    <li><a href="https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/" target="_blank" rel="noopener">Microsoft Security Blog, July 16, 2026: "Least privilege for AI agents: Identity, access, and tool binding".</a></li>
-    <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies" target="_blank" rel="noopener">Microsoft Learn: managing app consent policies in Microsoft Entra ID.</a></li>
-    <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal, July 24, 2026.</a></li>
-  </ul>
+  <p class="source-note">Each source is tagged by kind: primary record, vendor or analyst material, or news coverage.</p>
+  <ol class="source-list">
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://gartner.com/en/newsroom/press-releases/2026-04-28-gartner-identifies-six-steps-to-manage-artificial-intelligence-agent-sprawl" target="_blank" rel="noopener">Gartner, April 28, 2026: forecast of 150,000+ agents per Fortune 500 company by 2028 (all agents, not only embedded).</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025" target="_blank" rel="noopener">Gartner, August 26, 2025: 40% of enterprise applications with task-specific agents by end of 2026, up from under 5%.</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds" target="_blank" rel="noopener">Cloud Security Alliance, April 16, 2026: agent scope-violation survey. Commissioned by Zenity; 445 respondents; "occasionally or sometimes" counted toward the 53%.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">NIST NVD: CVE-2025-32711 (EchoLeak), CVSS 9.3.</a></li>
+    <li><span class="src-tag news">News</span><a href="https://thehackernews.com/2025/06/zero-click-ai-vulnerability-exposes.html" target="_blank" rel="noopener">The Hacker News, June 2025: EchoLeak write-up, including the server-side fix and no known exploitation.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift" target="_blank" rel="noopener">Google Cloud Threat Intelligence: UNC6395 and the Salesloft Drift OAuth token theft.</a></li>
+    <li><span class="src-tag news">News</span><a href="https://www.darkreading.com/application-security/vercel-employees-ai-tool-access-data-breach" target="_blank" rel="noopener">Dark Reading: Vercel breach via an employee-granted Context.ai OAuth permission.</a></li>
+    <li><span class="src-tag news">News</span><a href="https://www.tomshardware.com/tech-industry/cyber-security/vercel-breached-after-employee-grants-ai-tool-unrestricted-access-to-google-workspace" target="_blank" rel="noopener">Tom's Hardware: Vercel breach and the "Allow All" Google Workspace grant.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://github.com/advisories/GHSA-6xpm-ggf7-wc3p" target="_blank" rel="noopener">GitHub advisory GHSA-6xpm-ggf7-wc3p: CVE-2025-6514 in mcp-remote (CVSS 9.6, requires connecting to an untrusted server).</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://jfrog.com/blog/2025-6514-critical-mcp-remote-rce-vulnerability/" target="_blank" rel="noopener">JFrog: technical analysis of CVE-2025-6514.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://mc.merill.net/message/MC1304287" target="_blank" rel="noopener">Microsoft message center MC1304287 (mirror): managed default consent policy changes apply to new consents only.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://vercel.com/kb/bulletin/vercel-april-2026-security-incident" target="_blank" rel="noopener">Vercel security bulletin, April 2026: incident origin, scope, and the "sensitive" environment variable distinction.</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://www.clutch.security/blog/why-no-single-security-tool-can-see-what-your-ai-agents-are-doing" target="_blank" rel="noopener">Clutch Security: "Why No Single Security Tool Can See What Your AI Agents Are Doing" (vendor blog; the person, agent, tool, identity, resource chain).</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://www.manifold.security/blog/edr-fails-ai-agents" target="_blank" rel="noopener">Manifold Security (vendor blog): "Why Your EDR Can't See What AI Agents Do".</a></li>
+    <li><span class="src-tag vendor">Vendor / analyst</span><a href="https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/" target="_blank" rel="noopener">Microsoft Security Blog, July 16, 2026: "Least privilege for AI agents: Identity, access, and tool binding".</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies" target="_blank" rel="noopener">Microsoft Learn: managing app consent policies in Microsoft Entra ID.</a></li>
+    <li><span class="src-tag primary">Primary</span><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2026/1744 (Digital Omnibus on AI), Official Journal, July 24, 2026.</a></li>
+  </ol>
   <p class="source-note">Also relied on: the Irish DPC's May 2025 TikTok decision. Last checked October 5, 2026.</p>
   <h3>Corrections and updates</h3>
   <ul class="corrections">
@@ -981,6 +1070,7 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
 
   <h2 id="faq">Shadow AI &amp; BYOA: FAQ</h2>
 
+  <div class="faq-list">
   <div class="faq-item">
     <p class="faq-q">What is shadow AI?</p>
     <p class="faq-a">Shadow AI is the use of AI tools, models, or autonomous agents within an organization without formal review, approval, or oversight from security or IT teams. In 2026, the more consequential form isn't a personal ChatGPT account: it's an agentic feature a SaaS vendor enables inside a platform already approved, inheriting existing access without a new review.</p>
@@ -1015,20 +1105,9 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
     <p class="faq-q">When do the EU AI Act high-risk obligations apply now?</p>
     <p class="faq-a">Under the Digital Omnibus (Regulation (EU) 2026/1744), obligations for stand-alone Annex III high-risk systems now apply from December 2, 2027, and for high-risk AI embedded in regulated products from August 2, 2028. Most Article 50 transparency obligations stayed on the August 2026 track.</p>
   </div>
-
-<div class="related">
-    <h3>Related Reading</h3>
-    <ul class="related-list">
-      <li>
-        <a href="https://ashutoshwrites.online/blog/visa-agentic-commerce-disputes">Visa Already Decided Who Eats the Loss When Your AI Agent Buys the Wrong Thing</a>
-        <span class="rmeta">Fintech &amp; AI · The same inherited-trust problem this piece covers, playing out in agentic checkout and card dispute rules instead of OAuth scope.</span>
-      </li>
-      
-      
-    </ul>
   </div>
 
-    <!-- SHARE -->
+<!-- SHARE -->
     <div class="share-block reveal" id="share-end">
       <div class="share-block-copy">
         <div class="share-block-title">Share this article</div>
@@ -1043,38 +1122,144 @@ body .cve-tag,body .cap-source,body .pillar-num,body .disclaimer,body .eyebrow{f
       </div>
     </div>
 
-  <div class="author-box">
-    <img class="author-avatar" src="https://ashutoshwrites.online/profile.webp" alt="Ashutosh Mahapatra" width="56" height="56" loading="lazy" decoding="async">
+  <!-- AUTHOR PROOF -->
+  <div class="author-proof">
+    <img class="author-proof-avatar" src="https://ashutoshwrites.online/profile.webp" alt="Ashutosh Mahapatra" width="56" height="56" loading="lazy" decoding="async">
     <div>
-      <h4><a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Ashutosh Mahapatra</a></h4>
-      <span class="role">Founder, Ashutosh Writes &middot; SEO, GEO &amp; AEO articles for fintech &amp; AI security</span>
-      <p>Ashutosh Mahapatra is the Bhubaneswar-based founder of Ashutosh Writes, which writes source-verified articles for fintech and AI-security teams, including security and AI-governance topics where claims have to survive a practitioner&rsquo;s scrutiny. His research draws directly from primary sources (CVE databases, vendor security disclosures, and regulatory filings), and every claim ships with its limits stated.</p>
-      <p class="contact-line"><a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Author page</a> · <a href="https://ashutoshwrites.online/services">Our services</a> · <a href="mailto:ashutosh@ashutoshwrites.in">ashutosh@ashutoshwrites.in</a></p>
+      <div class="author-proof-label">About the Author</div>
+      <div class="author-proof-name"><a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Ashutosh Mahapatra</a></div>
+      <div class="author-proof-title">Founder, Ashutosh Writes &middot; SEO, GEO &amp; AEO articles for fintech &amp; AI security</div>
+      <div class="author-proof-bio">
+        <p>Ashutosh Mahapatra is the Bhubaneswar-based founder of Ashutosh Writes, which writes source-verified articles for fintech and AI-security teams, including security and AI-governance topics where claims have to survive a practitioner&rsquo;s scrutiny. His research draws directly from primary sources (CVE databases, vendor security disclosures, and regulatory filings), and every claim ships with its limits stated.</p>
+      </div>
+      <div class="author-proof-links">
+        <a href="https://ashutoshwrites.online/author/ashutosh-mahapatra">Author page &rarr;</a>
+        <a href="https://ashutoshwrites.online/services">Our services &rarr;</a>
+        <a href="mailto:ashutosh@ashutoshwrites.in">ashutosh@ashutoshwrites.in</a>
+      </div>
     </div>
   </div>
 
-  <div class="cta-box" style="margin-top:34px;">
-    Need security or AI-governance articles that rank, get cited, and hold up to a practitioner&rsquo;s scrutiny, not just a search engine&rsquo;s? This piece is a self-initiated sample of how we write: primary-source research, answer-first structure and schema that mirrors the visible article. Send us one article. We check every claim in it and test whether AI engines cite it.<br><br>
-    <a href="https://ashutoshwrites.online/contact?src=byoa-foot" data-aw-cta="byoa-foot">Get a free Article Check</a> &nbsp;·&nbsp; <a href="mailto:ashutosh@ashutoshwrites.in">ashutosh@ashutoshwrites.in</a>
+  <!-- RELATED READING -->
+  <aside class="related-reading" aria-label="Related reading">
+    <p class="related-label">Related reading</p>
+    <ul>
+      <li><a href="https://ashutoshwrites.online/blog/visa-agentic-commerce-disputes">Visa Already Decided Who Eats the Loss When Your AI Agent Buys the Wrong Thing</a><span class="rmeta">Fintech &amp; AI · The same inherited-trust problem this piece covers, playing out in agentic checkout and card dispute rules instead of OAuth scope.</span></li>
+    </ul>
+  </aside>
+
+  <!-- CTA -->
+  <div class="cta">
+    <h2>Need security or AI-governance articles that rank, get cited, and hold up to a practitioner&rsquo;s scrutiny?</h2>
+    <p>This piece is a self-initiated sample of how we write: primary-source research, answer-first structure and schema that mirrors the visible article. Send us one article. We check every claim in it and test whether AI engines cite it.</p>
+    <a href="https://ashutoshwrites.online/contact?src=byoa-foot" class="cta-btn" data-aw-cta="byoa-foot">Get a free Article Check</a>
+    <hr class="cta-rule">
+    <p class="cta-contact">
+      <a href="https://ashutoshwrites.online/services">Our services</a> &nbsp;&middot;&nbsp; <a href="mailto:ashutosh@ashutoshwrites.in">ashutosh@ashutoshwrites.in</a>
+    </p>
   </div>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    © 2026 Ashutosh Mahapatra · <a href="https://ashutoshwrites.online/">ashutoshwrites.online</a><br>
-    This is a speculative, self-initiated piece written as a portfolio sample, not commissioned content.
+<!-- SIDEBAR -->
+<aside class="stick" aria-label="Article navigation">
+
+  <nav aria-label="Table of contents">
+    <div class="s-label">In This Article</div>
+    <ul class="s-toc">
+      <li><a href="#shadow-ai"><span class="n">01</span><span>What Is Shadow AI?</span></a></li>
+      <li><a href="#byoa"><span class="n">02</span><span>BYOA vs Embedded Agents</span></a></li>
+      <li><a href="#chain"><span class="n">03</span><span>The Five-Link Chain</span></a></li>
+      <li><a href="#echoleak"><span class="n">04</span><span>EchoLeak</span></a></li>
+      <li><a href="#oauth"><span class="n">05</span><span>Drift, Vercel &amp; MCP</span></a></li>
+      <li><a href="#compliance"><span class="n">06</span><span>Compliance &amp; the EU AI Act</span></a></li>
+      <li><a href="#governance"><span class="n">07</span><span>Governance Framework</span></a></li>
+      <li><a href="#close"><span class="n">08</span><span>Takeaways for Security Leaders</span></a></li>
+      <li><a href="#sources"><span class="n">09</span><span>Sources &amp; Verification</span></a></li>
+      <li><a href="#faq"><span class="n">10</span><span>FAQ</span></a></li>
+    </ul>
+  </nav>
+
+  <div>
+    <div class="s-label">Key Figures</div>
+    <div class="s-fig is-seal">
+      <div class="s-fig-n">53%</div>
+      <div class="s-fig-l">of organizations saw AI agents exceed their intended permissions at least occasionally. Zenity-commissioned survey, CSA, Apr 2026</div>
+    </div>
+    <div class="s-fig is-ledger">
+      <div class="s-fig-n">40%</div>
+      <div class="s-fig-l">of enterprise apps will include task-specific agents by end of 2026, up from under 5% in 2025. Gartner, Aug 2025</div>
+    </div>
+    <div class="s-fig" style="margin-bottom:34px;">
+      <div class="s-fig-n">9.3</div>
+      <div class="s-fig-l">CVSS score for EchoLeak (CVE-2025-32711). Fixed server-side; no public evidence of exploitation</div>
+    </div>
   </div>
+
+  <div>
+    <div class="s-label">Primary Sources</div>
+    <ul class="s-src">
+      <li><a href="https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025" target="_blank" rel="noopener">Gartner, Aug 2025: 40% of apps</a></li>
+      <li><a href="https://gartner.com/en/newsroom/press-releases/2026-04-28-gartner-identifies-six-steps-to-manage-artificial-intelligence-agent-sprawl" target="_blank" rel="noopener">Gartner, Apr 2026: 150,000 agents</a></li>
+      <li><a href="https://cloudsecurityalliance.org/press-releases/2026/04/16/more-than-half-of-organizations-experience-ai-agent-scope-violations-cloud-security-alliance-study-finds" target="_blank" rel="noopener">Cloud Security Alliance, Apr 2026</a></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711" target="_blank" rel="noopener">NIST NVD: CVE-2025-32711</a></li>
+      <li><a href="https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift" target="_blank" rel="noopener">Google Cloud TI: UNC6395 / Drift</a></li>
+      <li><a href="https://github.com/advisories/GHSA-6xpm-ggf7-wc3p" target="_blank" rel="noopener">GitHub advisory: CVE-2025-6514</a></li>
+      <li><a href="https://vercel.com/kb/bulletin/vercel-april-2026-security-incident" target="_blank" rel="noopener">Vercel security bulletin, Apr 2026</a></li>
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2026/07/16/least-privilege-for-ai-agents-identity-access-and-tool-binding/" target="_blank" rel="noopener">Microsoft Security Blog, Jul 2026</a></li>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2026/1744</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-app-consent-policies" target="_blank" rel="noopener">Microsoft Learn: app consent policies</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="s-label">Related Reading</div>
+    <ul class="s-src">
+      <li><a href="https://ashutoshwrites.online/blog/visa-agentic-commerce-disputes">Visa Already Decided Who Eats the Loss When Your AI Agent Buys the Wrong Thing</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <div class="s-label">About the Author</div>
+    <p class="s-bio">
+      <strong>Ashutosh Mahapatra</strong> writes source-verified articles for fintech and AI-security teams, where every claim has to survive a practitioner&rsquo;s scrutiny.<br><br>
+      <a href="https://ashutoshwrites.online" target="_blank" rel="noopener">Portfolio &rarr;</a>
+    </p>
+  </div>
+
+</aside>
+</div>
+
+<footer>
+  <p>&copy; 2026 Ashutosh Mahapatra &middot; <a href="https://ashutoshwrites.online/">ashutoshwrites.online</a></p>
+  <p>This is a speculative, self-initiated piece written as a portfolio sample, not commissioned content.</p>
 </footer>
 
 <script>
-// ── HEADER STATE ──
+// ── READING PROGRESS · HEADER STATE · SECTION TRACKING ──
 (function(){
+  var bar = document.getElementById('progress-bar');
   var h = document.getElementById('masthead');
-  if(!h) return;
-  function sync(){ h.classList.toggle('is-top', window.scrollY <= 12); }
-  sync();
-  window.addEventListener('scroll', sync, { passive: true });
+  var links = [].slice.call(document.querySelectorAll('.s-toc a[href^="#"]'));
+  var heads = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var d = document.documentElement;
+    if(bar) bar.style.width = (d.scrollTop / Math.max(1, d.scrollHeight - d.clientHeight) * 100) + '%';
+    if(h) h.classList.toggle('is-top', window.scrollY <= 12);
+    var cur = -1;
+    for(var i = 0; i < heads.length; i++){
+      if(heads[i] && heads[i].getBoundingClientRect().top <= 140) cur = i;
+    }
+    links.forEach(function(a, i){
+      if(i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking = true; window.requestAnimationFrame(update); } }
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 })();
 
 // ── SHARE ──
