@@ -30,7 +30,7 @@ const Method = () => (
           <p className="st-eyebrow">Method</p>
           <h1>How a source-verified article gets made.</h1>
           <p className="st-lede">
-            Research comes first and writing second. Every article ships with a ledger, so the evidence travels with the work.
+            Research comes first and writing second. Every client article ships with a ledger, so the evidence travels with the work.
           </p>
         </div>
       </section>

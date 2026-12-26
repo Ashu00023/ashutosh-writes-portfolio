@@ -33,7 +33,7 @@ const Research = () => (
               Our site is built with React. When we fetched it the way most AI crawlers do, with a plain request that does not run JavaScript, it came back as an empty shell: no headline and no article text.
             </p>
             <p>
-              Google still indexed it, because Googlebot renders JavaScript. Most AI crawlers do not. So the articles ranked, and the engines that answer questions could not see them.
+              Google still indexed it, because Googlebot renders JavaScript. Most AI crawlers do not. So the articles were in Google's index, and the engines that answer questions could not see them.
             </p>
             <p>
               <strong>The fix.</strong> Every page now ships as real HTML, generated at build time, and the build fails if any page comes out empty. Each article also has one canonical address, and the sitemap carries last-modified dates.
@@ -42,7 +42,7 @@ const Research = () => (
               We have not yet measured the effect on AI citations. When we have, we will publish the result here, including if it is zero.
             </p>
             <p className="st-small">
-              Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "Fintech and AI-security articles that rank"</code>. This is the same check we run on your article in a free Article Check.
+              Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "Fintech and AI-security articles built to rank"</code>. This is the same check we run on your article in a free Article Check.
             </p>
             <div className="rd-btns" style={{ margin: "20px 0 0" }}>
               <a className="rd-b1" href="/contact">Get a free Article Check</a>

@@ -95,9 +95,9 @@ const researchItems = (seo) => [
   {
     href: articlePath(seo, "visaAgenticCommerceDisputes"),
     title: seo.routes.visaAgenticCommerceDisputes.title,
-    meta: "Fintech &amp; AI &middot; 12 primary sources cited",
-    problem: "Visa quietly routed AI-agent purchases into its existing card-not-present dispute rules, and most coverage skipped the actual liability question.",
-    approach: "Wrote a fact-checked breakdown of who eats the loss when an agent buys the wrong thing, verified against Visa's and Mastercard's own rule text.",
+    meta: "Fintech &amp; AI &middot; Corrected December 2026",
+    problem: "When an AI agent buys the wrong thing, who pays? Visa's public rules answer part of it; card disputes and credit-card law treat the rest differently.",
+    approach: "Wrote a breakdown of who bears the loss, checked against Visa's public rulebook and U.S. regulations, with a dated correction note.",
     demonstrates: "Tracing a regulatory and payments question to primary-source rule text and explaining the liability outcome clearly.",
   },
   {
@@ -147,7 +147,7 @@ export function homeBodyHtml(seo) {
   <section id="home">
     <img src="/profile.webp" alt="Portrait of Ashutosh Mahapatra" width="288" height="288" fetchpriority="high">
     <p>SEO, GEO and AEO articles for fintech and AI-security teams</p>
-    <h1>Fintech and AI-security articles that rank, and get cited.</h1>
+    <h1>Fintech and AI-security articles built to rank and be cited.</h1>
     <p>A boutique research-led writing studio. Every article is built for on-page SEO, GEO and AEO from the first draft, researched to primary sources, and delivered with the evidence behind each claim.</p>
     <p><a href="/contact">Get a free Article Check</a> <a href="#ledger">See the evidence</a></p>
     <p>Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. A few per month.</p>
@@ -165,7 +165,7 @@ export function homeBodyHtml(seo) {
   </section>
 
   <section id="ledger">
-    <h2>Every article ships with its source ledger.</h2>
+    <h2>Every client article ships with its source ledger.</h2>
     <p>The ledger lists each statistic in the article, its primary source, its date and what that source does and does not prove. Your readers, and your compliance team, can check it without trusting us.</p>
     <blockquote>CVE-2025-32711, better known as EchoLeak per the Aim Security researchers who found it, carries a CVSS score of 9.3, and Aim Security describes it as the first known zero-click attack on a major AI application. Source: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711">NIST National Vulnerability Database</a>.</blockquote>
     <h3>Normally, an article passes through four people</h3>
@@ -221,7 +221,7 @@ ${close}`);
 export function methodBodyHtml() {
   return wrap(`
   <h1>How a source-verified article gets made.</h1>
-  <p>Research comes first and writing second. Every article ships with a ledger, so the evidence travels with the work.</p>
+  <p>Research comes first and writing second. Every client article ships with a ledger, so the evidence travels with the work.</p>
   <section>
     <h2>Five steps, from brief to handoff</h2>
     <ol>
@@ -279,10 +279,10 @@ ${r.map((i) => `    <article><h3><a href="${i.href}">${i.title}</a></h3><p>${i.m
   <section id="audit">
     <h2>An article that AI crawlers cannot read cannot be cited.</h2>
     <p>Our site is built with React. When we fetched it the way most AI crawlers do, with a plain request that does not run JavaScript, it came back as an empty shell: no headline and no article text.</p>
-    <p>Google still indexed it, because Googlebot renders JavaScript. Most AI crawlers do not. So the articles ranked, and the engines that answer questions could not see them.</p>
+    <p>Google still indexed it, because Googlebot renders JavaScript. Most AI crawlers do not. So the articles were in Google's index, and the engines that answer questions could not see them.</p>
     <p><strong>The fix.</strong> Every page now ships as real HTML, generated at build time, and the build fails if any page comes out empty. Each article also has one canonical address, and the sitemap carries last-modified dates.</p>
     <p>We have not yet measured the effect on AI citations. When we have, we will publish the result here, including if it is zero.</p>
-    <p>Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "Fintech and AI-security articles that rank"</code>. This is the same check we run on your article in a free Article Check.</p>
+    <p>Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "Fintech and AI-security articles built to rank"</code>. This is the same check we run on your article in a free Article Check.</p>
     <p><a href="/contact">Get a free Article Check</a></p>
   </section>
   <section>

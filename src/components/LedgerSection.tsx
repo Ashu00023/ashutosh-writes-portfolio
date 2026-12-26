@@ -5,7 +5,7 @@ const LedgerSection = () => (
   <section id="ledger" className="rd-sec rd-sand">
     <div className="rd-wrap">
       <div className="rd-hd">
-        <h2 className="rd-big">Every article ships with its source ledger.</h2>
+        <h2 className="rd-big">Every client article ships with its source ledger.</h2>
         <p>
           The ledger lists each statistic in the article, its primary source, its date and what that source does and does not prove. Your readers, and your compliance team, can check it without trusting us.
         </p>

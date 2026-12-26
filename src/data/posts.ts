@@ -49,7 +49,7 @@ export const posts: Post[] = [
     title: seo.routes.visaAgenticCommerceDisputes.title,
     label: "Fintech & AI",
     summary:
-      "Visa's April 2026 Core Rules update routed agent purchases into existing card-not-present dispute rules. Checked against primary sources.",
+      "What Visa's rules say about who answers for an AI agent's purchase, and which disputes still apply. Corrected December 2026.",
     image: "/visa-agentic-commerce-dispute-seo-thumbnail.webp",
     external: true,
   },

@@ -21,7 +21,7 @@ const HeroSection = () => {
         </p>
         <h1 className="st-h1">
           <span className="rd-ln"><span>Fintech and AI-security articles</span></span>
-          <span className="rd-ln"><span>that rank, and get cited.</span></span>
+          <span className="rd-ln"><span>built to rank and be cited.</span></span>
         </h1>
 
         <div className="rd-hg">
