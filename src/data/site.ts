@@ -1,6 +1,6 @@
 /** Single source for contact details, so an address or link changes here only. */
 export const EMAIL = "ashutosh@ashutoshwrites.in";
-export const LINKEDIN = "https://linkedin.com/in/ashutosh-mahapatra";
+export const LINKEDIN = "https://www.linkedin.com/in/ashutosh-mahapatra023";
 
 export const contacts = [
   { label: EMAIL, href: `mailto:${EMAIL}` },

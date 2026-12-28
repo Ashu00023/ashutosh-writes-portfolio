@@ -12,7 +12,7 @@ const { author } = seo.routes;
 const canonical = `${seo.siteUrl}${author.path}`;
 
 const socials = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/ashutosh-mahapatra" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/ashutosh-mahapatra023" },
 
   { label: "Email", href: `mailto:${EMAIL}` },
 ];

@@ -3,7 +3,7 @@
 // If you change visible copy in a React page, change the matching string here in the same edit.
 
 const EMAIL = "ashutosh@ashutoshwrites.in";
-const LINKEDIN = "https://linkedin.com/in/ashutosh-mahapatra";
+const LINKEDIN = "https://www.linkedin.com/in/ashutosh-mahapatra023";
 
 export function articlePath(seo, key) {
   return seo.routes[key].path;
