@@ -1,0 +1,284 @@
+<style>
+.pf-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:14px;line-height:1.5;margin-top:8px}
+.pf-tbl th,.pf-tbl td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line)}
+.pf-scroll{overflow-x:auto}
+.pf-doc{max-width:46em;margin:0 auto}
+.pf-doc h3{font-size:1.35rem;margin:28px 0 10px}
+.pf-doc p{margin:0 0 14px;line-height:1.65}
+.pf-doc ul{margin:0 0 18px}
+.pf-box{border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);margin-top:36px;background:var(--paper)}
+.pf-flag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.pf-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+.pf-code{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;font-size:12.5px;line-height:1.55}
+.pf-mock{display:inline-block;border-radius:999px;padding:12px 24px;background:var(--ink);color:var(--paper);font-size:14px;font-weight:600}
+.pf-toc{margin-top:18px;line-height:2}
+.pf-toc a{display:inline-block;text-decoration:underline;text-underline-offset:4px;margin-right:14px}
+</style>
+
+<section class="st-top">
+  <div class="rd-wrap">
+    <p class="st-eyebrow">Sample project</p>
+    <h1>One engagement, from brief to measurement plan.</h1>
+    <p class="st-lede">The files we would hand a client, produced for a company we invented, so you can inspect the work before you brief us.</p>
+    <p style="margin-top:24px"><span class="pf-flag">Fictional company. Not a client. Not a real product.</span></p>
+    <p class="st-small" style="margin-top:14px;max-width:46em">ExampleRail, SampleCard Controls and DemoWallet do not exist. Statements about Visa, US regulation and payment protocols are real and appear in the ledger with their sources. Statements about the invented products are invented. No results are shown, because none of this was published for a real product.</p>
+    <p class="st-small pf-toc"><a href="#brief">Brief</a><a href="#map">Topic map</a><a href="#explainer">Explainer</a><a href="#landing">Landing page</a><a href="#compare">Comparison</a><a href="#newsletter">Newsletter</a><a href="#source-ledger">Ledger</a><a href="#schema">Schema</a><a href="#measure">Measurement</a><a href="#revisions">Revisions</a><a href="#cuts">Cut List</a></p>
+  </div>
+</section>
+
+<section id="brief" class="rd-sec" style="padding-top:64px">
+  <div class="rd-wrap">
+    <h2 class="rd-big">1. The brief</h2>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <tbody>
+          <tr><th scope="row">Company</th><td>ExampleRail (invented): an API that lets developers limit what an AI shopping agent can spend</td></tr>
+          <tr><th scope="row">Reader</th><td>A product lead adding agent checkout, who has to explain the risk to a legal team</td></tr>
+          <tr><th scope="row">Business goal</th><td>Demo requests from teams adding agent checkout</td></tr>
+          <tr><th scope="row">Question to answer</th><td>What can a spending limit stop, and what can it not?</td></tr>
+          <tr><th scope="row">Must not say</th><td>That the product prevents all fraud, or that any control settles who pays</td></tr>
+          <tr><th scope="row">Proof needed</th><td>Rule text for liability statements. Product documentation for product statements</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="map" class="rd-sec rd-sand">
+  <div class="rd-wrap">
+    <h2 class="rd-big">2. The topic map</h2>
+    <p class="st-lede" style="margin-top:18px">Each piece has one job, and one next step for the reader.</p>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <thead><tr><th>Stage</th><th>Piece</th><th>What the reader is asking</th><th>Sends them to</th></tr></thead>
+        <tbody>
+          <tr><td>Learn</td><td>Explainer: Can you cap what an AI shopping agent spends?</td><td>How do limits for AI agents work?</td><td>Comparison</td></tr>
+          <tr><td>Learn</td><td>Article: Who pays when an AI agent buys the wrong thing?</td><td>What is our exposure?</td><td>Explainer</td></tr>
+          <tr><td>Compare</td><td>ExampleRail, SampleCard Controls and DemoWallet</td><td>Where should the limit sit?</td><td>Landing page</td></tr>
+          <tr><td>Buy</td><td>Landing page: spending limits for AI agents</td><td>Can I try this one?</td><td>Demo request</td></tr>
+          <tr><td>Keep</td><td>Monthly newsletter on rule changes</td><td>Has anything changed?</td><td>Updated explainer</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="explainer" class="rd-sec">
+  <div class="rd-wrap">
+    <div class="pf-doc">
+      <h2 class="rd-big">3. The explainer</h2>
+      <div class="pf-box">
+        <h3 style="margin-top:0">Can you cap what an AI shopping agent spends?</h3>
+        <p><strong>Short answer:</strong> yes, for payments that pass through a control able to decline them. A limit does not settle who pays when a purchase inside the limit goes wrong.</p>
+        <h3>What a limit does</h3>
+        <p>A spending control checks each request before money moves: amount, merchant, category and time window. A request that breaks a rule is declined and logged.</p>
+        <h3>What Visa's public rules say</h3>
+        <p><span class="pf-label">Rule text</span>An agentic payment provider must get the cardholder's consent, verify identity and act only within the cardholder's criteria. The cardholder is responsible for the provider's actions as if the cardholder had started the transaction.</p>
+        <p><span class="pf-label">Our reading</span>A purchase inside your limit is likely to be treated as one you allowed. The limit narrows what can happen. It does not give you a way to reverse it.</p>
+        <h3>Where a limit stops</h3>
+        <p>It cannot touch a payment that does not pass through it. Some payments cannot be reversed at all: under the exact and upto schemes of the x402 protocol, a refund is a new transfer.</p>
+        <h3>Before you ship</h3>
+        <ul class="rd-hl">
+          <li>Set a limit per order and per day</li>
+          <li>Require a person to approve anything above a threshold</li>
+          <li>Keep a log of what the agent was told and what it did</li>
+          <li>Tell users plainly what the limit does not do</li>
+        </ul>
+        <h3>Does a spending limit make me safe?</h3>
+        <p>No. It narrows what an agent can buy through that control. It does not cover payments that go around it.</p>
+        <h3>Can I dispute a purchase the agent made inside the limit?</h3>
+        <p>It depends on the problem. For US credit cards, goods not accepted or not delivered as agreed can be raised as a billing error, in writing, within 60 days. A poor choice that followed your instructions is a different matter.</p>
+      </div>
+      <p class="st-small" style="margin-top:14px">General information written for a sample. Not legal advice.</p>
+    </div>
+  </div>
+</section>
+
+<section id="landing" class="rd-sec rd-sand">
+  <div class="rd-wrap">
+    <div class="pf-doc">
+      <h2 class="rd-big">4. The landing page</h2>
+      <div class="pf-box">
+        <p><span class="pf-label">Illustration</span></p>
+        <h3 style="font-size:2rem;margin-top:12px">Set the limit before your agent shops.</h3>
+        <p>ExampleRail declines agent purchases that break the rules you set, and records why.</p>
+        <ul class="rd-hl">
+          <li>Limits per order, per day and per merchant</li>
+          <li>Human approval above your threshold</li>
+          <li>A log of every request and decision</li>
+        </ul>
+        <p><strong>What it does not do:</strong> control payments that never pass through it, decide who is liable for a purchase it allowed, or detect fraud.</p>
+        <p style="margin:22px 0 0"><span class="pf-mock">Request a demo</span></p>
+        <p class="st-small" style="margin:10px 0 0">The button is shown for layout only.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="rd-sec">
+  <div class="rd-wrap">
+    <h2 class="rd-big">5. The comparison</h2>
+    <p class="st-lede" style="margin-top:18px">All three products are invented. The structure is what we would use for real ones, with every cell sourced.</p>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <thead><tr><th></th><th>ExampleRail</th><th>SampleCard Controls</th><th>DemoWallet</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Where the limit sits</th><td>An API call before the payment request</td><td>At the card issuer</td><td>Inside a prepaid balance</td></tr>
+          <tr><th scope="row">Best at</th><td>Different rules for each agent and task</td><td>A hard ceiling on one card</td><td>Capping the total you can lose</td></tr>
+          <tr><th scope="row">Cannot do</th><td>Control payments that bypass the API</td><td>Tell two agents on one card apart</td><td>Apply merchant rules</td></tr>
+          <tr><th scope="row">Choose it when</th><td>You run several agents and need one log</td><td>You have one agent and one card</td><td>A fixed maximum loss matters most</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:22px;max-width:46em"><strong>When not to choose ExampleRail:</strong> with one agent and one card, a limit set at the issuer is simpler. Start there.</p>
+  </div>
+</section>
+
+<section id="newsletter" class="rd-sec rd-sand">
+  <div class="rd-wrap">
+    <div class="pf-doc">
+      <h2 class="rd-big">6. The newsletter</h2>
+      <div class="pf-box">
+        <p class="st-small">Subject line</p>
+        <h3 style="margin-top:4px">What your agent's spending limit does not do</h3>
+        <p><strong>The question:</strong> we set a limit, so are we covered?</p>
+        <p><strong>The rule:</strong> Visa's public rules make the cardholder responsible for an agentic payment provider's actions. A limit reduces how much can go wrong. It does not move that responsibility.</p>
+        <p><strong>One thing to do this week:</strong> read your checkout copy and remove any line that promises users they cannot lose money.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="source-ledger" class="rd-sec">
+  <div class="rd-wrap">
+    <h2 class="rd-big">7. The source ledger</h2>
+    <p class="st-lede" style="margin-top:18px">Grades: A is law, regulation or network rule text. B is a statement by the company involved.</p>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <thead><tr><th>Claim</th><th>Grade</th><th>Source and last check</th><th>What it does not prove</th></tr></thead>
+        <tbody>
+          <tr><td>The provider must get consent and verify identity, and may act only within the cardholder's criteria.</td><td>A</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Visa Core Rules, sections 4.1.23.3 and 4.1.23.4</a><br>Checked 26 Dec 2026</td><td>That any given provider complies.</td></tr>
+          <tr><td>The cardholder is responsible for an agentic payment provider's actions as if the cardholder had started the transaction.</td><td>A</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Visa Core Rules, section 4.1.23.10, 24 October 2026 edition</a><br>Checked 26 Dec 2026</td><td>How an issuer or a court treats a particular dispute, or anything about other card networks.</td></tr>
+          <tr><td>x402 payments under the exact and upto schemes cannot be reversed; a refund is a new transfer.</td><td>B</td><td><a href="https://docs.cdp.coinbase.com/x402/support/faq" target="_blank" rel="noopener">Coinbase Developer Platform, x402 FAQ</a><br>Checked 26 Dec 2026</td><td>That a buyer has no legal claim against the seller.</td></tr>
+          <tr><td>Credit cardholders can raise a billing error for goods not accepted or not delivered as agreed, with written notice within 60 days.</td><td>A</td><td><a href="https://www.law.cornell.edu/cfr/text/12/1026.13" target="_blank" rel="noopener">12 CFR 1026.13(a)(3) and (b)</a><br>Checked 26 Dec 2026</td><td>That a poor choice which followed your instructions is a billing error.</td></tr>
+          <tr><td>A purchase inside the limit is likely to be treated as one you allowed.</td><td>Our reading</td><td>Inferred from the two Visa rows above</td><td>That an issuer or a court would agree.</td></tr>
+          <tr><td>Every statement about ExampleRail, SampleCard Controls and DemoWallet.</td><td>Illustration</td><td>Invented for this sample</td><td>Anything about a real product.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top:56px;font-size:1.5rem">The same sentence, two ways</h3>
+    <div class="st-two" style="margin-top:20px">
+      <div>
+        <p class="st-small">Ordinary draft</p>
+        <p>AI agents are transforming shopping, and spending limits keep you fully protected if anything goes wrong.</p>
+      </div>
+      <div>
+        <p class="st-small">With the ledger behind it</p>
+        <p>A spending limit can decline a purchase before it happens. Under Visa's public rules, the cardholder is still responsible for an agentic payment provider's actions.</p>
+      </div>
+    </div>
+    <p class="st-small" style="margin-top:14px">No source we have supports "fully protected", so it cannot stay.</p>
+  </div>
+</section>
+
+<section id="schema" class="rd-sec rd-sand">
+  <div class="rd-wrap">
+    <div class="pf-doc">
+      <h2 class="rd-big">8. The Schema</h2>
+      <p style="margin-top:18px">This is the markup we would ship with the explainer. It is shown as text here, so it does not describe this page to search engines. The example addresses are placeholders.</p>
+      <pre class="pf-code">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Can you cap what an AI shopping agent spends?",
+      "author": { "@type": "Person", "name": "Named author" },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "mainEntityOfPage": "https://example.com/blog/agent-spending-limits",
+      "citation": [
+        "https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf",
+        "https://docs.cdp.coinbase.com/x402/support/faq",
+        "https://www.law.cornell.edu/cfr/text/12/1026.13"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a spending limit make me safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It narrows what an agent can buy through that control. It does not cover payments that go around it."
+          }
+        }
+      ]
+    }
+  ]
+}</pre>
+      <ul class="rd-hl" style="margin-top:22px">
+        <li><strong>headline and author:</strong> say what the page is and who stands behind it</li>
+        <li><strong>datePublished and dateModified:</strong> must match the dates a reader sees</li>
+        <li><strong>citation:</strong> repeats the sources the article links to</li>
+        <li><strong>FAQPage:</strong> labels a question and answer that are visible on the page, word for word</li>
+      </ul>
+      <p style="margin-top:18px">Google's guidance says <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener" style="text-decoration:underline">no special schema markup is needed to appear in its AI features</a> (page updated 2 December 2026). We add Schema to describe the page accurately, not as a shortcut to AI answers. Before shipping, run it through <a href="https://validator.schema.org/" target="_blank" rel="noopener" style="text-decoration:underline">validator.schema.org</a> and record the date.</p>
+    </div>
+  </div>
+</section>
+
+<section id="measure" class="rd-sec">
+  <div class="rd-wrap">
+    <h2 class="rd-big">9. The measurement plan</h2>
+    <p class="st-lede" style="margin-top:18px">Record the baseline before publishing. Report counts, including zeros.</p>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <thead><tr><th>What we count</th><th>How</th><th>When</th><th>Limit of the number</th></tr></thead>
+        <tbody>
+          <tr><td>Impressions and clicks for the mapped questions</td><td>Google Search Console</td><td>Before, then days 30, 60 and 90</td><td>Does not say why it moved</td></tr>
+          <tr><td>AI citations: 10 fixed prompts, 4 engines, 5 runs each</td><td>A log with engine, prompt and date</td><td>Before, then monthly</td><td>Answers vary between runs</td></tr>
+          <tr><td>Demo requests from these pages</td><td>Form source field or analytics event</td><td>Monthly</td><td>Small numbers; other causes exist</td></tr>
+          <tr><td>Claims that have gone out of date</td><td>Ledger re-check</td><td>Monthly</td><td>Only covers what is in the ledger</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:22px;max-width:46em"><strong>Stop rule:</strong> if a page has no impressions for its question after 90 days, change the angle before writing more.</p>
+  </div>
+</section>
+
+<section id="revisions" class="rd-sec rd-sand">
+  <div class="rd-wrap">
+    <h2 class="rd-big">10. Revisions</h2>
+    <p class="st-lede" style="margin-top:18px">Draft lines written for this sample, and what replaced them.</p>
+    <div class="pf-scroll" style="margin-top:32px">
+      <table class="pf-tbl">
+        <thead><tr><th>First draft</th><th>Final</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>With ExampleRail, your agent can never overspend.</td><td>ExampleRail declines requests that break your limits.</td><td>A limit only covers requests that reach it.</td></tr>
+          <tr><td>If something goes wrong, you're covered.</td><td>What you can do next depends on how you paid and what went wrong.</td><td>Card rules, billing-error rights and stablecoin transfers differ.</td></tr>
+          <tr><td>Our limits keep you compliant.</td><td>Cut</td><td>No rule was named, and a limit alone would not show compliance.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="cuts" class="rd-sec">
+  <div class="rd-wrap">
+    <div class="pf-doc">
+      <h2 class="rd-big">11. The Cut List</h2>
+      <p style="margin-top:18px">What we would not publish, and why. Every client gets one.</p>
+      <ul class="rd-hl" style="margin-top:22px">
+        <li><strong>"Stops all agent fraud."</strong> No spending control does that.</li>
+        <li><strong>"A signed agent token ends disputes."</strong> We found no network rule saying so in the parts of Visa's rules we read.</li>
+        <li><strong>"Cardholders are only ever liable for $50."</strong> Regulation Z's cap applies to unauthorized use only.</li>
+        <li><strong>"Trusted by leading payment teams."</strong> ExampleRail has no customers. It does not exist.</li>
+        <li><strong>A market-size figure from a vendor blog.</strong> No major claim rests on vendor marketing alone.</li>
+      </ul>
+      <div class="rd-btns" style="margin:36px 0 0">
+        <a class="rd-b1" href="/contact" data-aw-cta="proof-article-check">Get a free Article Check</a>
+      </div>
+    </div>
+  </div>
+</section>

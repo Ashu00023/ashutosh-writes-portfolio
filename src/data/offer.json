@@ -1,0 +1,31 @@
+{
+  "intro": "Starting prices in US dollars. Your written scope fixes the final price before any work starts.",
+  "levels": [
+    { "name": "Claim Audit", "price": "$250 to $400", "time": "5 working days", "get": "Every claim in one article of up to 2,500 words checked, with a source ledger and a fix list." },
+    { "name": "Pilot", "price": "$750 fixed", "time": "10 working days", "get": "One article of up to 2,000 words with its source ledger, Schema, a baseline citation test and 2 revision rounds." },
+    { "name": "Standard article", "price": "From $900", "time": "Date agreed in writing", "get": "The pilot deliverables for any agreed brief." },
+    { "name": "Regulated article", "price": "From $1,500", "time": "Date agreed in writing", "get": "Adds a second reader, a legal-source pass and dated status checks. Editorial checking, not legal advice." },
+    { "name": "Decay Watch", "price": "$400 to $900 a month", "time": "Monthly", "get": "A re-check of up to 10 live articles when rules, rulings or deadlines change, with updated ledgers." },
+    { "name": "Programme", "price": "From $3,000 a month", "time": "Monthly", "get": "4 articles a month, plus a quarterly re-check of what is already live." }
+  ],
+  "terms": "A 50% deposit is due before work starts. Each deliverable includes 2 revision rounds, requested within 14 days of delivery. Monthly plans need 14 days' notice.",
+  "depthTitle": "How deep the research goes",
+  "depth": [
+    "Standard: business topics that public primary sources can settle",
+    "Specialist: security and payment-protocol topics, read against specifications, vulnerability records and vendor documentation. Quoted from the brief",
+    "Regulated: anything that turns on law or network rules. The rule text is quoted, the jurisdiction is named and open questions are stated"
+  ],
+  "value": "A wrong rule or figure in a published article means a public correction, a review of everything near it and a reader who trusts the next one less. The point of checking first is to avoid that.",
+  "buyers": [
+    { "who": "Content lead at a payments or fintech firm", "when": "A card network changes a rule, or you launch agent checkout.", "start": "Start with a Claim Audit of the page closest to the change." },
+    { "who": "Marketing lead at an AI-security or identity vendor", "when": "You ship a product, or a new vulnerability lands in your category.", "start": "Start with a Pilot article." },
+    { "who": "SEO agency with fintech or security clients", "when": "A client's compliance team rejects drafts.", "start": "Send one rejected draft for a Claim Audit." }
+  ],
+  "stepsTitle": "How work usually grows",
+  "steps": [
+    "Free Article Check: see how we work on one of your articles",
+    "Claim Audit or Pilot: one paid, fixed-scope job",
+    "Standard or Regulated articles: once the pilot has earned it",
+    "Decay Watch: keep published claims current"
+  ]
+}
