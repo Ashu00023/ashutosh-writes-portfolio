@@ -103,9 +103,9 @@ const researchItems = (seo) => [
   {
     href: articlePath(seo, "aiPersonalFinance2026"),
     title: seo.routes.aiPersonalFinance2026.title,
-    meta: "AI Fintech &middot; 20+ sourced statistics",
+    meta: "AI Fintech &middot; Dated survey data",
     problem: "AI personal-finance content was crowded with surface-level listicles with little sourced data.",
-    approach: "Built a long-form authority piece anchored in 20+ sourced statistics, mapped six structural trends, and added a risk framework most coverage skips.",
+    approach: "Built a long-form authority piece anchored in dated survey data, mapped six structural trends, and added a risk framework most coverage skips.",
     demonstrates: "Turning scattered data points into a structured, evidence-backed trend and risk analysis.",
   },
   {
@@ -168,6 +168,7 @@ export function homeBodyHtml(seo) {
     <h2>Every client article ships with its source ledger.</h2>
     <p>The ledger lists each statistic in the article, its primary source, its date and what that source does and does not prove. Your readers, and your compliance team, can check it without trusting us.</p>
     <blockquote>CVE-2025-32711, better known as EchoLeak per the Aim Security researchers who found it, carries a CVSS score of 9.3, and Aim Security describes it as the first known zero-click attack on a major AI application. Source: <a href="https://nvd.nist.gov/vuln/detail/CVE-2025-32711">NIST National Vulnerability Database</a>.</blockquote>
+    <p><a href="/blog/visa-agentic-commerce-disputes#ledger">Open a full ledger, with source grades</a></p>
     <h3>Normally, an article passes through four people</h3>
     <ol>
       <li>A writer delivers an article</li>
@@ -236,6 +237,16 @@ export function methodBodyHtml() {
     <h2>The source ledger standard</h2>
     <p>Each entry in the ledger carries six fields, so an editor can check any claim in under a minute.</p>
     ${list(["The claim, exactly as it appears in the article", "The primary source, with a link", "The date of that source", "What the source proves", "What it does not prove, stated as a limit", "The date we last verified it"])}
+  </section>
+  <section>
+    <h2>Grades, labels and challenges</h2>
+    <p>A ledger is only useful if you can see how strong each source is and where the source ends and our view begins.</p>
+    <h3>Source grades</h3>
+    ${list(['A: the text of a law, regulation or network rule', 'B: a statement from the company or body involved', 'C: independent reporting or analysis', 'D: vendor or marketing material. No major claim rests on a D source alone'])}
+    <h3>Claim labels</h3>
+    ${list(['Rule text: what a rulebook or regulation says', 'Reported: what a named source says happened', 'Our reading: our interpretation, which you can dispute', 'Illustration: invented to explain a point, not a real event'])}
+    <p><strong>Challenge a claim.</strong> Send us the sentence and your source. If you are right, we correct it, log the change and credit you if you want to be named. <a href="mailto:${EMAIL}?subject=Challenge%20a%20claim">Send a challenge</a>.</p>
+    <p><a href="/blog/visa-agentic-commerce-disputes#ledger">See a working ledger in the Visa article</a>.</p>
   </section>
   <section>
     <h2>What we test instead of promising</h2>

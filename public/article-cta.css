@@ -3,3 +3,4 @@
 .aw-cta p:last-child{margin-bottom:0}
 .aw-cta a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .aw-cta a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.aw-tag{display:inline-block;margin:0 .45em 0 0;padding:.05em .55em;border:1px solid currentColor;border-radius:999px;font-family:system-ui,sans-serif;font-size:10.5px;font-weight:700;font-style:normal;letter-spacing:.06em;line-height:1.7;text-transform:uppercase;vertical-align:.12em;white-space:nowrap;opacity:.78}

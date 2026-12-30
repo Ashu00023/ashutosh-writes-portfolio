@@ -14,6 +14,9 @@ const LedgerSection = () => (
       <div className="st-ledger">
         <CitedExcerpt />
       </div>
+      <p style={{ marginTop: 20 }}>
+        <a href="/blog/visa-agentic-commerce-disputes#ledger" data-aw-cta="ledger-home" className="underline underline-offset-4">Open a full ledger, with source grades</a>
+      </p>
 
       <div className="rd-chain">
         <div>

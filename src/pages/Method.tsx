@@ -53,6 +53,42 @@ const Method = () => (
         </div>
       </section>
 
+      <section className="rd-sec">
+        <div className="rd-wrap">
+          <div className="rd-hd">
+            <h2 className="rd-big">Grades, labels and challenges</h2>
+            <p>A ledger is only useful if you can see how strong each source is and where the source ends and our view begins.</p>
+          </div>
+          <div className="st-two">
+            <div>
+              <h3>Source grades</h3>
+              <ul className="rd-hl">
+                <li>A: the text of a law, regulation or network rule</li>
+                <li>B: a statement from the company or body involved</li>
+                <li>C: independent reporting or analysis</li>
+                <li>D: vendor or marketing material. No major claim rests on a D source alone</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Claim labels</h3>
+              <ul className="rd-hl">
+                <li>Rule text: what a rulebook or regulation says</li>
+                <li>Reported: what a named source says happened</li>
+                <li>Our reading: our interpretation, which you can dispute</li>
+                <li>Illustration: invented to explain a point, not a real event</li>
+              </ul>
+            </div>
+          </div>
+          <p style={{ marginTop: 36, maxWidth: "44em" }}>
+            <strong>Challenge a claim.</strong> Send us the sentence and your source. If you are right, we correct it, log the change and credit you if you want to be named.{" "}
+            <a href="mailto:ashutosh@ashutoshwrites.in?subject=Challenge%20a%20claim" data-aw-cta="challenge-method" className="underline underline-offset-4">Send a challenge</a>.
+          </p>
+          <p style={{ marginTop: 12 }}>
+            <a href="/blog/visa-agentic-commerce-disputes#ledger" data-aw-cta="ledger-method" className="underline underline-offset-4">See a working ledger in the Visa article</a>.
+          </p>
+        </div>
+      </section>
+
       <section className="rd-sec rd-sand">
         <div className="rd-wrap">
           <div className="rd-hd">
