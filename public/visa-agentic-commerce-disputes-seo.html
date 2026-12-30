@@ -22,8 +22,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Editorial stamp reading furnished not stolen, authorization confirmed, beside the headline on Visa's agentic commerce dispute rules">
 <meta property="article:published_time" content="2026-09-11T09:00:00+05:30">
-<meta property="article:modified_time" content="2026-12-26T09:00:00+05:30">
-<meta property="article:section" content="Fintech &amp; AI">
+<meta property="article:modified_time" content="2026-12-28T09:00:00+05:30"><meta property="article:section" content="Fintech &amp; AI">
 <meta property="article:author" content="https://ashutoshwrites.online/author/ashutosh-mahapatra">
 
 <!-- Twitter Card -->
@@ -44,7 +43,7 @@
       "description": "Visa's rules make you answer for your AI agent's purchases. What that means for disputes, refunds and the $50 cap. Corrected December 2026.",
       "articleSection": "Fintech & AI",
       "datePublished": "2026-09-11",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-28",
             "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://ashutoshwrites.online/blog/visa-agentic-commerce-disputes"
@@ -1088,7 +1087,7 @@ main.body h2#sources { margin-top: 3.4rem; }
         <div class="byline-dot">AM</div>
         <div class="byline-text">
           <span class="byline-name"><a href="/author/ashutosh-mahapatra" rel="author">Ashutosh Mahapatra</a></span>
-          <span class="byline-meta">Founder, Ashutosh Writes &middot; <time datetime="2026-09-11">Sept 11, 2026</time> &middot; Updated <time datetime="2026-12-26">Dec 26, 2026</time> &middot; 9 min read</span>
+          <span class="byline-meta">Founder, Ashutosh Writes &middot; <time datetime="2026-09-11">Sept 11, 2026</time> &middot; Updated <time datetime="2026-12-28">Dec 28, 2026</time> &middot; 9 min read</span>
         </div>
       </div>
     </div>
@@ -1139,6 +1138,8 @@ main.body h2#sources { margin-top: 3.4rem; }
 <li><a href="#objection">The objection</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li><a href="#closing">What it doesn’t touch</a></li>
+<li><a href="#corrections">What we got wrong</a></li>
+<li><a href="#ledger">Claim ledger</a></li>
 <li><a href="#sources">References</a></li>
   </ul>
 </nav>
@@ -1183,9 +1184,9 @@ main.body h2#sources { margin-top: 3.4rem; }
   </div>
 
   <h2 id="what-changed">What Visa's Rules Actually Say</h2>
-  <p>Visa's agentic payment rules sit in section 4.1.23 of its public rulebook (24 October 2026 edition). Before it acts, an agentic payment provider has to get your consent, state when your instruction expires, verify your identity and get your acknowledgement that you are responsible for what it does. It then has to buy only within the criteria you set. Section 4.1.23.10 settles the headline question: the cardholder is responsible for the provider's actions "as if the Cardholder initiated the Transaction." What I haven't found is a new dispute category for the case where the agent did what it was told, and what it was told to do was a mistake.</p>
+  <p><span class="aw-tag">Rule text</span> Visa's agentic payment rules sit in section 4.1.23 of its public rulebook (24 October 2026 edition). Before it acts, an agentic payment provider has to get your consent, state when your instruction expires, verify your identity and get your acknowledgement that you are responsible for what it does. It then has to buy only within the criteria you set. Section 4.1.23.10 settles the headline question: the cardholder is responsible for the provider's actions "as if the Cardholder initiated the Transaction." <span class="aw-tag">Our reading</span> What I haven't found is a new dispute category for the case where the agent did what it was told, and what it was told to do was a mistake.</p>
       <aside class="cite"><span class="cite-label">Visa · Trusted Agent Protocol</span><span class="cite-body">Co-developed with Cloudflare, announced Oct. 14, 2025. Identity layer only — it doesn't move money or touch disputes.</span></aside>
-  <p>Online, that leaves the familiar bucket: <strong>card-not-present</strong>. If you don't recognize a charge, the usual fraud-dispute paths are Visa dispute condition 10.4 (officially "Other Fraud – Card-Absent Environment") and, on the Mastercard side, reason code 4837 ("No Cardholder Authorization"). Both exist to answer one question — did the cardholder authorize this? — and an agent acting inside your instructions is hard to describe as unauthorized, especially when Visa's rules say its actions count as yours. The agent wasn't a fraudster. It had valid credentials and used them exactly as configured. That's not what either dispute code was built to catch.</p>
+  <p><span class="aw-tag">Our reading</span> Online, that leaves the familiar bucket: <strong>card-not-present</strong>. If you don't recognize a charge, the usual fraud-dispute paths are Visa dispute condition 10.4 (officially "Other Fraud – Card-Absent Environment") and, on the Mastercard side, reason code 4837 ("No Cardholder Authorization"). Both exist to answer one question — did the cardholder authorize this? — and an agent acting inside your instructions is hard to describe as unauthorized, especially when Visa's rules say its actions count as yours. The agent wasn't a fraudster. It had valid credentials and used them exactly as configured. That's not what either dispute code was built to catch.</p>
       <aside class="cite"><span class="cite-label">Visa 10.4 · Mastercard 4837</span><span class="cite-body">Both are for charges the cardholder didn't authorize. A signed record of what you told the agent to do cuts against that claim.</span></aside>
 
   <h2 id="reg-e">The Protection Everyone Assumes Exists Is Written for a Different Kind of Mistake</h2>
@@ -1305,7 +1306,7 @@ main.body h2#sources { margin-top: 3.4rem; }
 
   <div class="insight-item">
     <div class="insight-label">Counterpoint 02</div>
-    <p class="cp-lead">Second — and this is the harder gap — the dispute-code question may be the wrong legal frame to start from. When you tell an agent "buy me a leather briefcase under $200," you haven't authorized a stranger to use your card; you've delegated a task to something acting as your agent in the ordinary legal sense of that word. Principal-agent liability is centuries-old contract and tort doctrine, and it's never had to answer what happens when the agent is software that can't be sued, fired, or held personally liable. That's a genuinely open question, tested in essentially no courts as of this writing, and a network rule, even Visa's, doesn't decide what a court would say.</p>
+    <p class="cp-lead"><span class="aw-tag">Our reading</span> Second — and this is the harder gap — the dispute-code question may be the wrong legal frame to start from. When you tell an agent "buy me a leather briefcase under $200," you haven't authorized a stranger to use your card; you've delegated a task to something acting as your agent in the ordinary legal sense of that word. Principal-agent liability is centuries-old contract and tort doctrine, and it's never had to answer what happens when the agent is software that can't be sued, fired, or held personally liable. That's a genuinely open question, tested in essentially no courts as of this writing, and a network rule, even Visa's, doesn't decide what a court would say.</p>
     <aside class="cite"><span class="cite-label">Amazon v. Perplexity</span><span class="cite-body">N.D. Cal., filed Nov. 4, 2025. The Ninth Circuit vacated the preliminary injunction on Aug. 4, 2026. On Nov. 30, 2026, the district court let some claims proceed, including the federal computer-access claim over Comet for iOS, and dismissed it for desktop. About access to Amazon's site, not who pays for a bad purchase — but agent authority is already reaching real dockets.</span></aside>
   </div>
 
@@ -1344,6 +1345,49 @@ main.body h2#sources { margin-top: 3.4rem; }
     <div class="verdict-label">Bottom line</div>
     <p>So the practical version of all this: on a Visa card, what your agent does counts as what you did, while a complaint that the goods are defective or never arrived is a separate question. If a checkout flow settles through a stablecoin rail instead, ask before you connect it — there is no chargeback to fall back on.</p>
   </div>
+
+  <h2 id="corrections">What We Got Wrong</h2>
+  <p>An earlier version of this article carried these claims. I cut or corrected each one.</p>
+  <div class="tbl-wrap">
+    <span class="tbl-eyebrow">Corrections</span>
+    <div class="tbl-heading">Claims cut from the earlier version</div>
+    <table>
+      <thead><tr><th>Earlier claim</th><th>Why it was cut</th></tr></thead>
+      <tbody>
+        <tr><td>Visa first covered agent purchases on April 18, 2026.</td><td>The agentic payment rules took effect on October 18, 2025. April 2026 was a later edition.</td></tr>
+        <tr><td>A signed agent token automatically defeats a fraud dispute.</td><td>I found no network rule saying so.</td></tr>
+        <tr><td>An authorized agent purchase has nowhere to go once it clears.</td><td>Disputes about the goods and credit-card billing errors are separate routes.</td></tr>
+        <tr><td>Regulation Z caps liability at $50 regardless.</td><td>The cap covers unauthorized use only.</td></tr>
+        <tr><td>Visa's rulebook isn't public.</td><td>Visa publishes it.</td></tr>
+        <tr><td>Amazon v. Perplexity was still on appeal.</td><td>The Ninth Circuit had vacated the injunction on August 4, 2026.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="ledger">Claim Ledger</h2>
+  <p>These are the claims the argument leans on, not every sentence in the article. Grades: <strong>A</strong> law, regulation or network rule text; <strong>B</strong> a statement by the company involved; <strong>C</strong> independent reporting; <strong>D</strong> vendor or marketing data. <a href="/ledgers/visa-agentic-commerce-disputes.csv" download data-aw-cta="ledger-visa-csv">Download the ledger (CSV)</a>.</p>
+  <div class="tbl-wrap">
+    <span class="tbl-eyebrow">Table 02 &middot; Source ledger</span>
+    <div class="tbl-heading">What each source proves, and what it does not</div>
+    <table>
+      <thead><tr><th>Claim</th><th>Source, grade and last check</th><th>What it does not prove</th></tr></thead>
+      <tbody>
+        <tr><td>Visa's agentic payment rules took effect on 18 October 2025.</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Visa Core Rules, Summary of Changes, 18 October 2025 edition</a><br>Grade A &middot; checked 26 Dec 2026</td><td>That merchants or card issuers apply them the same way in practice.</td></tr>
+        <tr><td>The cardholder is responsible for an agentic payment provider's actions as if the cardholder had started the transaction.</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Visa Core Rules section 4.1.23.10, 24 October 2026 edition</a><br>Grade A &middot; checked 26 Dec 2026</td><td>How an issuer or a court treats a particular dispute, or anything about other card networks.</td></tr>
+        <tr><td>The provider must get consent and verify identity, and may act only within the cardholder's criteria.</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Visa Core Rules sections 4.1.23.3 and 4.1.23.4</a><br>Grade A &middot; checked 26 Dec 2026</td><td>That any given provider complies.</td></tr>
+        <tr><td>Regulation Z's $50 cap applies only to unauthorized use.</td><td><a href="https://www.law.cornell.edu/cfr/text/12/1026.12" target="_blank" rel="noopener">12 CFR 1026.12(b)</a><br>Grade A &middot; checked 26 Dec 2026</td><td>Whether a particular agent had authority in a particular case.</td></tr>
+        <tr><td>Credit cardholders can raise a billing error for goods not accepted or not delivered as agreed, with written notice within 60 days.</td><td><a href="https://www.law.cornell.edu/cfr/text/12/1026.13" target="_blank" rel="noopener">12 CFR 1026.13(a)(3) and (b)</a><br>Grade A &middot; checked 26 Dec 2026</td><td>That a poor choice which followed your instructions is a billing error.</td></tr>
+        <tr><td>A transfer is not unauthorized under Regulation E if the consumer gave the access device to the person who made it, unless the consumer has since withdrawn that authority by notice.</td><td><a href="https://www.law.cornell.edu/cfr/text/12/1005.2" target="_blank" rel="noopener">12 CFR 1005.2(m)(1)</a><br>Grade A &middot; checked 27 Dec 2026</td><td>That a software agent counts as a person.</td></tr>
+        <tr><td>x402 payments under the exact and upto schemes cannot be reversed; a refund is a new transfer.</td><td><a href="https://docs.cdp.coinbase.com/x402/support/faq" target="_blank" rel="noopener">Coinbase Developer Platform, x402 FAQ</a><br>Grade B &middot; checked 26 Dec 2026</td><td>That a buyer has no legal claim against the seller.</td></tr>
+        <tr><td>The Ninth Circuit vacated the Amazon v. Perplexity injunction on 4 August 2026.</td><td><a href="https://thefashionlaw.com/amazon-v-perplexity-a-court-weighs-retailers-right-to-restrict-ai-agents" target="_blank" rel="noopener">The Fashion Law, December 2026</a><br>Grade C &middot; checked 26 Dec 2026</td><td>Anything about who pays for a bad purchase.</td></tr>
+        <tr><td>Generative AI traffic to US retail sites rose 4,700% year over year in July 2025.</td><td><a href="https://corporate.visa.com/en/sites/visa-perspectives/newsroom/visa-unveils-trusted-agent-protocol-for-ai-commerce.html" target="_blank" rel="noopener">Adobe data quoted in Visa's Trusted Agent Protocol press release</a><br>Grade D &middot; checked 26 Dec 2026</td><td>That agents are completing purchases.</td></tr>
+        <tr><td>Signed agent records make 'I did not authorize it' harder to argue. I found no network rule saying they end a dispute.</td><td><a href="https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf" target="_blank" rel="noopener">Our reading of the parts of the Visa rules we read</a><br>Our reading &middot; checked 26 Dec 2026</td><td>That no such rule exists anywhere.</td></tr>
+      </tbody>
+    </table>
+    <div class="tbl-note"><strong>Not checked for this ledger:</strong> the AP2 mandate history, the Verifiable Intent announcement, the EU and UK withdrawal rules and any remarks quoted from interviews.</div>
+  </div>
+
+  <aside class="aw-cta" aria-label="Challenge a claim"><p><strong>Think a claim here is wrong?</strong> Send me the sentence and your source. If you are right, I will correct it, log the change and credit you if you want to be named.</p><p><a href="mailto:ashutosh@ashutoshwrites.in?subject=Challenge%20a%20claim%3A%20Visa%20agent%20disputes" data-aw-cta="challenge-visa">Challenge a claim &rarr;</a></p></aside>
 
   <h2 id="sources">References</h2>
   <ol class="source-list">
@@ -1429,6 +1473,8 @@ the kind that traces rules, codes and quotes back to their sources, and corrects
 <li><a href="#objection">The objection</a></li>
 <li><a href="#faq">FAQ</a></li>
 <li><a href="#closing">What it doesn’t touch</a></li>
+<li><a href="#corrections">What we got wrong</a></li>
+<li><a href="#ledger">Claim ledger</a></li>
 <li><a href="#sources">References</a></li>
   </ul>
 </nav>
