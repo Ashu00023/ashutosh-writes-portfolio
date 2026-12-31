@@ -14,7 +14,7 @@ const About = () => (
       <section className="st-top" style={{ paddingBottom: 0 }}>
         <div className="rd-wrap">
           <p className="st-eyebrow">About</p>
-          <h1>The editors behind the articles.</h1>
+          <h1>The team behind the articles.</h1>
           <p className="st-lede">
             Ashutosh Mahapatra leads a three-person writing and engineering team in Bhubaneswar, India. Read his{" "}
             <Link to="/author/ashutosh-mahapatra" className="text-accent underline underline-offset-4">author page</Link>{" "}

@@ -61,7 +61,7 @@
       "path": "/",
       "outFile": "index.html",
       "title": "SEO, GEO & AEO Articles for Fintech & AI | Ashutosh Writes",
-      "description": "Research-led articles for fintech and AI-security teams, with on-page SEO, GEO and AEO built in. Sourced to primary documents and built to be cited.",
+      "description": "Claim-checked articles on AI agents, payments and security. Every number, rule and date traced to its source, with SEO, GEO and AEO built in.",
       "ogType": "website",
       "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },
@@ -102,6 +102,14 @@
       "outFile": "about/index.html",
       "title": "About Ashutosh Writes | Founder and Team",
       "description": "Ashutosh Mahapatra leads a three-person writing and engineering team in Bhubaneswar, India, writing source-verified articles for fintech and AI-security teams.",
+      "ogType": "website",
+      "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
+    },
+    "proof": {
+      "path": "/proof",
+      "outFile": "proof/index.html",
+      "title": "Sample Project: Brief to Measurement | Ashutosh Writes",
+      "description": "A full sample engagement for an invented company: brief, topic map, article, source ledger, landing page, Schema and measurement plan.",
       "ogType": "website",
       "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },

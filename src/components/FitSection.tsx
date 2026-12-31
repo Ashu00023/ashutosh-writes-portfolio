@@ -53,7 +53,7 @@ const FitSection = () => (
         ))}
       </div>
       <p className="st-small" style={{ marginTop: 28, maxWidth: "44em" }}>
-        Every engagement is scoped to your goals and quoted after your Article Check. Monthly plans run month to month, with 14 days’ notice. We are taking on a small number of founding clients, with terms agreed in writing before any work starts.
+        <a href="/services#levels" className="underline underline-offset-2">Starting prices are published</a>, and your written scope fixes the final price before work starts. Monthly plans run month to month, with 14 days’ notice. We are taking on a small number of founding clients, with terms agreed in writing before any work starts.
       </p>
     </div>
   </section>

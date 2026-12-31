@@ -3,6 +3,7 @@ import Footer from "@/components/Footer";
 import PageMeta from "@/components/PageMeta";
 import ServicesSection from "@/components/ServicesSection";
 import CloseSection from "@/components/CloseSection";
+import offer from "@/data/offer.json";
 
 const blocks = [
   {
@@ -16,7 +17,7 @@ const blocks = [
       "Primary sources, dates and author signals that make an article citable",
       "Citation checks across ChatGPT, Perplexity, Gemini and Claude, with prompts and dates recorded",
     ],
-    note: "We work one article at a time. We do not do full-site audits or technical SEO programmes.",
+    note: "You receive an edited file or a change list, a Schema draft and a citation-test record, with 2 revision rounds within 14 days. We work one article at a time and do not do full-site audits or technical SEO programmes.",
   },
   {
     id: "articles",
@@ -29,7 +30,7 @@ const blocks = [
       "Delivered as a Google Doc, or as a coded HTML/CSS page with Schema",
       "Terms, scope and revisions agreed in writing before work starts",
     ],
-    note: "Available as a single article or a monthly series.",
+    note: "You receive a Google Doc or coded page with its source ledger, with 2 revision rounds within 14 days. Available as a single article or a monthly series. Already have writers? Send us their draft for a Claim Audit.",
   },
   {
     id: "strategy",
@@ -41,7 +42,7 @@ const blocks = [
       "A content calendar built around claims you can back with evidence",
       "Briefs that any writer can follow, ours or yours",
     ],
-    note: "Available as a standalone plan or as the first step of a monthly series.",
+    note: "You receive a topic map, gap review, calendar and briefs as a Google Doc or Sheet, with 2 revision rounds within 14 days. Available on its own or as the first step of a monthly series.",
   },
   {
     id: "article-check",
@@ -62,7 +63,7 @@ const agencyGet = [
   "A site-readiness checklist for your SEO team: crawler access, server-rendered HTML, template Schema, canonicals and author pages",
   "Articles delivered in your agency's format, with draft access only. We never publish to your site",
   "Anything we find about your wider site goes to your SEO team first. We do not offer or pitch site-wide SEO",
-  "A first article as a pilot, so everyone sees the workflow before any commitment",
+  "A first article as a pilot, so everyone sees the workflow before any commitment", "A claim check for drafts your team already wrote: a source ledger and fix list within 3 working days, priced as a Claim Audit",
 ];
 const agencyNote =
   "You pay us directly. If your SEO team is slow to reply, your article does not wait: we give you the checklist to forward. We measure whether an article is cited, not how much traffic AI search sends, so attribution stays with your SEO team's reporting.";
@@ -72,10 +73,10 @@ const faqs = [
   { q: "Do you do full-site SEO audits?", a: "No. We work at article level: the article, its structure, its Schema and whether it gets cited. If you need a full-site technical audit, we will say so, and we will work alongside the SEO team or agency you already have, or point you to a specialist if you have none." },
   { q: "We already have an SEO agency. Can you work with them?", a: "Yes, and it is how we prefer to work. Your agency keeps strategy, technical SEO, links, publishing and reporting. We take the article: research, claim verification, structure, on-page SEO, a Schema draft and citation tests. A one-page lane sheet sets out who owns what, and we only ever need draft access." },
   { q: "Will you try to replace our agency or sell us site-wide SEO?", a: "No. We do not offer site-wide or technical SEO. If we find an issue elsewhere on your site, it goes to your SEO team first, and that work stays with them." },
-  { q: "Do you guarantee rankings or AI citations?", a: "No. Search results and AI answers depend on factors nobody controls, and AI answers change from run to run. We build articles to be rankable and quotable, then test and report what we see, including the misses." },
+  { q: "Do you guarantee rankings or AI citations?", a: "No. We test four things and report what we see: every claim is checked against its source, the article structure is correct, the Schema matches the visible page, and a fixed set of prompts is asked across ChatGPT, Perplexity, Gemini and Claude. AI answers vary between runs, so each prompt is repeated several times and we report how many runs cited the article, misses included. We record whether the article's URL was cited, the brand was mentioned or the brand was recommended. We measure whether an article is cited, not how much traffic AI search sends." },
   { q: "Do you use AI to write the articles?", a: "We use AI tools for research support and workflow efficiency. The argument, structure and final wording are written and edited by a person, and every claim is checked against its source before it goes in." },
   { q: "What do you need from us to start?", a: "A topic or an existing article, who it is for, and anything proprietary you want us to cite. For an Article Check, one URL is enough." },
-  { q: "How is pricing set?", a: "Every engagement is scoped to your goals and quoted after your Article Check. We do not publish a price list because the work varies with research depth, delivery format and the number of articles." },
+  { q: "How is pricing set?", a: "Starting prices are listed on this page under Levels and starting prices. Your written scope fixes the final price before any work starts." },
   { q: "Is there a long contract?", a: "No. Monthly plans run month to month, with 14 days' written notice to stop. Terms are agreed in writing before any work starts." },
   { q: "Who owns the finished articles?", a: "You do. Ownership of the deliverables transfers to you once the final payment has cleared." },
 ];
@@ -90,7 +91,7 @@ const Services = () => (
           <p className="st-eyebrow">Services</p>
           <h1>On-page SEO, GEO and AEO, built into research-led articles.</h1>
           <p className="st-lede">
-            Three services and one free way to start, all at article level. Fintech, payments and AI-security teams are our focus.
+            Three services and one free way to start, all at article level. Our focus is AI agents that touch money and data: payments, disputes, access and security.
           </p>
         </div>
       </section>
@@ -138,6 +139,58 @@ const Services = () => (
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="levels" className="rd-sec">
+        <div className="rd-wrap">
+          <div className="rd-hd">
+            <h2 className="rd-big">Levels and starting prices</h2>
+            <p>{offer.intro}</p>
+          </div>
+          <div className="st-eng">
+            {offer.levels.map((l) => (
+              <div key={l.name}>
+                <h3>{l.name}</h3>
+                <p><strong>{l.price}</strong> · {l.time}</p>
+                <p>{l.get}</p>
+              </div>
+            ))}
+          </div>
+          <p className="st-small" style={{ marginTop: 28, maxWidth: "44em" }}>{offer.terms}</p>
+          <h3 style={{ marginTop: 48, marginBottom: 12 }}>{offer.depthTitle}</h3>
+          <ul className="rd-hl">
+            {offer.depth.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+          <p style={{ marginTop: 28 }}>
+            <a href="/proof" data-aw-cta="proof-services" className="underline underline-offset-4">See a sample project, from brief to measurement plan</a>.
+          </p>
+        </div>
+      </section>
+
+      <section id="buyers" className="rd-sec rd-sand">
+        <div className="rd-wrap">
+          <div className="rd-hd">
+            <h2 className="rd-big">Who hires us, and when</h2>
+            <p>{offer.value}</p>
+          </div>
+          <div className="st-eng">
+            {offer.buyers.map((b) => (
+              <div key={b.who}>
+                <h3>{b.who}</h3>
+                <p><strong>When:</strong> {b.when}</p>
+                <p>{b.start}</p>
+              </div>
+            ))}
+          </div>
+          <h3 style={{ marginTop: 48, marginBottom: 12 }}>{offer.stepsTitle}</h3>
+          <ul className="rd-hl">
+            {offer.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

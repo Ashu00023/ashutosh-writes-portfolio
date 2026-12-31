@@ -10,6 +10,7 @@ const Work = lazy(() => import("./pages/Work.tsx"));
 const Research = lazy(() => import("./pages/Research.tsx"));
 const About = lazy(() => import("./pages/About.tsx"));
 const Contact = lazy(() => import("./pages/Contact.tsx"));
+const Proof = lazy(() => import("./pages/Proof.tsx"));
 const Author = lazy(() => import("./pages/Author.tsx"));
 const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy.tsx"));
 const TermsOfUse = lazy(() => import("./pages/legal/TermsOfUse.tsx"));
@@ -36,6 +37,7 @@ const App = () => (
             <Route path="/research" element={<Research />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/proof" element={<Proof />} />
             <Route path="/author/ashutosh-mahapatra" element={<Author />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-use" element={<TermsOfUse />} />

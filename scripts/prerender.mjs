@@ -28,6 +28,7 @@ import {
   researchBodyHtml,
   aboutBodyHtml,
   contactBodyHtml,
+  proofBodyHtml,
   authorBodyHtml,
   legalBodyHtml,
   ARTICLE_KEYS,
@@ -127,6 +128,7 @@ async function buildRoutes(seo) {
     ["research", "Research", researchBodyHtml],
     ["about", "About", aboutBodyHtml],
     ["contact", "Contact", contactBodyHtml],
+    ["proof", "Sample project", proofBodyHtml],
   ];
   for (const [key, label, body] of PAGES) {
     add(key, body(seo), [crumbs(seo, label, seo.routes[key].path)]);

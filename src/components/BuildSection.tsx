@@ -9,7 +9,7 @@ const items = [
   {
     tag: "Write",
     title: "Research-led articles",
-    text: "Long-form articles researched to primary sources and written to a publishable standard, each with its on-page SEO, GEO and AEO already in place. Thought leadership and search-led pieces for fintech and AI-security buyers.",
+    text: "Long-form articles researched to primary sources and written to a publishable standard, each with its on-page SEO, GEO and AEO already in place. Our focus is AI agents that touch money and data: agent payments and disputes, access and security.",
     href: "/services#articles",
     link: "See what is included",
   },

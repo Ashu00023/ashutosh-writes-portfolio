@@ -34,6 +34,7 @@ const Work = () => (
           <div className="rd-btns">
             <a className="rd-b1" href="/research">See the research</a>
             <a className="rd-b2" href="/author/ashutosh-mahapatra">Read the author page</a>
+            <a className="rd-b2" href="/proof">See a full sample project</a>
           </div>
         </div>
       </section>

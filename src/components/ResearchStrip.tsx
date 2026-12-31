@@ -1,6 +1,6 @@
 import { workItems } from "@/data/work";
 
-const samples = workItems.filter((w) => w.category !== "Thesis").slice(0, 3);
+const samples = workItems.filter((w) => w.category !== "Thesis").slice(0, 2);
 
 const ResearchStrip = () => (
   <section id="research" className="rd-sec rd-sand">
@@ -11,7 +11,7 @@ const ResearchStrip = () => (
           Independent research samples, not client work. Each is written the way we would deliver it for a client, with its sources in view.
         </p>
       </div>
-      <div className="st-rs">
+      <div className="st-rs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
         {samples.map((it) => (
           <article key={it.title} className="st-rc">
             <figure>

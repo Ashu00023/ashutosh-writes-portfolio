@@ -9,6 +9,7 @@ const columns = [
       { label: "Services", href: "/services" },
       { label: "Method", href: "/method" },
       { label: "Work", href: "/work" },
+      { label: "Sample project", href: "/proof" },
       { label: "Research", href: "/research" },
       { label: "About", href: "/about" },
       { label: "Author", href: "/author/ashutosh-mahapatra" },

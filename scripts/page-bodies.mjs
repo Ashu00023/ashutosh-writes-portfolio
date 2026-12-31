@@ -2,6 +2,11 @@
 // Crawlers that do not run JavaScript (most AI bots) see exactly this text.
 // If you change visible copy in a React page, change the matching string here in the same edit.
 
+import { readFileSync } from "node:fs";
+
+const dataFile = (name) => readFileSync(new URL(`../src/data/${name}`, import.meta.url), "utf8");
+const offer = JSON.parse(dataFile("offer.json"));
+
 const EMAIL = "ashutosh@ashutoshwrites.in";
 const LINKEDIN = "https://www.linkedin.com/in/ashutosh-mahapatra023";
 
@@ -39,6 +44,7 @@ const footer = `
       <li><a href="/services">Services</a></li>
       <li><a href="/method">Method</a></li>
       <li><a href="/work">Work</a></li>
+      <li><a href="/proof">Sample project</a></li>
       <li><a href="/research">Research</a></li>
       <li><a href="/about">About</a></li>
       <li><a href="/author/ashutosh-mahapatra">Author</a></li>
@@ -119,11 +125,11 @@ const researchItems = (seo) => [
 ];
 
 const serviceBlocks = [
-  { id: "search", title: "On-page SEO, GEO and AEO", lede: "For the articles we write and the ones you already have. We make each article rankable in Google (SEO), quotable by generative AI engines (GEO) and answer-ready for snippets and assistants (AEO).", get: ["Search-intent mapping and heading architecture", "Answer-first blocks, FAQ and definition structure for answer engines", "Schema.org JSON-LD that mirrors the visible article", "Primary sources, dates and author signals that make an article citable", "Citation checks across ChatGPT, Perplexity, Gemini and Claude, with prompts and dates recorded"], note: "We work one article at a time. We do not do full-site audits or technical SEO programmes." },
-  { id: "articles", title: "Research-led articles", lede: "Long-form fintech, payments and AI-security articles, researched to primary sources and edited by a person, delivered ready to publish with the on-page SEO, GEO and AEO already built in.", get: ["Primary-source research and a source ledger for every claim", "An original angle that adds information other articles lack", "Written and edited by a person, with AI used only for research support", "Delivered as a Google Doc, or as a coded HTML/CSS page with Schema", "Terms, scope and revisions agreed in writing before work starts"], note: "Available as a single article or a monthly series." },
-  { id: "strategy", title: "Content strategy", lede: "Which articles to publish, in what order, and why. Built around what your buyers search and what AI engines already cite.", get: ["A topic map tied to search intent in your niche", "A gap review of what already ranks and what AI engines already quote", "A content calendar built around claims you can back with evidence", "Briefs that any writer can follow, ours or yours"], note: "Available as a standalone plan or as the first step of a monthly series." },
+  { id: "search", title: "On-page SEO, GEO and AEO", lede: "For the articles we write and the ones you already have. We make each article rankable in Google (SEO), quotable by generative AI engines (GEO) and answer-ready for snippets and assistants (AEO).", get: ["Search-intent mapping and heading architecture", "Answer-first blocks, FAQ and definition structure for answer engines", "Schema.org JSON-LD that mirrors the visible article", "Primary sources, dates and author signals that make an article citable", "Citation checks across ChatGPT, Perplexity, Gemini and Claude, with prompts and dates recorded"], note: "You receive an edited file or a change list, a Schema draft and a citation-test record, with 2 revision rounds within 14 days. We work one article at a time and do not do full-site audits or technical SEO programmes." },
+  { id: "articles", title: "Research-led articles", lede: "Long-form fintech, payments and AI-security articles, researched to primary sources and edited by a person, delivered ready to publish with the on-page SEO, GEO and AEO already built in.", get: ["Primary-source research and a source ledger for every claim", "An original angle that adds information other articles lack", "Written and edited by a person, with AI used only for research support", "Delivered as a Google Doc, or as a coded HTML/CSS page with Schema", "Terms, scope and revisions agreed in writing before work starts"], note: "You receive a Google Doc or coded page with its source ledger, with 2 revision rounds within 14 days. Available as a single article or a monthly series. Already have writers? Send us their draft for a Claim Audit." },
+  { id: "strategy", title: "Content strategy", lede: "Which articles to publish, in what order, and why. Built around what your buyers search and what AI engines already cite.", get: ["A topic map tied to search intent in your niche", "A gap review of what already ranks and what AI engines already quote", "A content calendar built around claims you can back with evidence", "Briefs that any writer can follow, ours or yours"], note: "You receive a topic map, gap review, calendar and briefs as a Google Doc or Sheet, with 2 revision rounds within 14 days. Available on its own or as the first step of a monthly series." },
   { id: "article-check", title: "Article Check", lede: "Free, and the easiest way to start. Send one article and see the work before you commit to anything.", get: ["Every statistic, date and quote in the article checked against primary sources", "A test of whether ChatGPT, Perplexity, Gemini and Claude cite it, with prompts and dates recorded", "A check that your Schema matches the visible article", "A one-page written report, yours to keep"], note: "We take a few each month, because each one is done by hand." },
-    { id: "agency", title: "Works with your SEO agency", lede: "Already have an SEO agency or an in-house SEO team? We work inside their process, never around it. They keep your site strategy, technical SEO, links, publishing and reporting. We take the article.", get: ["A one-page lane sheet that sets out who owns what, shared with your SEO team at the start", "A site-readiness checklist for your SEO team: crawler access, server-rendered HTML, template Schema, canonicals and author pages", "Articles delivered in your agency's format, with draft access only. We never publish to your site", "Anything we find about your wider site goes to your SEO team first. We do not offer or pitch site-wide SEO", "A first article as a pilot, so everyone sees the workflow before any commitment"], note: "You pay us directly. If your SEO team is slow to reply, your article does not wait: we give you the checklist to forward. We measure whether an article is cited, not how much traffic AI search sends, so attribution stays with your SEO team's reporting." },
+    { id: "agency", title: "Works with your SEO agency", lede: "Already have an SEO agency or an in-house SEO team? We work inside their process, never around it. They keep your site strategy, technical SEO, links, publishing and reporting. We take the article.", get: ["A one-page lane sheet that sets out who owns what, shared with your SEO team at the start", "A site-readiness checklist for your SEO team: crawler access, server-rendered HTML, template Schema, canonicals and author pages", "Articles delivered in your agency's format, with draft access only. We never publish to your site", "Anything we find about your wider site goes to your SEO team first. We do not offer or pitch site-wide SEO", "A first article as a pilot, so everyone sees the workflow before any commitment", "A claim check for drafts your team already wrote: a source ledger and fix list within 3 working days, priced as a Claim Audit"], note: "You pay us directly. If your SEO team is slow to reply, your article does not wait: we give you the checklist to forward. We measure whether an article is cited, not how much traffic AI search sends, so attribution stays with your SEO team's reporting." },
 ];
 
 const faqs = [
@@ -134,7 +140,7 @@ const faqs = [
   ["Do you guarantee rankings or AI citations?", "No. We test four things and report what we see: every claim is checked against its source, the article structure is correct, the Schema matches the visible page, and a fixed set of prompts is asked across ChatGPT, Perplexity, Gemini and Claude. AI answers vary between runs, so each prompt is repeated several times and we report how many runs cited the article, misses included. We record whether the article's URL was cited, the brand was mentioned or the brand was recommended. We measure whether an article is cited, not how much traffic AI search sends."],
   ["Do you use AI to write the articles?", "We use AI tools for research support and workflow efficiency. The argument, structure and final wording are written and edited by a person, and every claim is checked against its source before it goes in."],
   ["What do you need from us to start?", "A topic or an existing article, who it is for, and anything proprietary you want us to cite. For an Article Check, one URL is enough."],
-  ["How is pricing set?", "Every engagement is scoped to your goals and quoted after your Article Check. We do not publish a price list because the work varies with research depth, delivery format and the number of articles."],
+  ["How is pricing set?", "Starting prices are listed on this page under Levels and starting prices. Your written scope fixes the final price before any work starts."],
   ["Is there a long contract?", "No. Monthly plans run month to month, with 14 days' written notice to stop. Terms are agreed in writing before any work starts."],
   ["Who owns the finished articles?", "You do. Ownership of the deliverables transfers to you once the final payment has cleared."],
 ];
@@ -146,9 +152,12 @@ export function homeBodyHtml(seo) {
   return wrap(`
   <section id="home">
     <img src="/profile.webp" alt="Portrait of Ashutosh Mahapatra" width="288" height="288" fetchpriority="high">
-    <p>SEO, GEO and AEO articles for fintech and AI-security teams</p>
-    <h1>Fintech and AI-security articles built to rank and be cited.</h1>
-    <p>A boutique research-led writing studio. Every article is built for on-page SEO, GEO and AEO from the first draft, researched to primary sources, and delivered with the evidence behind each claim.</p>
+    <p>Research-led articles for payments, fintech and AI-security teams</p>
+    <h1>Claim-checked articles on AI agents, payments and security.</h1>
+    <p>Every number, rule and date traced to its source, so your experts can check our work. Built for on-page SEO, GEO and AEO from the first draft.</p>
+    <p><strong>One ledger row.</strong> Visa Core Rules section 4.1.23.10, checked 26 Dec 2026</p>
+    <p>The cardholder is responsible for an agentic payment provider's actions as if the cardholder had started the transaction.</p>
+    <p>Does not prove: how an issuer or a court treats a particular dispute. <a href="/blog/visa-agentic-commerce-disputes#ledger">Full ledger</a></p>
     <p><a href="/contact">Get a free Article Check</a> <a href="#ledger">See the evidence</a></p>
     <p>Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. A few per month.</p>
     <p>Ashutosh Mahapatra, Founder, Content Strategy &amp; Lead Writer</p>
@@ -160,7 +169,7 @@ export function homeBodyHtml(seo) {
     <h2>What we do, at article level</h2>
     <p>Three things, done well. We do not do full-site audits or volume content, and if you already have an SEO agency, <a href="/services#agency">we work with them</a>.</p>
     <article><h3>On-page SEO, GEO &amp; AEO</h3><p>Search, generative-engine and answer-engine optimisation built into each article, not bolted on: intent-matched headings, answer-first blocks, Schema that mirrors the page, and refreshes for older articles that deserve to rank or be cited.</p><p><a href="/services#search">See how it works</a></p></article>
-    <article><h3>Research-led articles</h3><p>Long-form articles researched to primary sources and written to a publishable standard, each with its on-page SEO, GEO and AEO already in place. Thought leadership and search-led pieces for fintech and AI-security buyers.</p><p><a href="/services#articles">See what is included</a></p></article>
+    <article><h3>Research-led articles</h3><p>Long-form articles researched to primary sources and written to a publishable standard, each with its on-page SEO, GEO and AEO already in place. Our focus is AI agents that touch money and data: agent payments and disputes, access and security.</p><p><a href="/services#articles">See what is included</a></p></article>
     <article><h3>Content strategy</h3><p>Topic and angle strategy for your niche, a content calendar, and a brief for every article, so each one earns its place.</p><p><a href="/services#strategy">See what you get</a></p></article>
   </section>
 
@@ -182,7 +191,7 @@ export function homeBodyHtml(seo) {
   <section id="research">
     <h2>Research we published first</h2>
     <p>Independent research samples, not client work. Each is written the way we would deliver it for a client, with its sources in view.</p>
-${r.slice(0, 3).map((i) => `    <article><h3><a href="${i.href}">${i.title}</a></h3><p>${i.meta}</p><p>${i.problem}</p></article>`).join("\n")}
+${r.slice(0, 2).map((i) => `    <article><h3><a href="${i.href}">${i.title}</a></h3><p>${i.meta}</p><p>${i.problem}</p></article>`).join("\n")}
     <p><a href="/research">See all research</a> <a href="/research#audit">How we audited our own site</a></p>
   </section>
 
@@ -196,7 +205,7 @@ ${r.slice(0, 3).map((i) => `    <article><h3><a href="${i.href}">${i.title}</a><
     <h3>One article</h3><p>A single finished article and its ledger. The simplest way to see the whole workflow.</p>
     <h3>A series</h3><p>Four or more connected articles built around one topic, so they support each other.</p>
     <h3>A programme</h3><p>New articles every month plus quarterly re-verification of the ones already live.</p>
-    <p>Every engagement is scoped to your goals and quoted after your Article Check. Monthly plans run month to month, with 14 days&rsquo; notice. We are taking on a small number of founding clients, with terms agreed in writing before any work starts.</p>
+    <p><a href="/services#levels">Starting prices are published</a>, and your written scope fixes the final price before work starts. Monthly plans run month to month, with 14 days&rsquo; notice. We are taking on a small number of founding clients, with terms agreed in writing before any work starts.</p>
   </section>
 ${close}`);
 }
@@ -204,8 +213,24 @@ ${close}`);
 export function servicesBodyHtml() {
   return wrap(`
   <h1>On-page SEO, GEO and AEO, built into research-led articles.</h1>
-  <p>Three services and one free way to start, all at article level. Fintech, payments and AI-security teams are our focus.</p>
+  <p>Three services and one free way to start, all at article level. Our focus is AI agents that touch money and data: payments, disputes, access and security.</p>
 ${serviceBlocks.map((b) => `  <section id="${b.id}">\n    <h2>${b.title}</h2>\n    <p>${b.lede}</p>\n    <h3>What you get</h3>\n    ${list(b.get)}\n    <p>${b.note}</p>\n  </section>`).join("\n")}
+  <section id="levels">
+    <h2>Levels and starting prices</h2>
+    <p>${offer.intro}</p>
+${offer.levels.map((l) => `    <h3>${l.name}</h3><p><strong>${l.price}</strong> · ${l.time}</p><p>${l.get}</p>`).join("\n")}
+    <p>${offer.terms}</p>
+    <h3>${offer.depthTitle}</h3>
+    ${list(offer.depth)}
+    <p><a href="/proof">See a sample project, from brief to measurement plan</a>.</p>
+  </section>
+  <section id="buyers">
+    <h2>Who hires us, and when</h2>
+    <p>${offer.value}</p>
+${offer.buyers.map((b) => `    <h3>${b.who}</h3><p><strong>When:</strong> ${b.when}</p><p>${b.start}</p>`).join("\n")}
+    <h3>${offer.stepsTitle}</h3>
+    ${list(offer.steps)}
+  </section>
   <section>
     <h2>The techniques behind the work</h2>
     <article><h3>On-page SEO</h3>${list(["Search-intent and SERP analysis for the article", "Title, H1 and heading architecture", "Internal links and canonical set for the article", "Fast, accessible HTML/CSS when you want a coded page", "Refreshes of articles that already rank"])}</article>
@@ -273,7 +298,7 @@ ${r.map((i) => `    <article><h3><a href="${i.href}">${i.title}</a></h3><p>${i.m
   <section>
     <h2>See the research behind the work.</h2>
     <p>The Research page lists every article we have published, and shows how we audited our own site for AI-crawler visibility.</p>
-    <p><a href="/research">See the research</a> <a href="/author/ashutosh-mahapatra">Read the author page</a></p>
+    <p><a href="/research">See the research</a> <a href="/author/ashutosh-mahapatra">Read the author page</a> <a href="/proof">See a full sample project</a></p>
   </section>
 ${close}`);
 }
@@ -293,7 +318,7 @@ ${r.map((i) => `    <article><h3><a href="${i.href}">${i.title}</a></h3><p>${i.m
     <p>Google still indexed it, because Googlebot renders JavaScript. Most AI crawlers do not. So the articles were in Google's index, and the engines that answer questions could not see them.</p>
     <p><strong>The fix.</strong> Every page now ships as real HTML, generated at build time, and the build fails if any page comes out empty. Each article also has one canonical address, and the sitemap carries last-modified dates.</p>
     <p>We have not yet measured the effect on AI citations. When we have, we will publish the result here, including if it is zero.</p>
-    <p>Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "Fintech and AI-security articles built to rank"</code>. This is the same check we run on your article in a free Article Check.</p>
+    <p>Check it yourself: <code>curl -s https://ashutoshwrites.online/ | grep -c "&lt;h1&gt;Claim-checked articles"</code>. This is the same check we run on your article in a free Article Check.</p>
     <p><a href="/contact">Get a free Article Check</a></p>
   </section>
   <section>
@@ -307,7 +332,7 @@ ${close}`);
 
 export function aboutBodyHtml() {
   return wrap(`
-  <h1>The editors behind the articles.</h1>
+  <h1>The team behind the articles.</h1>
   <p>Ashutosh Mahapatra leads a three-person writing and engineering team in Bhubaneswar, India. Read his <a href="/author/ashutosh-mahapatra">author page</a> for the full article archive.</p>
   <section>
     <h2>Research first. Writing second.</h2>
@@ -324,6 +349,10 @@ export function aboutBodyHtml() {
     <article><h3>Soubhagya Ranjan Rout</h3><p>Technical SEO Specialist. Schema.org JSON-LD, Structured Data Architecture &amp; On-Page SEO.</p></article>
   </section>
 ${close}`);
+}
+
+export function proofBodyHtml() {
+  return wrap(`${dataFile("proof-body.html")}\n${close}`);
 }
 
 export function contactBodyHtml() {
