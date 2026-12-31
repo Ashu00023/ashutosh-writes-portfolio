@@ -49,12 +49,12 @@ const blocks = [
     title: "Article Check",
     lede: "Free, and the easiest way to start. Send one article and see the work before you commit to anything.",
     get: [
-      "Every statistic, date and quote in the article checked against primary sources",
-      "A test of whether ChatGPT, Perplexity, Gemini and Claude cite it, with prompts and dates recorded",
+      "The 10 riskiest claims in one published article, checked against primary sources",
+      "A small test of whether ChatGPT, Perplexity, Gemini and Claude cite it, including whether their crawlers can read the page, with prompts and dates recorded",
       "A check that your Schema matches the visible article",
-      "A one-page written report, yours to keep",
+      "A one-page scorecard within 5 working days, yours to keep",
     ],
-    note: "We take a few each month, because each one is done by hand.",
+    note: "We take 2 a month, because each one is done by hand. One published article per request.",
   },
 ];
 
@@ -113,7 +113,7 @@ const Services = () => (
                 </ul>
                 <p className="st-small">{b.note}</p>
                 <div className="rd-btns" style={{ margin: "20px 0 0" }}>
-                  <a className="rd-b1" href="/contact">Get a free Article Check</a>
+                  <a className="rd-b1" href="/contact" data-aw-cta="services-check">Get a free Article Check</a>
                 </div>
               </div>
             </div>

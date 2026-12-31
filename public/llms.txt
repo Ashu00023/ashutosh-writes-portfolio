@@ -11,7 +11,7 @@
 - [Research](https://ashutoshwrites.online/research): The independent research articles, plus how we audited our own site for AI-crawler visibility.
 - [About](https://ashutoshwrites.online/about): The three-person writing and engineering team.
 - [Sample project](https://ashutoshwrites.online/proof): A full engagement for a clearly labelled fictional company, from brief to measurement plan.
-- [Free Article Check](https://ashutoshwrites.online/contact): Send one article and receive a written claim-verification and AI-citation report.
+- [Free Article Check](https://ashutoshwrites.online/contact): Send one published article and receive a one-page scorecard: 10 riskiest claims, a Schema check and a small citation test. Free, 2 a month.
 - [Author: Ashutosh Mahapatra](https://ashutoshwrites.online/author/ashutosh-mahapatra): Biography, coverage areas and an archive of every published article.
 
 ## Articles

@@ -91,7 +91,7 @@ const ArticleCheckForm = () => {
         <CheckCircle size={40} strokeWidth={1.5} className="text-ledger" />
         <h3 className="font-heading text-2xl font-normal text-foreground">Thanks, your article is in the queue.</h3>
         <p className="max-w-sm text-sm text-muted-foreground">
-          We will confirm within 1 to 2 working days and send your report as soon as the check is done.
+          We will confirm within 1 to 2 working days. Your scorecard follows within 5 working days of your request.
         </p>
       </div>
     );
@@ -107,7 +107,7 @@ const ArticleCheckForm = () => {
       <TextField
         id="articleUrl" label="Article link" required type="url" inputMode="url" placeholder="https://"
         value={values.articleUrl} onChange={set("articleUrl")} error={errors.articleUrl}
-        hint="A published article, or a link to a Google Doc anyone with the link can view."
+        hint="The link to one article that is already published."
       />
       <TextField id="company" label="Company" value={values.company} onChange={set("company")} error={errors.company} autoComplete="organization" />
       <div className="space-y-1.5">

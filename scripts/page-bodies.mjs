@@ -80,8 +80,8 @@ const wrap = (main) => `${nav}\n<main>\n${main}\n</main>${footer}`.trim();
 
 const close = `
   <section>
-    <h2>Send us one article. We&rsquo;ll check every claim in it.</h2>
-    <p>A few free Article Checks each month. You get a written report of what we found, whether or not we ever work together.</p>
+    <h2>Send us one article. We&rsquo;ll check its 10 riskiest claims.</h2>
+    <p>Two free Article Checks each month. You get a one-page scorecard of what we found, whether or not we ever work together.</p>
     <p><a href="/contact">Get a free Article Check</a> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
   </section>`;
 
@@ -128,7 +128,7 @@ const serviceBlocks = [
   { id: "search", title: "On-page SEO, GEO and AEO", lede: "For the articles we write and the ones you already have. We make each article rankable in Google (SEO), quotable by generative AI engines (GEO) and answer-ready for snippets and assistants (AEO).", get: ["Search-intent mapping and heading architecture", "Answer-first blocks, FAQ and definition structure for answer engines", "Schema.org JSON-LD that mirrors the visible article", "Primary sources, dates and author signals that make an article citable", "Citation checks across ChatGPT, Perplexity, Gemini and Claude, with prompts and dates recorded"], note: "You receive an edited file or a change list, a Schema draft and a citation-test record, with 2 revision rounds within 14 days. We work one article at a time and do not do full-site audits or technical SEO programmes." },
   { id: "articles", title: "Research-led articles", lede: "Long-form fintech, payments and AI-security articles, researched to primary sources and edited by a person, delivered ready to publish with the on-page SEO, GEO and AEO already built in.", get: ["Primary-source research and a source ledger for every claim", "An original angle that adds information other articles lack", "Written and edited by a person, with AI used only for research support", "Delivered as a Google Doc, or as a coded HTML/CSS page with Schema", "Terms, scope and revisions agreed in writing before work starts"], note: "You receive a Google Doc or coded page with its source ledger, with 2 revision rounds within 14 days. Available as a single article or a monthly series. Already have writers? Send us their draft for a Claim Audit." },
   { id: "strategy", title: "Content strategy", lede: "Which articles to publish, in what order, and why. Built around what your buyers search and what AI engines already cite.", get: ["A topic map tied to search intent in your niche", "A gap review of what already ranks and what AI engines already quote", "A content calendar built around claims you can back with evidence", "Briefs that any writer can follow, ours or yours"], note: "You receive a topic map, gap review, calendar and briefs as a Google Doc or Sheet, with 2 revision rounds within 14 days. Available on its own or as the first step of a monthly series." },
-  { id: "article-check", title: "Article Check", lede: "Free, and the easiest way to start. Send one article and see the work before you commit to anything.", get: ["Every statistic, date and quote in the article checked against primary sources", "A test of whether ChatGPT, Perplexity, Gemini and Claude cite it, with prompts and dates recorded", "A check that your Schema matches the visible article", "A one-page written report, yours to keep"], note: "We take a few each month, because each one is done by hand." },
+  { id: "article-check", title: "Article Check", lede: "Free, and the easiest way to start. Send one article and see the work before you commit to anything.", get: ["The 10 riskiest claims in one published article, checked against primary sources", "A small test of whether ChatGPT, Perplexity, Gemini and Claude cite it, including whether their crawlers can read the page, with prompts and dates recorded", "A check that your Schema matches the visible article", "A one-page scorecard within 5 working days, yours to keep"], note: "We take 2 a month, because each one is done by hand. One published article per request." },
     { id: "agency", title: "Works with your SEO agency", lede: "Already have an SEO agency or an in-house SEO team? We work inside their process, never around it. They keep your site strategy, technical SEO, links, publishing and reporting. We take the article.", get: ["A one-page lane sheet that sets out who owns what, shared with your SEO team at the start", "A site-readiness checklist for your SEO team: crawler access, server-rendered HTML, template Schema, canonicals and author pages", "Articles delivered in your agency's format, with draft access only. We never publish to your site", "Anything we find about your wider site goes to your SEO team first. We do not offer or pitch site-wide SEO", "A first article as a pilot, so everyone sees the workflow before any commitment", "A claim check for drafts your team already wrote: a source ledger and fix list within 3 working days, priced as a Claim Audit"], note: "You pay us directly. If your SEO team is slow to reply, your article does not wait: we give you the checklist to forward. We measure whether an article is cited, not how much traffic AI search sends, so attribution stays with your SEO team's reporting." },
 ];
 
@@ -159,7 +159,7 @@ export function homeBodyHtml(seo) {
     <p>The cardholder is responsible for an agentic payment provider's actions as if the cardholder had started the transaction.</p>
     <p>Does not prove: how an issuer or a court treats a particular dispute. <a href="/blog/visa-agentic-commerce-disputes#ledger">Full ledger</a></p>
     <p><a href="/contact">Get a free Article Check</a> <a href="#ledger">See the evidence</a></p>
-    <p>Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. A few per month.</p>
+    <p>Send one published article. We check its 10 riskiest claims and its Schema, and run a small citation test. Free, 2 a month.</p>
     <p>Ashutosh Mahapatra, Founder, Content Strategy &amp; Lead Writer</p>
     <p><a href="${LINKEDIN}">LinkedIn</a> <a href="mailto:${EMAIL}">${EMAIL}</a></p>
     <a href="${r[0].href}"><img src="${r[0].image}" alt="${r[0].thumbAlt}" width="800" height="450"><small>Latest research</small><span>${r[0].title}</span><p>${r[0].approach}</p></a>
@@ -358,9 +358,11 @@ export function proofBodyHtml() {
 export function contactBodyHtml() {
   return wrap(`
   <h1>Send us one article.</h1>
-  <p>We check every claim in it and test whether AI engines cite it. A few each month, each one done by hand.</p>
+  <p>We check the 10 riskiest claims in it and run a small citation test. Two free checks a month, each done by hand.</p>
   <h2>What you get</h2>
-  ${list(["Every statistic, date and quote checked against primary sources", "A test of whether AI engines cite the article, with prompts and dates recorded", "A check that your Schema matches the visible article", "A one-page written report, yours to keep"])}
+  ${list(["The 10 riskiest claims in one published article, checked against primary sources", "A small citation test across AI engines, including whether their crawlers can read the page, with prompts and dates recorded", "A check that your Schema matches the visible article", "A one-page scorecard within 5 working days, yours to keep"])}
+  <h2>What happens next</h2>
+  ${list(["Same day: an automatic confirmation", "Within 2 working days: we confirm the scope", "Working day 5: you get the scorecard, with an optional 20-minute call", "Day 7: we quote one next step", "Day 14: one follow-up, then we stop"])}
   <h2>Prefer email?</h2>
   <p>Send the link to your article to <a href="mailto:${EMAIL}">${EMAIL}</a> and we will take it from there. You can also find us on <a href="${LINKEDIN}">LinkedIn</a>.</p>`);
 }

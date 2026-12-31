@@ -45,6 +45,22 @@ const isHttpUrl = (u: string) => {
   }
 };
 
+// Sent to the person who filled in the form. The text is fixed on purpose: nothing typed into the form is
+// echoed back, so the form cannot be used to send a stranger a message of someone else's choosing.
+const CONFIRM_SUBJECT = "We have your Article Check request";
+const CONFIRM_TEXT = `Hello,
+
+Your request for a free Article Check has reached us. What happens next:
+
+1. Within 1 to 2 working days we confirm the scope, or tell you if this month's two places are taken.
+2. Within 5 working days of your request you get a one-page scorecard: the 10 riskiest claims checked, a Schema check and a small citation test.
+3. If it is useful, we can talk it through for 20 minutes. There is no obligation.
+
+If you did not send this request, you can ignore this email, or reply and we will delete the details.
+
+Ashutosh Writes
+https://ashutoshwrites.online`;
+
 Deno.serve(async (req) => {
   const origin = req.headers.get("origin") ?? "";
   const cors = {
@@ -99,6 +115,15 @@ Deno.serve(async (req) => {
     return reply({ error: "Too many requests right now. Please email us directly." }, 429);
   }
 
+  // Only the first request from an address in 24 hours gets a confirmation. If this lookup fails, send none.
+  const dayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const { count: earlier } = await supabase
+    .from("inquiries")
+    .select("id", { head: true, count: "exact" })
+    .gte("created_at", dayAgo)
+    .eq("email", email);
+  const firstToday = earlier === 0;
+
   const { data: row, error: insertErr } = await supabase
     .from("inquiries")
     .insert({
@@ -117,6 +142,32 @@ Deno.serve(async (req) => {
     console.error("insert failed", insertErr);
     return reply({ error: "Could not save your request. Please email us directly." }, 500);
   }
+
+  let confirmed = false;
+  if (RESEND_API_KEY && firstToday) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: FROM_EMAIL, to: [email], reply_to: OWNER_EMAIL, subject: CONFIRM_SUBJECT, text: CONFIRM_TEXT }),
+      });
+      confirmed = res.ok;
+      if (!res.ok) console.warn("confirmation failed", res.status, await res.text());
+    } catch (err) {
+      console.warn("confirmation error", err);
+    }
+  }
+  const steps = [
+    confirmed
+      ? "Confirmation email: sent automatically"
+      : firstToday
+        ? "Confirmation email: FAILED or not configured, reply yourself today"
+        : "Confirmation email: skipped, this address already wrote in the last 24 hours",
+    "By working day 2: confirm the scope, set status to scoped",
+    "By working day 5: send the scorecard, offer a 20-minute call, set status to report_sent",
+    "Day 7: quote one next step (Claim Audit or Pilot), set status to quoted",
+    "Day 14: follow up once, then set status to won or lost",
+  ];
 
   const fields = (
     [
@@ -137,8 +188,8 @@ Deno.serve(async (req) => {
       ([k, v]) =>
         `<tr><td style="${cell};background:#f9fafb;font-weight:600;width:140px">${esc(k)}</td><td style="${cell};white-space:pre-wrap">${esc(v)}</td></tr>`,
     )
-    .join("")}</table></body></html>`;
-  const text = fields.map(([k, v]) => `${k}: ${v}`).join("\n");
+    .join("")}</table><h3 style="margin:20px 0 6px">Next steps</h3><ul>${steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></body></html>`;
+  const text = fields.map(([k, v]) => `${k}: ${v}`).join("\n") + "\n\nNext steps\n" + steps.map((s) => `- ${s}`).join("\n");
 
   // The request is already saved. If the email fails, emailed_at stays empty so you can spot it in the table.
   if (!RESEND_API_KEY) {

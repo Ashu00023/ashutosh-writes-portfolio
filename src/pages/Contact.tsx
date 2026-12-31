@@ -8,10 +8,18 @@ import { EMAIL, LINKEDIN } from "@/data/site";
 const ArticleCheckForm = lazy(() => import("@/components/forms/ArticleCheckForm"));
 
 const gets = [
-  "Every statistic, date and quote checked against primary sources",
-  "A test of whether AI engines cite the article, with prompts and dates recorded",
+  "The 10 riskiest claims in one published article, checked against primary sources",
+  "A small citation test across AI engines, including whether their crawlers can read the page, with prompts and dates recorded",
   "A check that your Schema matches the visible article",
-  "A one-page written report, yours to keep",
+  "A one-page scorecard within 5 working days, yours to keep",
+];
+
+const nextSteps = [
+  "Same day: an automatic confirmation",
+  "Within 2 working days: we confirm the scope",
+  "Working day 5: you get the scorecard, with an optional 20-minute call",
+  "Day 7: we quote one next step",
+  "Day 14: one follow-up, then we stop",
 ];
 
 const Contact = () => (
@@ -24,7 +32,7 @@ const Contact = () => (
           <p className="st-eyebrow">Free Article Check</p>
           <h1>Send us one article.</h1>
           <p className="st-lede">
-            We check every claim in it and test whether AI engines cite it. A few each month, each one done by hand.
+            We check the 10 riskiest claims in it and run a small citation test. Two free checks a month, each done by hand.
           </p>
         </div>
       </section>
@@ -41,6 +49,12 @@ const Contact = () => (
             <ul className="rd-hl">
               {gets.map((g) => (
                 <li key={g}>{g}</li>
+              ))}
+            </ul>
+            <h3>What happens next</h3>
+            <ul className="rd-hl">
+              {nextSteps.map((s) => (
+                <li key={s}>{s}</li>
               ))}
             </ul>
             <h3>Prefer email?</h3>

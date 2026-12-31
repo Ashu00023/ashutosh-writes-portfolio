@@ -35,11 +35,11 @@ const HeroSection = () => {
               <p className="st-small" style={{ margin: 0 }}>Does not prove: how an issuer or a court treats a particular dispute. <a href="/blog/visa-agentic-commerce-disputes#ledger" data-aw-cta="ledger-hero" className="underline underline-offset-4">Full ledger</a></p>
             </div>
             <div className="rd-btns" data-h style={{ "--d": 2 } as React.CSSProperties}>
-              <a className="rd-b1" href="/contact">Get a free Article Check</a>
-              <a className="rd-b2" href="#ledger">See the evidence</a>
+              <a className="rd-b1" href="/contact" data-aw-cta="hero-check">Get a free Article Check</a>
+              <a className="rd-b2" href="#ledger" data-aw-cta="hero-evidence">See the evidence</a>
             </div>
             <p className="st-small" data-h style={{ "--d": 3, marginTop: -24, marginBottom: 36, maxWidth: "34em" } as React.CSSProperties}>
-              Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. A few per month.
+              Send one published article. We check its 10 riskiest claims and its Schema, and run a small citation test. Free, 2 a month.
             </p>
             <a
               className="rd-anc"

@@ -34,7 +34,7 @@ const ServicesSection = ({ title = "What we offer" }: { title?: string }) => {
                     <li key={p}>{p}</li>
                   ))}
                 </ul>
-                <a href="/contact" aria-label={`Get a free Article Check: ${s.title}`}>Get a free Article Check</a>
+                <a href="/contact" data-aw-cta="technique-check" aria-label={`Get a free Article Check: ${s.title}`}>Get a free Article Check</a>
               </div>
             </div>
           </div>

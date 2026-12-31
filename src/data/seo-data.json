@@ -117,7 +117,7 @@
       "path": "/contact",
       "outFile": "contact/index.html",
       "title": "Free Article Check | Ashutosh Writes",
-      "description": "Send one article. We verify its claims, review it for search and answer engines, and test whether AI engines cite it. Free, a few per month.",
+      "description": "Send one published article. We check its 10 riskiest claims and its Schema, and run a small citation test. Free, 2 a month.",
       "ogType": "website",
       "ogImage": "https://ashutoshwrites.online/og-cover.jpg?v=3"
     },

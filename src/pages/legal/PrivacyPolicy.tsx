@@ -9,7 +9,7 @@ const PrivacyPolicy = () => (
     description={seo.routes.privacyPolicy.description}
     path="/privacy-policy"
     breadcrumbLabel="Privacy Policy"
-    updated="22 October 2026"
+    updated="28 December 2026"
     intro="This policy explains what personal data this website collects, why, who handles it, how long it is kept, and the choices you have."
   >
     <h2>1. Who is responsible for your data</h2>
@@ -62,7 +62,7 @@ const PrivacyPolicy = () => (
     <ul>
       <li><strong>Vercel</strong> hosts and delivers the website.</li>
       <li><strong>Supabase</strong> stores enquiry form submissions in an access-restricted database.</li>
-      <li><strong>Resend</strong> delivers form submissions to my inbox by email.</li>
+      <li><strong>Resend</strong> delivers form submissions to my inbox by email, and sends you a short confirmation of your request.</li>
       <li>
         <strong>Fontshare</strong> serves the fonts on the main pages, and <strong>Google Fonts</strong> serves fonts
         on some article pages. Your IP address reaches these services when a page loads.
